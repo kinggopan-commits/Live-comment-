@@ -70,14 +70,23 @@
 
     .social-list { display: flex; flex-direction: column; gap: 10px; }
     .social-item { display: flex; align-items: center; gap: 10px; }
-    .s-badge {
-      padding: 4px 9px; border-radius: 6px; font-size: 13px; font-weight: 900;
-      color: #fff; min-width: 44px; text-align: center;
+    
+    .s-icon-box {
+      width: 34px; height: 34px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.4);
     }
-    .s-upi { background: #6366f1; }
-    .s-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
-    .s-yt { background: #ef4444; }
-    .s-text { font-size: 20px; font-weight: 800; color: #f8fafc; letter-spacing: 0.5px; }
+    .s-upi { background: #6366f1; font-size: 11px; font-weight: 900; color: #fff; }
+    .s-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+    .s-fb { background: #1877F2; }
+    
+    .s-icon-box svg { width: 20px; height: 20px; fill: #ffffff; }
+    
+    /* ലിങ്കുകൾ എല്ലാം ചെറിയ അക്ഷരത്തിൽ (lowercase) */
+    .s-text {
+      font-size: 20px; font-weight: 700; color: #f8fafc;
+      letter-spacing: 0.3px; text-transform: lowercase;
+    }
 
     .center-brand {
       display: flex; align-items: center; gap: 20px; z-index: 3;
@@ -93,18 +102,19 @@
     }
     .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
 
-    .promo-text-box { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .promo-text-box { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 440px; }
     .top-shout {
-      font-size: 22px; font-weight: 900; color: #ffffff; letter-spacing: 1.5px;
+      font-size: 21px; font-weight: 900; color: #ffffff; letter-spacing: 1.5px;
       text-transform: uppercase; transform: rotate(-2deg);
       text-shadow: 0 3px 10px rgba(0,0,0,0.8);
     }
     .main-banner-title {
-      font-size: 54px; font-weight: 900; text-transform: uppercase; line-height: 1.05;
+      font-size: 50px; font-weight: 900; text-transform: uppercase; line-height: 1.08;
       background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
       animation: titlePulse 2.5s infinite ease-in-out;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
     }
     @keyframes titlePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
     .status-line { font-size: 14px; font-weight: 700; color: #94a3b8; margin-top: 4px; }
@@ -133,6 +143,7 @@
     }
     .pop-anim { transform: scale(1.2); color: #4ade80 !important; }
 
+    /* സെറ്റിംഗ്സ് മോഡൽ */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9);
       display: flex; align-items: center; justify-content: center; z-index: 999; padding: 14px;
@@ -171,6 +182,7 @@
         <svg class="bird b3" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#4ade80"/></svg>
       </div>
 
+      <!-- ഇടതുവശം: QR & UPI / Instagram / Facebook -->
       <div class="left-qr-social">
         <div class="qr-box">
           <img id="qrCodeImg" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https%3A%2F%2Fwww.youtube.com%2F%40kinggopan%3Fsub_confirmation%3D1" alt="QR" />
@@ -178,20 +190,27 @@
         </div>
         <div class="social-list">
           <div class="social-item">
-            <span class="s-badge s-upi">UPI</span>
-            <span class="s-text" id="upiDisplay">GOPANKING@UPI</span>
+            <span class="s-icon-box s-upi">UPI</span>
+            <span class="s-text" id="upiDisplay">gopanking@upi</span>
           </div>
           <div class="social-item">
-            <span class="s-badge s-ig">IG</span>
-            <span class="s-text" id="igDisplay">@KINGGOPAN</span>
+            <!-- Instagram യഥാർത്ഥ ചിഹ്നം -->
+            <span class="s-icon-box s-ig">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </span>
+            <span class="s-text" id="igDisplay">@kinggopan</span>
           </div>
           <div class="social-item">
-            <span class="s-badge s-yt">YT</span>
-            <span class="s-text" id="ytDisplay">@KINGGOPAN</span>
+            <!-- Facebook യഥാർത്ഥ ചിഹ്നം -->
+            <span class="s-icon-box s-fb">
+              <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+            </span>
+            <span class="s-text" id="fbDisplay">fb.com/kinggopan</span>
           </div>
         </div>
       </div>
 
+      <!-- മധ്യഭാഗം: ഓട്ടോമാറ്റിക് ചാനൽ ലോഗോയും പേരും -->
       <div class="center-brand">
         <div class="avatar-circle">
           <div class="avatar-inner" id="avatarBox">
@@ -200,11 +219,12 @@
         </div>
         <div class="promo-text-box">
           <div class="top-shout" id="topShoutText">LIKE ADIKKEDAA</div>
-          <div class="main-banner-title" id="displayChannelName">GOPANKING</div>
+          <div class="main-banner-title" id="displayChannelName">LOADING CHANNEL...</div>
           <div class="status-line" id="barStatusText">Tap bar to connect</div>
         </div>
       </div>
 
+      <!-- വലതുഭാഗം: ലൈവ് കൗണ്ടറുകൾ -->
       <div class="right-counters">
         <div class="mini-stat likes">
           <div class="m-label">👍 LIKES</div>
@@ -222,6 +242,7 @@
     </div>
   </div>
 
+  <!-- സെറ്റിംഗ്സ് മോഡൽ -->
   <div class="modal-bg hidden" id="settingsModal">
     <div class="modal-box">
       <div class="modal-top">
@@ -238,8 +259,13 @@
       </div>
 
       <div class="field">
-        <label>Main Channel Title (Big Yellow Text)</label>
-        <input type="text" id="customNameInput" placeholder="e.g. GOPANKING" />
+        <label>Channel ID or @handle (Auto-fetches Channel Name & Stats)</label>
+        <input type="text" id="channelIdInput" placeholder="@kinggopan or UC..." />
+      </div>
+
+      <div class="field">
+        <label>Custom Channel Title (Leave blank for Auto Channel Name)</label>
+        <input type="text" id="customNameInput" placeholder="Auto-detected from YouTube" />
       </div>
 
       <div class="field">
@@ -248,18 +274,18 @@
       </div>
 
       <div class="field">
-        <label>UPI ID (Left Top)</label>
-        <input type="text" id="upiInput" placeholder="e.g. gopanking@ybl" />
+        <label>UPI ID (Lowercase)</label>
+        <input type="text" id="upiInput" placeholder="e.g. gopanking@upi" />
       </div>
 
       <div class="field">
-        <label>Instagram Handle (Left Middle)</label>
-        <input type="text" id="igInput" placeholder="e.g. @kinggopan" />
+        <label>Instagram Link / Handle (Lowercase)</label>
+        <input type="text" id="igInput" placeholder="e.g. @kinggopan or instagram.com/kinggopan" />
       </div>
 
       <div class="field">
-        <label>Channel ID or @handle (for Stats & YT Label)</label>
-        <input type="text" id="channelIdInput" placeholder="@kinggopan or UC..." />
+        <label>Facebook Link / Handle (Lowercase)</label>
+        <input type="text" id="fbInput" placeholder="e.g. fb.com/kinggopan" />
       </div>
 
       <div class="field">
@@ -312,6 +338,7 @@
     const shoutInput = document.getElementById('shoutInput');
     const upiInput = document.getElementById('upiInput');
     const igInput = document.getElementById('igInput');
+    const fbInput = document.getElementById('fbInput');
     const prismUrlInput = document.getElementById('prismUrlInput');
     const copyUrlBtn = document.getElementById('copyUrlBtn');
     const saveConnectBtn = document.getElementById('saveConnectBtn');
@@ -325,12 +352,13 @@
     const topShoutText = document.getElementById('topShoutText');
     const upiDisplay = document.getElementById('upiDisplay');
     const igDisplay = document.getElementById('igDisplay');
-    const ytDisplay = document.getElementById('ytDisplay');
+    const fbDisplay = document.getElementById('fbDisplay');
     const avatarBox = document.getElementById('avatarBox');
     const qrCodeImg = document.getElementById('qrCodeImg');
 
     let curSubs = 0, curLikes = 0, curWatch = 0;
     let timer = null, resolvedChId = '', liveVidId = '', lastCheck = 0, keyIdx = 0;
+    let autoFetchedChannelTitle = '';
     let uploadedQr = localStorage.getItem('yt_qr_img') || '';
 
     function scaleView() {
@@ -347,12 +375,20 @@
     }
 
     function updateTexts() {
-      displayChannelName.textContent = customNameInput.value.trim() || 'GOPANKING';
+      const manualName = customNameInput.value.trim();
+      if (manualName) {
+        displayChannelName.textContent = manualName;
+      } else if (autoFetchedChannelTitle) {
+        displayChannelName.textContent = autoFetchedChannelTitle;
+      } else {
+        const ch = channelIdInput.value.trim();
+        displayChannelName.textContent = ch ? ch.replace(/^@/, '') : 'GOPANKING';
+      }
+
       topShoutText.textContent = shoutInput.value.trim() || 'LIKE ADIKKEDAA';
-      upiDisplay.textContent = upiInput.value.trim() || 'GOPANKING@UPI';
-      igDisplay.textContent = igInput.value.trim() || '@KINGGOPAN';
-      const ch = channelIdInput.value.trim();
-      ytDisplay.textContent = ch ? ch.toUpperCase() : '@KINGGOPAN';
+      upiDisplay.textContent = (upiInput.value.trim() || 'gopanking@upi').toLowerCase();
+      igDisplay.textContent = (igInput.value.trim() || '@kinggopan').toLowerCase();
+      fbDisplay.textContent = (fbInput.value.trim() || 'fb.com/kinggopan').toLowerCase();
     }
 
     function updateQr() {
@@ -414,10 +450,11 @@
       if (channelIdInput.value.trim()) p.set('ch', channelIdInput.value.trim());
       if (extractVid(liveVideoIdInput.value.trim())) p.set('vid', extractVid(liveVideoIdInput.value.trim()));
       if (qrUrlInput.value.trim()) p.set('qr', qrUrlInput.value.trim());
-      if (customNameInput.value.trim() && customNameInput.value.trim() !== 'GOPANKING') p.set('name', customNameInput.value.trim());
+      if (customNameInput.value.trim()) p.set('name', customNameInput.value.trim());
       if (shoutInput.value.trim() && shoutInput.value.trim() !== 'LIKE ADIKKEDAA') p.set('shout', shoutInput.value.trim());
-      if (upiInput.value.trim() && upiInput.value.trim() !== 'GOPANKING@UPI') p.set('upi', upiInput.value.trim());
-      if (igInput.value.trim() && igInput.value.trim() !== '@KINGGOPAN') p.set('ig', igInput.value.trim());
+      if (upiInput.value.trim() && upiInput.value.trim().toLowerCase() !== 'gopanking@upi') p.set('upi', upiInput.value.trim().toLowerCase());
+      if (igInput.value.trim() && igInput.value.trim().toLowerCase() !== '@kinggopan') p.set('ig', igInput.value.trim().toLowerCase());
+      if (fbInput.value.trim() && fbInput.value.trim().toLowerCase() !== 'fb.com/kinggopan') p.set('fb', fbInput.value.trim().toLowerCase());
 
       const qs = p.toString();
       prismUrlInput.value = qs ? `${baseUrl}?${qs}` : baseUrl;
@@ -472,7 +509,15 @@
         const chD = await apiFetch(k => `https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${encodeURIComponent(resolvedChId)}&key=${encodeURIComponent(k)}`);
         if (!chD.items || !chD.items.length) throw new Error('Invalid Channel');
         const item = chD.items[0];
-        if (!customNameInput.value.trim() && item.snippet.title) displayChannelName.textContent = item.snippet.title;
+        
+        // YouTube ചാനൽ പേര് ഓട്ടോമാറ്റിക്കായി എടുക്കുന്നു
+        if (item.snippet && item.snippet.title) {
+          autoFetchedChannelTitle = item.snippet.title;
+          if (!customNameInput.value.trim()) {
+            displayChannelName.textContent = autoFetchedChannelTitle;
+          }
+        }
+        
         if (item.snippet.thumbnails && item.snippet.thumbnails.medium) {
           avatarBox.innerHTML = `<img src="${item.snippet.thumbnails.medium.url}" />`;
         }
@@ -511,7 +556,7 @@
 
     function startLoop() {
       if (timer) clearInterval(timer);
-      resolvedChId = ''; liveVidId = ''; lastCheck = 0;
+      resolvedChId = ''; liveVidId = ''; lastCheck = 0; autoFetchedChannelTitle = '';
       runFetch();
       timer = setInterval(runFetch, 15000);
     }
@@ -519,7 +564,7 @@
     subBar.addEventListener('click', () => { updateUrl(); settingsModal.classList.remove('hidden'); });
     closeModalBtn.addEventListener('click', () => settingsModal.classList.add('hidden'));
 
-    [apiKey1Input, apiKey2Input, channelIdInput, liveVideoIdInput, qrUrlInput, customNameInput, shoutInput, upiInput, igInput].forEach(el => {
+    [apiKey1Input, apiKey2Input, channelIdInput, liveVideoIdInput, qrUrlInput, customNameInput, shoutInput, upiInput, igInput, fbInput].forEach(el => {
       el.addEventListener('input', () => { updateTexts(); updateUrl(); updateQr(); });
     });
 
@@ -543,8 +588,9 @@
       localStorage.setItem('yt_qr_url', qrUrlInput.value.trim());
       localStorage.setItem('yt_name', customNameInput.value.trim());
       localStorage.setItem('yt_shout', shoutInput.value.trim());
-      localStorage.setItem('yt_upi', upiInput.value.trim());
-      localStorage.setItem('yt_ig', igInput.value.trim());
+      localStorage.setItem('yt_upi', upiInput.value.trim().toLowerCase());
+      localStorage.setItem('yt_ig', igInput.value.trim().toLowerCase());
+      localStorage.setItem('yt_fb', fbInput.value.trim().toLowerCase());
       updateTexts(); updateUrl(); updateQr(); startLoop();
     });
 
@@ -563,8 +609,9 @@
       qrUrlInput.value = u.get('qr') || localStorage.getItem('yt_qr_url') || '';
       customNameInput.value = u.get('name') || localStorage.getItem('yt_name') || '';
       shoutInput.value = u.get('shout') || localStorage.getItem('yt_shout') || 'LIKE ADIKKEDAA';
-      upiInput.value = u.get('upi') || localStorage.getItem('yt_upi') || 'GOPANKING@UPI';
-      igInput.value = u.get('ig') || localStorage.getItem('yt_ig') || '@KINGGOPAN';
+      upiInput.value = (u.get('upi') || localStorage.getItem('yt_upi') || 'gopanking@upi').toLowerCase();
+      igInput.value = (u.get('ig') || localStorage.getItem('yt_ig') || '@kinggopan').toLowerCase();
+      fbInput.value = (u.get('fb') || localStorage.getItem('yt_fb') || 'fb.com/kinggopan').toLowerCase();
       updateTexts(); updateQr(); updateUrl();
       if (apiKey1Input.value && channelIdInput.value) startLoop();
     })();
