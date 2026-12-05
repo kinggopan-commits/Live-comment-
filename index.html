@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1920x180 Slim Gaming Bottom Overlay</title>
+  <title>1920x180 Slim Gaming Bottom Overlay - Bank UPI QR</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
@@ -59,12 +59,12 @@
     .qr-box {
       width: 148px; height: 148px; background: #ffffff; border-radius: 12px;
       padding: 6px; position: relative; overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7); border: 2px solid #f59e0b;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7); border: 2.5px solid #22c55e;
     }
     .qr-box img { width: 100%; height: 100%; object-fit: contain; }
     .qr-scan {
-      position: absolute; left: 4px; right: 4px; height: 2.5px; background: #ef4444;
-      box-shadow: 0 0 8px #ef4444; animation: qrLine 2.2s infinite ease-in-out;
+      position: absolute; left: 4px; right: 4px; height: 2.5px; background: #22c55e;
+      box-shadow: 0 0 8px #22c55e; animation: qrLine 2.2s infinite ease-in-out;
     }
     @keyframes qrLine { 0%, 100% { top: 6px; } 50% { top: 138px; } }
 
@@ -76,7 +76,7 @@
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.5);
     }
-    .s-upi { background: #6366f1; font-size: 11px; font-weight: 900; color: #fff; }
+    .s-upi { background: #16a34a; font-size: 11px; font-weight: 900; color: #fff; }
     .s-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
     .s-fb { background: #1877F2; }
     
@@ -165,6 +165,7 @@
     .copy-row input { flex: 1; padding: 6px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 11px; user-select: text; }
     .btn { padding: 9px 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
     .btn-blue { background: #0284c7; color: #fff; }
+    .btn-green-sm { background: #16a34a; color: #fff; }
     .btn-red { background: #ef4444; color: #fff; flex: 1; }
     .btn-green { background: #22c55e; color: #052e16; flex: 1; }
     .btn-row { display: flex; gap: 8px; margin-top: 10px; }
@@ -181,10 +182,10 @@
         <svg class="bird b3" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#4ade80"/></svg>
       </div>
 
-      <!-- ഇടതുവശം: QR & UPI / Instagram Logo / Facebook Logo -->
+      <!-- ഇടതുവശം: ബാങ്ക് UPI QR & Social -->
       <div class="left-qr-social">
         <div class="qr-box">
-          <img id="qrCodeImg" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https%3A%2F%2Fwww.youtube.com%2F%40kinggopan%3Fsub_confirmation%3D1" alt="QR" />
+          <img id="qrCodeImg" src="" alt="Bank QR" />
           <div class="qr-scan"></div>
         </div>
         <div class="social-list">
@@ -263,18 +264,28 @@
       </div>
 
       <div class="field">
+        <label>Bank UPI ID (Auto-generates Bank Payment QR Code)</label>
+        <input type="text" id="upiInput" placeholder="e.g. gopanking@okaxis or gopanking@ybl" />
+      </div>
+
+      <div class="field">
+        <label>Bank QR Photo (Upload Bank QR Image OR Paste Direct Image URL)</label>
+        <input type="text" id="qrUrlInput" placeholder="Leave blank for Auto Bank UPI QR, or paste QR image URL" />
+        <div style="margin-top:5px; display:flex; gap:8px;">
+          <label for="qrFileInput" class="btn btn-green-sm" style="display:inline-block;">📁 Upload Bank QR Image</label>
+          <input type="file" id="qrFileInput" accept="image/*" style="display:none;" />
+          <button type="button" class="btn" id="clearQrBtn" style="background:#334155; color:#fff;">Use Auto UPI QR</button>
+        </div>
+      </div>
+
+      <div class="field">
         <label>Top Shout Text (e.g. LIKE ADIKKEDAA)</label>
         <input type="text" id="shoutInput" placeholder="LIKE ADIKKEDAA" />
       </div>
 
       <div class="field">
-        <label>UPI ID (Lowercase)</label>
-        <input type="text" id="upiInput" placeholder="e.g. gopanking@upi" />
-      </div>
-
-      <div class="field">
         <label>Instagram Link / Handle (Lowercase)</label>
-        <input type="text" id="igInput" placeholder="e.g. @kinggopan or instagram.com/kinggopan" />
+        <input type="text" id="igInput" placeholder="e.g. @kinggopan" />
       </div>
 
       <div class="field">
@@ -285,16 +296,6 @@
       <div class="field">
         <label>Channel ID or @handle (for Stats & Logo)</label>
         <input type="text" id="channelIdInput" placeholder="@kinggopan or UC..." />
-      </div>
-
-      <div class="field">
-        <label>Direct QR Code (Upload Photo OR Paste Link)</label>
-        <input type="text" id="qrUrlInput" placeholder="Paste Link or Image URL" />
-        <div style="margin-top:5px; display:flex; gap:8px;">
-          <label for="qrFileInput" class="btn btn-blue" style="display:inline-block;">📁 Upload QR Image</label>
-          <input type="file" id="qrFileInput" accept="image/*" style="display:none;" />
-          <button type="button" class="btn" id="clearQrBtn" style="background:#334155; color:#fff;">Reset QR</button>
-        </div>
       </div>
 
       <div class="field">
@@ -358,7 +359,7 @@
     let curSubs = 0, curLikes = 0, curWatch = 0;
     let timer = null, resolvedChId = '', liveVidId = '', lastCheck = 0, keyIdx = 0;
     let autoFetchedChannelTitle = '';
-    let uploadedQr = localStorage.getItem('yt_qr_img') || '';
+    let uploadedQr = localStorage.getItem('yt_bank_qr_img') || '';
 
     function scaleView() {
       const s = Math.min(window.innerWidth / 1920, window.innerHeight / 180);
@@ -389,30 +390,27 @@
       fbDisplay.textContent = (fbInput.value.trim() || 'fb.com/kinggopan').toLowerCase();
     }
 
+    // ബാങ്ക് / UPI QR കോഡ് അപ്‌ഡേറ്റ് ചെയ്യുന്നു (YouTube ലിങ്ക് അല്ല, ബാങ്ക് പേയ്‌മെന്റ് QR)
     function updateQr() {
       if (uploadedQr) {
         qrCodeImg.src = uploadedQr;
         return;
       }
       const q = qrUrlInput.value.trim();
-      const ch = channelIdInput.value.trim();
-      let link = 'https://www.youtube.com/@kinggopan?sub_confirmation=1';
-
       if (q) {
         if (/\.(png|jpg|jpeg|webp|gif|svg)(\?.*)?$/i.test(q) || q.startsWith('data:image')) {
           qrCodeImg.src = q;
           return;
         }
-        link = q.startsWith('http') ? q : `https://${q}`;
-      } else if (ch) {
-        if (ch.startsWith('UC') && ch.length >= 20) {
-          link = `https://www.youtube.com/channel/${ch}?sub_confirmation=1`;
-        } else {
-          const h = ch.startsWith('@') ? ch : `@${ch}`;
-          link = `https://www.youtube.com/${h}?sub_confirmation=1`;
-        }
+        qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=4&data=${encodeURIComponent(q)}`;
+        return;
       }
-      qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=4&data=${encodeURIComponent(link)}`;
+
+      // UPI ID വെച്ച് ബാങ്ക് പേയ്‌മെന്റ് QR കോഡ് (upi://pay) ഉണ്ടാക്കുന്നു
+      const upiId = (upiInput.value.trim() || 'gopanking@upi').toLowerCase();
+      const payeeName = encodeURIComponent(customNameInput.value.trim() || 'GOPANKING');
+      const upiPayload = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${payeeName}&cu=INR`;
+      qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=4&data=${encodeURIComponent(upiPayload)}`;
     }
 
     qrFileInput.addEventListener('change', (e) => {
@@ -421,8 +419,9 @@
       const r = new FileReader();
       r.onload = (ev) => {
         uploadedQr = ev.target.result;
-        localStorage.setItem('yt_qr_img', uploadedQr);
+        localStorage.setItem('yt_bank_qr_img', uploadedQr);
         updateQr();
+        setState('connected', 'Bank QR Image Uploaded!');
       };
       r.readAsDataURL(f);
     });
@@ -430,8 +429,9 @@
     clearQrBtn.addEventListener('click', () => {
       uploadedQr = '';
       qrUrlInput.value = '';
-      localStorage.removeItem('yt_qr_img');
-      localStorage.removeItem('yt_qr_url');
+      qrFileInput.value = '';
+      localStorage.removeItem('yt_bank_qr_img');
+      localStorage.removeItem('yt_bank_qr_url');
       updateQr();
       updateUrl();
     });
@@ -450,7 +450,7 @@
       if (qrUrlInput.value.trim()) p.set('qr', qrUrlInput.value.trim());
       if (customNameInput.value.trim()) p.set('name', customNameInput.value.trim());
       if (shoutInput.value.trim() && shoutInput.value.trim() !== 'LIKE ADIKKEDAA') p.set('shout', shoutInput.value.trim());
-      if (upiInput.value.trim() && upiInput.value.trim().toLowerCase() !== 'gopanking@upi') p.set('upi', upiInput.value.trim().toLowerCase());
+      if (upiInput.value.trim()) p.set('upi', upiInput.value.trim().toLowerCase());
       if (igInput.value.trim() && igInput.value.trim().toLowerCase() !== '@kinggopan') p.set('ig', igInput.value.trim().toLowerCase());
       if (fbInput.value.trim() && fbInput.value.trim().toLowerCase() !== 'fb.com/kinggopan') p.set('fb', fbInput.value.trim().toLowerCase());
 
@@ -562,7 +562,13 @@
     closeModalBtn.addEventListener('click', () => settingsModal.classList.add('hidden'));
 
     [apiKey1Input, apiKey2Input, channelIdInput, liveVideoIdInput, qrUrlInput, customNameInput, shoutInput, upiInput, igInput, fbInput].forEach(el => {
-      el.addEventListener('input', () => { updateTexts(); updateUrl(); updateQr(); });
+      el.addEventListener('input', () => {
+        if (el === qrUrlInput && qrUrlInput.value.trim()) {
+          uploadedQr = '';
+          localStorage.removeItem('yt_bank_qr_img');
+        }
+        updateTexts(); updateUrl(); updateQr();
+      });
     });
 
     copyUrlBtn.addEventListener('click', () => {
@@ -582,7 +588,7 @@
       localStorage.setItem('yt_k2', apiKey2Input.value.trim());
       localStorage.setItem('yt_ch', channelIdInput.value.trim());
       localStorage.setItem('yt_vid', extractVid(liveVideoIdInput.value.trim()));
-      localStorage.setItem('yt_qr_url', qrUrlInput.value.trim());
+      localStorage.setItem('yt_bank_qr_url', qrUrlInput.value.trim());
       localStorage.setItem('yt_name', customNameInput.value.trim());
       localStorage.setItem('yt_shout', shoutInput.value.trim());
       localStorage.setItem('yt_upi', upiInput.value.trim().toLowerCase());
@@ -603,7 +609,7 @@
       apiKey2Input.value = u.get('key2') || localStorage.getItem('yt_k2') || localStorage.getItem('yt_sub_api_key_2') || '';
       channelIdInput.value = u.get('ch') || localStorage.getItem('yt_ch') || localStorage.getItem('yt_sub_channel_id') || '';
       liveVideoIdInput.value = u.get('vid') || localStorage.getItem('yt_vid') || '';
-      qrUrlInput.value = u.get('qr') || localStorage.getItem('yt_qr_url') || '';
+      qrUrlInput.value = u.get('qr') || localStorage.getItem('yt_bank_qr_url') || '';
       customNameInput.value = u.get('name') || localStorage.getItem('yt_name') || '';
       shoutInput.value = u.get('shout') || localStorage.getItem('yt_shout') || 'LIKE ADIKKEDAA';
       upiInput.value = (u.get('upi') || localStorage.getItem('yt_upi') || 'gopanking@upi').toLowerCase();
