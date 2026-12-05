@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>YouTube Sub, Live Like & Watching Counter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1920x320 HD YouTube Live Overlay with QR</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,46 +14,120 @@
     }
 
     html, body {
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       background: transparent;
       overflow: hidden;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    /* സ്ക്രീനിൽ മുറിഞ്ഞുപോകാതെ ഒതുങ്ങുന്ന ബാർ */
-    .sub-bar-container {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: max-content;
-      max-width: 96vw;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 7px;
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.97));
-      border: 1.5px solid rgba(239, 68, 68, 0.75);
-      border-radius: 50px;
-      padding: 6px 11px 6px 8px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 12px rgba(239, 68, 68, 0.3);
-      backdrop-filter: blur(10px);
-      z-index: 50;
-      cursor: pointer;
-    }
-
-    .channel-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #ef4444;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    /* 1920 x 320 കൃത്യമായ HD ക്യാൻവാസ് */
+    .canvas-1920x320 {
+      width: 1920px;
+      height: 320px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 28px;
+      transform-origin: center center;
+    }
+
+    /* പ്രധാന HD ഗ്ലാസ് ബാനർ */
+    .hd-banner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      border-radius: 36px;
+      background: linear-gradient(115deg, rgba(10, 15, 30, 0.96) 0%, rgba(20, 29, 52, 0.95) 55%, rgba(15, 23, 42, 0.97) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.15);
       overflow: hidden;
-      border: 1.5px solid #ffffff;
+      cursor: pointer;
+    }
+
+    /* ആനിമേറ്റഡ് നിയോൺ ബോർഡർ ഗ്ലോ */
+    .hd-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 36px;
+      padding: 3px;
+      background: linear-gradient(90deg, #ef4444, #38bdf8, #4ade80, #f59e0b, #ef4444);
+      background-size: 300% 300%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: borderFlow 6s linear infinite;
+      pointer-events: none;
+    }
+
+    /* ബാനറിനുള്ളിലൂടെ നീങ്ങുന്ന HD ഷൈൻ ലൈറ്റ് */
+    .hd-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+      transform: skewX(-25deg);
+      animation: lightSweep 5s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes lightSweep {
+      0%, 60% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    /* ഇടതുവശം: ലോഗോയും ചാനൽ പേരും */
+    .left-section {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      z-index: 2;
       flex-shrink: 0;
+    }
+
+    .avatar-ring {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #ef4444, #f97316, #ef4444);
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.65);
+      animation: avatarPulse 3s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    @keyframes avatarPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(239, 68, 68, 0.6); }
+      50% { transform: scale(1.03); box-shadow: 0 0 42px rgba(239, 68, 68, 0.95); }
+    }
+
+    .channel-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1e293b;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #ffffff;
     }
 
     .channel-avatar img {
@@ -65,179 +139,257 @@
     .yt-play-icon {
       width: 0;
       height: 0;
-      border-top: 6px solid transparent;
-      border-bottom: 6px solid transparent;
-      border-left: 11px solid #ffffff;
-      margin-left: 2px;
+      border-top: 24px solid transparent;
+      border-bottom: 24px solid transparent;
+      border-left: 42px solid #ffffff;
+      margin-left: 8px;
     }
 
-    .sub-info {
+    .channel-details {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-width: 0;
+      gap: 10px;
+      max-width: 340px;
     }
 
-    .channel-title {
-      font-size: 9px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #cbd5e1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 190px;
-    }
-
-    .stats-row {
+    .live-badge-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
     }
 
-    .count-group {
-      display: flex;
-      align-items: baseline;
-      gap: 2.5px;
-    }
-
-    .sub-count, .like-count, .watch-count {
-      font-size: 14.5px;
+    .live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1.5px solid #ef4444;
+      color: #fca5a5;
+      font-size: 16px;
       font-weight: 800;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-      transition: transform 0.3s ease, color 0.3s ease;
-    }
-
-    .pop-anim {
-      transform: scale(1.18);
-      color: #4ade80;
-    }
-
-    .stat-label {
-      font-size: 8px;
-      font-weight: 700;
-      color: #f87171;
-    }
-
-    .like-label {
-      font-size: 8px;
-      font-weight: 700;
-      color: #38bdf8;
-    }
-
-    .watch-label {
-      font-size: 8px;
-      font-weight: 700;
-      color: #4ade80;
-    }
-
-    .divider {
-      width: 1px;
-      height: 14px;
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    .action-pills {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .like-pill {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #ffffff;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 4px 7px;
-      border-radius: 30px;
-    }
-
-    .subscribe-pill {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      color: #ffffff;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 30px;
-      animation: subGlow 2.5s infinite ease-in-out;
-    }
-
-    .bell-icon, .thumb-icon {
-      width: 10px;
-      height: 10px;
-      fill: #ffffff;
-    }
-
-    .bell-icon {
-      animation: bellRing 3s infinite ease-in-out;
-      transform-origin: top center;
-    }
-
-    @keyframes subGlow {
-      0%, 100% { box-shadow: 0 0 6px rgba(239, 68, 68, 0.5); }
-      50% { box-shadow: 0 0 14px rgba(239, 68, 68, 0.9); }
-    }
-
-    @keyframes bellRing {
-      0%, 80%, 100% { transform: rotate(0deg); }
-      84% { transform: rotate(15deg); }
-      88% { transform: rotate(-15deg); }
-      92% { transform: rotate(10deg); }
-      96% { transform: rotate(-10deg); }
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 1.2px;
     }
 
     .status-dot {
-      width: 6.5px;
-      height: 6.5px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: #f59e0b;
-      flex-shrink: 0;
     }
 
     .status-dot.connected {
       background: #22c55e;
-      box-shadow: 0 0 6px #22c55e;
-      animation: pulse 1.8s infinite;
+      box-shadow: 0 0 12px #22c55e;
+      animation: dotBlink 1.5s infinite;
     }
 
     .status-dot.error {
       background: #ef4444;
+      box-shadow: 0 0 12px #ef4444;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .channel-title {
+      font-size: 36px;
+      font-weight: 900;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
 
     .bar-status-pill {
-      font-size: 8px;
+      font-size: 16px;
+      font-weight: 600;
       color: #94a3b8;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 190px;
+    }
+
+    /* മധ്യഭാഗം: SUBS, LIKES, WATCHING കൗണ്ടർ കാർഡുകൾ */
+    .center-stats {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 2;
+    }
+
+    .stat-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 18px 28px;
+      min-width: 225px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card.subs-card { border-bottom: 4px solid #ef4444; }
+    .stat-card.likes-card { border-bottom: 4px solid #38bdf8; }
+    .stat-card.watch-card { border-bottom: 4px solid #4ade80; }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .subs-card .stat-header { color: #f87171; }
+    .likes-card .stat-header { color: #38bdf8; }
+    .watch-card .stat-header { color: #4ade80; }
+
+    .stat-header svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .stat-number {
+      font-size: 56px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+    }
+
+    .pop-anim {
+      transform: scale(1.18);
+      color: #4ade80 !important;
+      text-shadow: 0 0 25px rgba(74, 222, 128, 0.9);
+    }
+
+    .bell-anim {
+      animation: bellRing 2.8s infinite ease-in-out;
+      transform-origin: top center;
+    }
+
+    @keyframes bellRing {
+      0%, 75%, 100% { transform: rotate(0deg); }
+      80% { transform: rotate(16deg); }
+      85% { transform: rotate(-16deg); }
+      90% { transform: rotate(12deg); }
+      95% { transform: rotate(-12deg); }
+    }
+
+    /* വലതുവശം: ആനിമേറ്റഡ് QR കോഡ് ബോക്സ് */
+    .right-qr-section {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 26px;
+      padding: 14px 20px;
+      z-index: 2;
+      flex-shrink: 0;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.18);
+    }
+
+    .qr-text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 6px;
+    }
+
+    .qr-badge {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+    }
+
+    .qr-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .qr-sub {
+      font-size: 14px;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+
+    .qr-frame {
+      width: 175px;
+      height: 175px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 10px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* QR കോഡിന് മുകളിലൂടെ സ്കാൻ ചെയ്യുന്ന ലേസർ ലൈൻ ആനിമേഷൻ */
+    .qr-scan-line {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ef4444, #38bdf8, transparent);
+      box-shadow: 0 0 10px #ef4444;
+      animation: qrScan 2.6s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes qrScan {
+      0%, 100% { top: 12px; opacity: 0.85; }
+      50% { top: 158px; opacity: 1; }
     }
 
     /* സെറ്റിംഗ്സ് മോഡൽ */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.85);
+      background: rgba(2, 6, 23, 0.88);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 100;
-      padding: 14px;
+      z-index: 999;
+      padding: 16px;
     }
 
     .modal-backdrop.hidden {
@@ -249,41 +401,42 @@
       border: 1px solid #334155;
       border-radius: 16px;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 18px;
+      padding: 20px;
       color: #f8fafc;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
     }
 
     .settings-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1px solid #1e293b;
     }
 
-    .settings-header h3 { font-size: 15px; }
+    .settings-header h3 { font-size: 16px; }
 
     .close-btn {
       background: #1e293b;
       border: none;
       color: #94a3b8;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       font-size: 16px;
       cursor: pointer;
     }
 
-    .form-group { margin-bottom: 10px; }
+    .form-group { margin-bottom: 11px; }
 
     .form-group label {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #94a3b8;
       margin-bottom: 4px;
@@ -293,12 +446,12 @@
 
     .form-group input {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 8px;
       border: 1px solid #334155;
       background: #1e293b;
       color: #fff;
-      font-size: 12px;
+      font-size: 12.5px;
       user-select: text;
     }
 
@@ -342,14 +495,14 @@
       cursor: pointer;
     }
 
-    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
 
     .btn {
       flex: 1;
-      padding: 10px;
+      padding: 11px;
       border: none;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -361,7 +514,7 @@
       margin-top: 10px;
       padding: 8px;
       border-radius: 8px;
-      font-size: 11.5px;
+      font-size: 12px;
       background: #1e293b;
       color: #fbbf24;
       text-align: center;
@@ -374,56 +527,88 @@
 </head>
 <body>
 
-  <div class="sub-bar-container" id="subBar" title="Tap to open settings">
-    <div class="channel-avatar" id="avatarBox">
-      <div class="yt-play-icon"></div>
-    </div>
-    <div class="sub-info">
-      <div class="channel-title" id="displayChannelName">GOPANKING VLOGGER</div>
-      <div class="stats-row">
-        <div class="count-group">
-          <span class="sub-count" id="subCount">0</span>
-          <span class="stat-label">SUBS</span>
+  <!-- 1920 x 320 HD ബാനർ കണ്ടെയ്നർ -->
+  <div class="canvas-1920x320" id="canvasBox">
+    <div class="hd-banner" id="subBar" title="Tap anywhere on banner to open settings">
+      
+      <!-- ഇടതുവശം: ചാനൽ ലോഗോ & പേര് -->
+      <div class="left-section">
+        <div class="avatar-ring">
+          <div class="channel-avatar" id="avatarBox">
+            <div class="yt-play-icon"></div>
+          </div>
         </div>
-        <div class="divider"></div>
-        <div class="count-group">
-          <span class="like-count" id="likeCount">0</span>
-          <span class="like-label">LIKES</span>
+        <div class="channel-details">
+          <div class="live-badge-row">
+            <div class="live-tag">
+              <span class="status-dot" id="statusDot"></span>
+              <span>LIVE STATS</span>
+            </div>
+          </div>
+          <div class="channel-title" id="displayChannelName">GOPANKING VLOGGER</div>
+          <div class="bar-status-pill" id="barStatusText">Tap banner to connect</div>
         </div>
-        <div class="divider"></div>
-        <div class="count-group">
-          <span class="watch-count" id="watchCount">0</span>
-          <span class="watch-label">WATCHING</span>
+      </div>
+
+      <!-- മധ്യഭാഗം: SUBS, LIKES, WATCHING -->
+      <div class="center-stats">
+        <div class="stat-card subs-card">
+          <div class="stat-header">
+            <svg class="bell-anim" viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+            <span>SUBSCRIBERS</span>
+          </div>
+          <div class="stat-number" id="subCount">0</div>
         </div>
-        <div class="status-dot" id="statusDot"></div>
+
+        <div class="stat-card likes-card">
+          <div class="stat-header">
+            <svg viewBox="0 0 24 24">
+              <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
+            </svg>
+            <span>LIVE LIKES</span>
+          </div>
+          <div class="stat-number" id="likeCount">0</div>
+        </div>
+
+        <div class="stat-card watch-card">
+          <div class="stat-header">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+            </svg>
+            <span>WATCHING</span>
+          </div>
+          <div class="stat-number" id="watchCount">0</div>
+        </div>
       </div>
-      <div class="bar-status-pill" id="barStatusText">Tap bar to connect</div>
-    </div>
-    <div class="action-pills">
-      <div class="like-pill">
-        <svg class="thumb-icon" viewBox="0 0 24 24">
-          <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
-        </svg>
-        <span>LIKE</span>
+
+      <!-- വലതുവശം: QR കോഡ് -->
+      <div class="right-qr-section">
+        <div class="qr-text-col">
+          <span class="qr-badge">SCAN ME</span>
+          <div class="qr-title">JOIN &amp;<br>SUBSCRIBE</div>
+          <div class="qr-sub" id="qrLabelText">@kinggopan</div>
+        </div>
+        <div class="qr-frame">
+          <img id="qrCodeImg" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https%3A%2F%2Fwww.youtube.com%2F%40kinggopan%3Fsub_confirmation%3D1" alt="Channel QR Code" />
+          <div class="qr-scan-line"></div>
+        </div>
       </div>
-      <div class="subscribe-pill">
-        <svg class="bell-icon" viewBox="0 0 24 24">
-          <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
-        </svg>
-        <span>SUB</span>
-      </div>
+
     </div>
   </div>
 
+  <!-- സെറ്റിംഗ്സ് മോഡൽ -->
   <div class="modal-backdrop hidden" id="settingsModal">
     <div class="settings-box">
       <div class="settings-header">
-        <h3>Sub, Like & Watching Settings</h3>
+        <h3>1920×320 HD Overlay Settings</h3>
         <button class="close-btn" id="closeModalBtn">✕</button>
       </div>
 
       <div class="prism-link-box">
-        <label>PRISM Live Overlay URL (Copy this after Save)</label>
+        <label>PRISM Live Overlay URL (Set Browser Size: 1920 × 320)</label>
         <div class="copy-row">
           <input type="text" id="prismUrlInput" readonly value="" />
           <button class="copy-btn" id="copyUrlBtn">Copy Link</button>
@@ -456,6 +641,11 @@
       </div>
 
       <div class="form-group">
+        <label>QR Code Link (Optional - Auto-links to Channel)</label>
+        <input type="text" id="qrUrlInput" placeholder="Leave blank for YouTube Subscribe QR" />
+      </div>
+
+      <div class="form-group">
         <label>Custom Display Name (Optional)</label>
         <input type="text" id="customNameInput" placeholder="GOPANKING VLOGGER" />
       </div>
@@ -470,6 +660,7 @@
   </div>
 
   <script>
+    const canvasBox = document.getElementById('canvasBox');
     const subBar = document.getElementById('subBar');
     const settingsModal = document.getElementById('settingsModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
@@ -478,6 +669,7 @@
     const apiKey3Input = document.getElementById('apiKey3Input');
     const channelIdInput = document.getElementById('channelIdInput');
     const liveVideoIdInput = document.getElementById('liveVideoIdInput');
+    const qrUrlInput = document.getElementById('qrUrlInput');
     const customNameInput = document.getElementById('customNameInput');
     const prismUrlInput = document.getElementById('prismUrlInput');
     const copyUrlBtn = document.getElementById('copyUrlBtn');
@@ -491,6 +683,8 @@
     const displayChannelName = document.getElementById('displayChannelName');
     const avatarBox = document.getElementById('avatarBox');
     const statusDot = document.getElementById('statusDot');
+    const qrCodeImg = document.getElementById('qrCodeImg');
+    const qrLabelText = document.getElementById('qrLabelText');
     const badgeK1 = document.getElementById('badgeK1');
     const badgeK2 = document.getElementById('badgeK2');
     const badgeK3 = document.getElementById('badgeK3');
@@ -504,6 +698,19 @@
     let lastLiveCheckTime = 0;
     let activeKeyIndex = 0;
 
+    // 1920x320 ക്യാൻവാസ് ഏത് സ്ക്രീനിലും മുറിയാതെ കാണാൻ സ്കെയിൽ ചെയ്യുന്നു
+    function scaleCanvasToFit() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scaleX = vw / 1920;
+      const scaleY = vh / 320;
+      const scale = Math.min(scaleX, scaleY);
+      canvasBox.style.transform = `scale(${scale})`;
+    }
+
+    window.addEventListener('resize', scaleCanvasToFit);
+    scaleCanvasToFit();
+
     function extractVideoId(input) {
       if (!input) return '';
       const trimmed = input.trim();
@@ -511,6 +718,30 @@
       if (match) return match[1];
       if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
       return trimmed;
+    }
+
+    function updateQrCode() {
+      const customQr = qrUrlInput.value.trim();
+      const ch = channelIdInput.value.trim();
+      let targetUrl = 'https://www.youtube.com/@kinggopan?sub_confirmation=1';
+      let label = '@kinggopan';
+
+      if (customQr) {
+        targetUrl = customQr.startsWith('http') ? customQr : `https://${customQr}`;
+        label = 'SCAN LINK';
+      } else if (ch) {
+        if (ch.startsWith('UC') && ch.length >= 20) {
+          targetUrl = `https://www.youtube.com/channel/${ch}?sub_confirmation=1`;
+          label = 'YOUTUBE CHANNEL';
+        } else {
+          const handle = ch.startsWith('@') ? ch : `@${ch}`;
+          targetUrl = `https://www.youtube.com/${handle}?sub_confirmation=1`;
+          label = handle;
+        }
+      }
+
+      qrLabelText.textContent = label;
+      qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=4&data=${encodeURIComponent(targetUrl)}`;
     }
 
     function getAvailableKeys() {
@@ -545,6 +776,7 @@
       const k3 = apiKey3Input.value.trim();
       const ch = channelIdInput.value.trim();
       const vid = extractVideoId(liveVideoIdInput.value.trim());
+      const qr = qrUrlInput.value.trim();
       const cname = customNameInput.value.trim();
 
       const params = new URLSearchParams();
@@ -553,6 +785,7 @@
       if (k3) params.set('key3', k3);
       if (ch) params.set('ch', ch);
       if (vid) params.set('vid', vid);
+      if (qr) params.set('qr', qr);
       if (cname) params.set('name', cname);
 
       const queryString = params.toString();
@@ -583,6 +816,7 @@
       const k3 = urlParams.get('key3') || localStorage.getItem('yt_sub_api_key_3') || '';
       const savedCh = urlParams.get('ch') || localStorage.getItem('yt_sub_channel_id') || '';
       const savedVid = urlParams.get('vid') || localStorage.getItem('yt_live_video_id') || '';
+      const savedQr = urlParams.get('qr') || localStorage.getItem('yt_qr_custom_url') || '';
       const savedName = urlParams.get('name') || localStorage.getItem('yt_sub_custom_name') || '';
 
       if (k1) localStorage.setItem('yt_sub_api_key_1', k1);
@@ -590,6 +824,7 @@
       if (k3) localStorage.setItem('yt_sub_api_key_3', k3);
       if (savedCh) localStorage.setItem('yt_sub_channel_id', savedCh);
       if (savedVid) localStorage.setItem('yt_live_video_id', savedVid);
+      if (savedQr) localStorage.setItem('yt_qr_custom_url', savedQr);
       if (savedName) localStorage.setItem('yt_sub_custom_name', savedName);
 
       apiKey1Input.value = k1;
@@ -597,18 +832,20 @@
       apiKey3Input.value = k3;
       channelIdInput.value = savedCh;
       liveVideoIdInput.value = savedVid;
+      qrUrlInput.value = savedQr;
       if (savedName) {
         customNameInput.value = savedName;
         displayChannelName.textContent = savedName;
       }
 
+      updateQrCode();
       updatePrismUrl();
       updateKeyBadges();
 
       if (k1 && savedCh) {
         startFetching();
       } else {
-        setConnectionState('connecting', 'Tap bar to connect');
+        setConnectionState('connecting', 'Tap banner to connect');
       }
     }
 
@@ -621,8 +858,11 @@
       settingsModal.classList.add('hidden');
     });
 
-    [apiKey1Input, apiKey2Input, apiKey3Input, channelIdInput, liveVideoIdInput, customNameInput].forEach(inp => {
-      inp.addEventListener('input', updatePrismUrl);
+    [apiKey1Input, apiKey2Input, apiKey3Input, channelIdInput, liveVideoIdInput, qrUrlInput, customNameInput].forEach(inp => {
+      inp.addEventListener('input', () => {
+        updatePrismUrl();
+        updateQrCode();
+      });
     });
 
     copyUrlBtn.addEventListener('click', async () => {
@@ -644,40 +884,16 @@
       return Number(num).toLocaleString('en-US');
     }
 
-    function updateSubCountUI(newCount) {
-      const countNum = parseInt(newCount, 10);
-      if (isNaN(countNum)) return;
-
-      if (countNum !== currentSubCount) {
-        subCountEl.textContent = formatNumber(countNum);
-        subCountEl.classList.add('pop-anim');
-        setTimeout(() => subCountEl.classList.remove('pop-anim'), 400);
-        currentSubCount = countNum;
+    function animateNumber(el, newVal, currentVal) {
+      const num = parseInt(newVal, 10);
+      if (isNaN(num)) return currentVal;
+      if (num !== currentVal) {
+        el.textContent = formatNumber(num);
+        el.classList.add('pop-anim');
+        setTimeout(() => el.classList.remove('pop-anim'), 450);
+        return num;
       }
-    }
-
-    function updateLikeCountUI(newLikes) {
-      const likesNum = parseInt(newLikes, 10);
-      if (isNaN(likesNum)) return;
-
-      if (likesNum !== currentLikeCount) {
-        likeCountEl.textContent = formatNumber(likesNum);
-        likeCountEl.classList.add('pop-anim');
-        setTimeout(() => likeCountEl.classList.remove('pop-anim'), 400);
-        currentLikeCount = likesNum;
-      }
-    }
-
-    function updateWatchCountUI(newWatchers) {
-      const watchNum = parseInt(newWatchers, 10);
-      if (isNaN(watchNum)) return;
-
-      if (watchNum !== currentWatchCount) {
-        watchCountEl.textContent = formatNumber(watchNum);
-        watchCountEl.classList.add('pop-anim');
-        setTimeout(() => watchCountEl.classList.remove('pop-anim'), 400);
-        currentWatchCount = watchNum;
-      }
+      return currentVal;
     }
 
     async function fetchWithKeyRotation(urlBuilder) {
@@ -775,13 +991,15 @@
           displayChannelName.textContent = snippet.title;
         }
 
-        if (snippet.thumbnails && snippet.thumbnails.default && snippet.thumbnails.default.url) {
+        if (snippet.thumbnails && snippet.thumbnails.medium && snippet.thumbnails.medium.url) {
+          avatarBox.innerHTML = `<img src="${snippet.thumbnails.medium.url}" alt="Avatar" />`;
+        } else if (snippet.thumbnails && snippet.thumbnails.default && snippet.thumbnails.default.url) {
           avatarBox.innerHTML = `<img src="${snippet.thumbnails.default.url}" alt="Avatar" />`;
         }
 
-        updateSubCountUI(stats.subscriberCount);
+        currentSubCount = animateNumber(subCountEl, stats.subscriberCount, currentSubCount);
 
-        let statusNote = `Live Connected (Key ${activeKeyIndex + 1})`;
+        let statusNote = `Connected (Key ${activeKeyIndex + 1})`;
         try {
           const vidId = await findActiveLiveVideo(resolvedChannelId);
           if (vidId) {
@@ -791,21 +1009,21 @@
             if (vidData.items && vidData.items.length > 0) {
               const vItem = vidData.items[0];
               if (vItem.statistics && vItem.statistics.likeCount !== undefined) {
-                updateLikeCountUI(vItem.statistics.likeCount);
+                currentLikeCount = animateNumber(likeCountEl, vItem.statistics.likeCount, currentLikeCount);
               }
               if (vItem.liveStreamingDetails && vItem.liveStreamingDetails.concurrentViewers !== undefined) {
-                updateWatchCountUI(vItem.liveStreamingDetails.concurrentViewers);
+                currentWatchCount = animateNumber(watchCountEl, vItem.liveStreamingDetails.concurrentViewers, currentWatchCount);
               } else {
-                updateWatchCountUI(0);
+                currentWatchCount = animateNumber(watchCountEl, 0, currentWatchCount);
               }
-              statusNote = 'Live Stream, Likes & Viewers Active';
+              statusNote = 'Live Stream Active • Auto-Updating';
             }
           } else {
-            updateWatchCountUI(0);
-            statusNote = 'Connected (Waiting for Live)';
+            currentWatchCount = animateNumber(watchCountEl, 0, currentWatchCount);
+            statusNote = 'Connected • Waiting for Live';
           }
         } catch (liveErr) {
-          statusNote = 'Subs Live (Live check paused)';
+          statusNote = 'Subs Live • Live check paused';
         }
 
         setConnectionState('connected', statusNote);
@@ -829,6 +1047,7 @@
       const k3 = apiKey3Input.value.trim();
       const chId = channelIdInput.value.trim();
       const vidId = extractVideoId(liveVideoIdInput.value.trim());
+      const qrVal = qrUrlInput.value.trim();
       const cName = customNameInput.value.trim();
 
       if (!k1 && !k2 && !k3) {
@@ -845,18 +1064,20 @@
       localStorage.setItem('yt_sub_api_key_3', k3);
       localStorage.setItem('yt_sub_channel_id', chId);
       localStorage.setItem('yt_live_video_id', vidId);
+      localStorage.setItem('yt_qr_custom_url', qrVal);
       localStorage.setItem('yt_sub_custom_name', cName);
 
       activeKeyIndex = 0;
       displayChannelName.textContent = cName || 'GOPANKING VLOGGER';
+      updateQrCode();
       updatePrismUrl();
       startFetching();
     });
 
     testPopBtn.addEventListener('click', () => {
-      updateSubCountUI(currentSubCount + 1);
-      updateLikeCountUI(currentLikeCount + 1);
-      updateWatchCountUI(currentWatchCount + 1);
+      currentSubCount = animateNumber(subCountEl, currentSubCount + 1, currentSubCount);
+      currentLikeCount = animateNumber(likeCountEl, currentLikeCount + 1, currentLikeCount);
+      currentWatchCount = animateNumber(watchCountEl, currentWatchCount + 1, currentWatchCount);
     });
 
     loadSavedData();
