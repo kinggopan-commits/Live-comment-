@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>YouTube Subscriber & Live Like Counter</title>
+  <title>YouTube Sub, Live Like & Watching Counter</title>
   <style>
     * {
       box-sizing: border-box;
@@ -21,22 +21,22 @@
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* സ്ക്രീനിൽ മുറിഞ്ഞുപോകാത്ത രീതിയിൽ ഒതുക്കിയ ബാർ */
+    /* സ്ക്രീനിൽ മുറിഞ്ഞുപോകാതെ ഒതുങ്ങുന്ന ബാർ */
     .sub-bar-container {
       position: fixed;
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       width: max-content;
-      max-width: 95vw;
+      max-width: 96vw;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.97));
       border: 1.5px solid rgba(239, 68, 68, 0.75);
       border-radius: 50px;
-      padding: 6px 12px 6px 8px;
+      padding: 6px 11px 6px 8px;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 12px rgba(239, 68, 68, 0.3);
       backdrop-filter: blur(10px);
       z-index: 50;
@@ -44,8 +44,8 @@
     }
 
     .channel-avatar {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: #ef4444;
       display: flex;
@@ -79,7 +79,7 @@
     }
 
     .channel-title {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -87,23 +87,23 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 150px;
+      max-width: 190px;
     }
 
     .stats-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .count-group {
       display: flex;
       align-items: baseline;
-      gap: 3px;
+      gap: 2.5px;
     }
 
-    .sub-count, .like-count {
-      font-size: 16px;
+    .sub-count, .like-count, .watch-count {
+      font-size: 14.5px;
       font-weight: 800;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
@@ -116,27 +116,33 @@
     }
 
     .stat-label {
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 700;
       color: #f87171;
     }
 
     .like-label {
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 700;
       color: #38bdf8;
     }
 
+    .watch-label {
+      font-size: 8px;
+      font-weight: 700;
+      color: #4ade80;
+    }
+
     .divider {
       width: 1px;
-      height: 15px;
+      height: 14px;
       background: rgba(255, 255, 255, 0.25);
     }
 
     .action-pills {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -146,28 +152,28 @@
       gap: 3px;
       background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #ffffff;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
-      padding: 5px 8px;
+      padding: 4px 7px;
       border-radius: 30px;
     }
 
     .subscribe-pill {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       background: linear-gradient(135deg, #ef4444, #dc2626);
       color: #ffffff;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: 30px;
       animation: subGlow 2.5s infinite ease-in-out;
     }
 
     .bell-icon, .thumb-icon {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       fill: #ffffff;
     }
 
@@ -190,8 +196,8 @@
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       background: #f59e0b;
       flex-shrink: 0;
@@ -213,12 +219,12 @@
     }
 
     .bar-status-pill {
-      font-size: 8.5px;
+      font-size: 8px;
       color: #94a3b8;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 155px;
+      max-width: 190px;
     }
 
     /* സെറ്റിംഗ്സ് മോഡൽ */
@@ -384,6 +390,11 @@
           <span class="like-count" id="likeCount">0</span>
           <span class="like-label">LIKES</span>
         </div>
+        <div class="divider"></div>
+        <div class="count-group">
+          <span class="watch-count" id="watchCount">0</span>
+          <span class="watch-label">WATCHING</span>
+        </div>
         <div class="status-dot" id="statusDot"></div>
       </div>
       <div class="bar-status-pill" id="barStatusText">Tap bar to connect</div>
@@ -407,7 +418,7 @@
   <div class="modal-backdrop hidden" id="settingsModal">
     <div class="settings-box">
       <div class="settings-header">
-        <h3>Sub & Live Like Settings</h3>
+        <h3>Sub, Like & Watching Settings</h3>
         <button class="close-btn" id="closeModalBtn">✕</button>
       </div>
 
@@ -476,6 +487,7 @@
     const barStatusText = document.getElementById('barStatusText');
     const subCountEl = document.getElementById('subCount');
     const likeCountEl = document.getElementById('likeCount');
+    const watchCountEl = document.getElementById('watchCount');
     const displayChannelName = document.getElementById('displayChannelName');
     const avatarBox = document.getElementById('avatarBox');
     const statusDot = document.getElementById('statusDot');
@@ -485,6 +497,7 @@
 
     let currentSubCount = 0;
     let currentLikeCount = 0;
+    let currentWatchCount = 0;
     let fetchTimer = null;
     let resolvedChannelId = '';
     let detectedLiveVideoId = '';
@@ -655,6 +668,18 @@
       }
     }
 
+    function updateWatchCountUI(newWatchers) {
+      const watchNum = parseInt(newWatchers, 10);
+      if (isNaN(watchNum)) return;
+
+      if (watchNum !== currentWatchCount) {
+        watchCountEl.textContent = formatNumber(watchNum);
+        watchCountEl.classList.add('pop-anim');
+        setTimeout(() => watchCountEl.classList.remove('pop-anim'), 400);
+        currentWatchCount = watchNum;
+      }
+    }
+
     async function fetchWithKeyRotation(urlBuilder) {
       const keys = getAvailableKeys();
       if (keys.length === 0) throw new Error('No API Key provided');
@@ -705,7 +730,6 @@
       const manualVid = extractVideoId(liveVideoIdInput.value.trim());
       if (manualVid) return manualVid;
 
-      // 30 സെക്കൻഡിൽ ഒരിക്കൽ ലൈവ് വീഡിയോ ഉണ്ടോ എന്ന് പരിശോധിക്കുന്നു
       const now = Date.now();
       if (detectedLiveVideoId && (now - lastLiveCheckTime < 30000)) {
         return detectedLiveVideoId;
@@ -762,20 +786,26 @@
           const vidId = await findActiveLiveVideo(resolvedChannelId);
           if (vidId) {
             const vidData = await fetchWithKeyRotation(
-              (key) => `https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${encodeURIComponent(vidId)}&key=${encodeURIComponent(key)}`
+              (key) => `https://www.googleapis.com/youtube/v3/videos?part=statistics,liveStreamingDetails&id=${encodeURIComponent(vidId)}&key=${encodeURIComponent(key)}`
             );
             if (vidData.items && vidData.items.length > 0) {
-              const vStats = vidData.items[0].statistics;
-              if (vStats && vStats.likeCount !== undefined) {
-                updateLikeCountUI(vStats.likeCount);
+              const vItem = vidData.items[0];
+              if (vItem.statistics && vItem.statistics.likeCount !== undefined) {
+                updateLikeCountUI(vItem.statistics.likeCount);
               }
-              statusNote = 'Live Stream & Likes Active';
+              if (vItem.liveStreamingDetails && vItem.liveStreamingDetails.concurrentViewers !== undefined) {
+                updateWatchCountUI(vItem.liveStreamingDetails.concurrentViewers);
+              } else {
+                updateWatchCountUI(0);
+              }
+              statusNote = 'Live Stream, Likes & Viewers Active';
             }
           } else {
+            updateWatchCountUI(0);
             statusNote = 'Connected (Waiting for Live)';
           }
         } catch (liveErr) {
-          statusNote = 'Subs Live (Like quota limit)';
+          statusNote = 'Subs Live (Live check paused)';
         }
 
         setConnectionState('connected', statusNote);
@@ -826,6 +856,7 @@
     testPopBtn.addEventListener('click', () => {
       updateSubCountUI(currentSubCount + 1);
       updateLikeCountUI(currentLikeCount + 1);
+      updateWatchCountUI(currentWatchCount + 1);
     });
 
     loadSavedData();
