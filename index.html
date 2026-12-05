@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1920x320 HD YouTube Live Overlay with QR</title>
+  <title>1920x320 HD YouTube Live Overlay with Flying Birds & Direct QR</title>
   <style>
     * {
       box-sizing: border-box;
@@ -42,12 +42,12 @@
       height: 100%;
       position: relative;
       border-radius: 36px;
-      background: linear-gradient(115deg, rgba(10, 15, 30, 0.96) 0%, rgba(20, 29, 52, 0.95) 55%, rgba(15, 23, 42, 0.97) 100%);
+      background: linear-gradient(115deg, rgba(9, 14, 28, 0.96) 0%, rgba(22, 33, 62, 0.95) 50%, rgba(12, 20, 38, 0.97) 100%);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 36px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.88), inset 0 1px 2px rgba(255, 255, 255, 0.18);
       overflow: hidden;
       cursor: pointer;
     }
@@ -58,14 +58,15 @@
       position: absolute;
       inset: 0;
       border-radius: 36px;
-      padding: 3px;
-      background: linear-gradient(90deg, #ef4444, #38bdf8, #4ade80, #f59e0b, #ef4444);
+      padding: 3.5px;
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #4ade80, #38bdf8, #a855f7, #ef4444);
       background-size: 300% 300%;
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
-      animation: borderFlow 6s linear infinite;
+      animation: borderFlow 5s linear infinite;
       pointer-events: none;
+      z-index: 10;
     }
 
     /* ബാനറിനുള്ളിലൂടെ നീങ്ങുന്ന HD ഷൈൻ ലൈറ്റ് */
@@ -74,12 +75,13 @@
       position: absolute;
       top: 0;
       left: -100%;
-      width: 50%;
+      width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
       transform: skewX(-25deg);
-      animation: lightSweep 5s infinite ease-in-out;
+      animation: lightSweep 4.5s infinite ease-in-out;
       pointer-events: none;
+      z-index: 1;
     }
 
     @keyframes borderFlow {
@@ -89,8 +91,102 @@
     }
 
     @keyframes lightSweep {
-      0%, 60% { left: -100%; }
+      0%, 55% { left: -100%; }
       100% { left: 200%; }
+    }
+
+    /* പശ്ചാത്തലത്തിൽ പറന്നുപോകുന്ന പക്ഷികളുടെ ആനിമേഷൻ (Flying Birds Layer) */
+    .sky-birds-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bird-container {
+      position: absolute;
+      left: -120px;
+      will-change: transform;
+      animation-name: flyAcross;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .bird-1 { top: 22px; animation-duration: 13s; animation-delay: 0s; transform: scale(0.95); }
+    .bird-2 { top: 52px; animation-duration: 15s; animation-delay: 2.2s; transform: scale(0.75); }
+    .bird-3 { top: 34px; animation-duration: 14s; animation-delay: 5.5s; transform: scale(0.85); }
+    .bird-4 { top: 68px; animation-duration: 16.5s; animation-delay: 8s; transform: scale(0.65); }
+    .bird-5 { top: 18px; animation-duration: 12.5s; animation-delay: 10.5s; transform: scale(0.8); }
+
+    @keyframes flyAcross {
+      0% {
+        transform: translateX(-100px) translateY(0px);
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.75;
+      }
+      25% {
+        transform: translateX(480px) translateY(-16px);
+      }
+      50% {
+        transform: translateX(980px) translateY(10px);
+      }
+      75% {
+        transform: translateX(1480px) translateY(-14px);
+      }
+      92% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateX(2050px) translateY(4px);
+        opacity: 0;
+      }
+    }
+
+    .bird-svg {
+      width: 44px;
+      height: 24px;
+      overflow: visible;
+    }
+
+    .wing-left {
+      transform-origin: 22px 14px;
+      animation: flapLeft 0.55s infinite alternate ease-in-out;
+    }
+
+    .wing-right {
+      transform-origin: 22px 14px;
+      animation: flapRight 0.55s infinite alternate ease-in-out;
+    }
+
+    @keyframes flapLeft {
+      0% { transform: rotate(-22deg) scaleY(1); }
+      100% { transform: rotate(28deg) scaleY(0.75); }
+    }
+
+    @keyframes flapRight {
+      0% { transform: rotate(22deg) scaleY(1); }
+      100% { transform: rotate(-28deg) scaleY(0.75); }
+    }
+
+    /* തിളങ്ങുന്ന ഫ്ലോട്ടിംഗ് പാർട്ടിക്കിളുകൾ */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.7);
+      box-shadow: 0 0 12px #38bdf8;
+      animation: floatSparkle 6s infinite ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.2; }
+      50% { transform: translateY(-35px) scale(1.3); opacity: 0.9; }
     }
 
     /* ഇടതുവശം: ലോഗോയും ചാനൽ പേരും */
@@ -98,7 +194,7 @@
       display: flex;
       align-items: center;
       gap: 24px;
-      z-index: 2;
+      z-index: 3;
       flex-shrink: 0;
     }
 
@@ -107,15 +203,16 @@
       height: 170px;
       border-radius: 50%;
       padding: 5px;
-      background: linear-gradient(135deg, #ef4444, #f97316, #ef4444);
-      box-shadow: 0 0 30px rgba(239, 68, 68, 0.65);
-      animation: avatarPulse 3s infinite ease-in-out;
+      background: linear-gradient(135deg, #ef4444, #f59e0b, #38bdf8, #ef4444);
+      background-size: 200% 200%;
+      box-shadow: 0 0 32px rgba(239, 68, 68, 0.7);
+      animation: avatarPulse 3s infinite ease-in-out, borderFlow 4s linear infinite;
       flex-shrink: 0;
     }
 
     @keyframes avatarPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(239, 68, 68, 0.6); }
-      50% { transform: scale(1.03); box-shadow: 0 0 42px rgba(239, 68, 68, 0.95); }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
     }
 
     .channel-avatar {
@@ -150,7 +247,7 @@
       flex-direction: column;
       justify-content: center;
       gap: 10px;
-      max-width: 340px;
+      max-width: 350px;
     }
 
     .live-badge-row {
@@ -163,14 +260,15 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(239, 68, 68, 0.2);
+      background: rgba(239, 68, 68, 0.22);
       border: 1.5px solid #ef4444;
-      color: #fca5a5;
+      color: #fecaca;
       font-size: 16px;
       font-weight: 800;
-      padding: 5px 14px;
+      padding: 5px 15px;
       border-radius: 20px;
       letter-spacing: 1.2px;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.35);
     }
 
     .status-dot {
@@ -183,7 +281,7 @@
     .status-dot.connected {
       background: #22c55e;
       box-shadow: 0 0 12px #22c55e;
-      animation: dotBlink 1.5s infinite;
+      animation: dotBlink 1.4s infinite;
     }
 
     .status-dot.error {
@@ -197,16 +295,18 @@
     }
 
     .channel-title {
-      font-size: 36px;
+      font-size: 38px;
       font-weight: 900;
-      color: #ffffff;
+      background: linear-gradient(90deg, #ffffff 0%, #e2e8f0 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       text-transform: uppercase;
       letter-spacing: 1px;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
     }
 
     .bar-status-pill {
@@ -223,27 +323,29 @@
       display: flex;
       align-items: center;
       gap: 20px;
-      z-index: 2;
+      z-index: 3;
     }
 
     .stat-card {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
       border-radius: 24px;
-      padding: 18px 28px;
-      min-width: 225px;
+      padding: 18px 26px;
+      min-width: 222px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
       position: relative;
       overflow: hidden;
+      transition: transform 0.3s ease;
     }
 
-    .stat-card.subs-card { border-bottom: 4px solid #ef4444; }
-    .stat-card.likes-card { border-bottom: 4px solid #38bdf8; }
-    .stat-card.watch-card { border-bottom: 4px solid #4ade80; }
+    .stat-card.subs-card { border-bottom: 4px solid #ef4444; box-shadow: 0 10px 25px rgba(239, 68, 68, 0.18); }
+    .stat-card.likes-card { border-bottom: 4px solid #38bdf8; box-shadow: 0 10px 25px rgba(56, 189, 248, 0.18); }
+    .stat-card.watch-card { border-bottom: 4px solid #4ade80; box-shadow: 0 10px 25px rgba(74, 222, 128, 0.18); }
 
     .stat-header {
       display: flex;
@@ -277,13 +379,13 @@
     }
 
     .pop-anim {
-      transform: scale(1.18);
+      transform: scale(1.2);
       color: #4ade80 !important;
-      text-shadow: 0 0 25px rgba(74, 222, 128, 0.9);
+      text-shadow: 0 0 28px rgba(74, 222, 128, 0.95);
     }
 
     .bell-anim {
-      animation: bellRing 2.8s infinite ease-in-out;
+      animation: bellRing 2.6s infinite ease-in-out;
       transform-origin: top center;
     }
 
@@ -295,18 +397,19 @@
       95% { transform: rotate(-12deg); }
     }
 
-    /* വലതുവശം: ആനിമേറ്റഡ് QR കോഡ് ബോക്സ് */
+    /* വലതുവശം: ഡയറക്ട് QR കോഡ് ബോക്സ് */
     .right-qr-section {
       display: flex;
       align-items: center;
       gap: 18px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
       border-radius: 26px;
       padding: 14px 20px;
-      z-index: 2;
+      z-index: 3;
       flex-shrink: 0;
-      box-shadow: 0 0 25px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.22);
     }
 
     .qr-text-col {
@@ -322,10 +425,16 @@
       color: #ffffff;
       font-size: 14px;
       font-weight: 800;
-      padding: 5px 12px;
+      padding: 5px 13px;
       border-radius: 20px;
       letter-spacing: 1px;
-      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.55);
+      animation: subGlow 2.2s infinite ease-in-out;
+    }
+
+    @keyframes subGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
 
     .qr-title {
@@ -337,8 +446,12 @@
 
     .qr-sub {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: #38bdf8;
+      max-width: 150px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .qr-frame {
@@ -346,12 +459,12 @@
       height: 175px;
       background: #ffffff;
       border-radius: 18px;
-      padding: 10px;
+      padding: 8px;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
       overflow: hidden;
     }
 
@@ -362,21 +475,20 @@
       display: block;
     }
 
-    /* QR കോഡിന് മുകളിലൂടെ സ്കാൻ ചെയ്യുന്ന ലേസർ ലൈൻ ആനിമേഷൻ */
     .qr-scan-line {
       position: absolute;
       left: 8px;
       right: 8px;
-      height: 3px;
+      height: 3.5px;
       background: linear-gradient(90deg, transparent, #ef4444, #38bdf8, transparent);
-      box-shadow: 0 0 10px #ef4444;
-      animation: qrScan 2.6s infinite ease-in-out;
+      box-shadow: 0 0 12px #ef4444;
+      animation: qrScan 2.4s infinite ease-in-out;
       pointer-events: none;
     }
 
     @keyframes qrScan {
-      0%, 100% { top: 12px; opacity: 0.85; }
-      50% { top: 158px; opacity: 1; }
+      0%, 100% { top: 10px; opacity: 0.85; }
+      50% { top: 160px; opacity: 1; }
     }
 
     /* സെറ്റിംഗ്സ് മോഡൽ */
@@ -401,7 +513,7 @@
       border: 1px solid #334155;
       border-radius: 16px;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 20px;
@@ -444,7 +556,7 @@
 
     .key-badge { font-size: 10px; color: #38bdf8; font-weight: 700; }
 
-    .form-group input {
+    .form-group input[type="text"] {
       width: 100%;
       padding: 9px 10px;
       border-radius: 8px;
@@ -453,6 +565,44 @@
       color: #fff;
       font-size: 12.5px;
       user-select: text;
+    }
+
+    .qr-upload-box {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 11px;
+    }
+
+    .qr-upload-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .upload-label-btn {
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .clear-qr-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
     .prism-link-box {
@@ -530,7 +680,46 @@
   <!-- 1920 x 320 HD ബാനർ കണ്ടെയ്നർ -->
   <div class="canvas-1920x320" id="canvasBox">
     <div class="hd-banner" id="subBar" title="Tap anywhere on banner to open settings">
-      
+
+      <!-- പക്ഷികൾ പറന്നുപോകുന്ന HD ആനിമേഷൻ ലെയർ -->
+      <div class="sky-birds-layer">
+        <div class="bird-container bird-1">
+          <svg class="bird-svg" viewBox="0 0 44 24">
+            <path class="wing-left" d="M22 14 Q12 2 2 8 Q12 10 22 14" fill="#38bdf8" />
+            <path class="wing-right" d="M22 14 Q32 2 42 8 Q32 10 22 14" fill="#e0f2fe" />
+          </svg>
+        </div>
+        <div class="bird-container bird-2">
+          <svg class="bird-svg" viewBox="0 0 44 24">
+            <path class="wing-left" d="M22 14 Q12 2 2 8 Q12 10 22 14" fill="#f87171" />
+            <path class="wing-right" d="M22 14 Q32 2 42 8 Q32 10 22 14" fill="#fecaca" />
+          </svg>
+        </div>
+        <div class="bird-container bird-3">
+          <svg class="bird-svg" viewBox="0 0 44 24">
+            <path class="wing-left" d="M22 14 Q12 2 2 8 Q12 10 22 14" fill="#4ade80" />
+            <path class="wing-right" d="M22 14 Q32 2 42 8 Q32 10 22 14" fill="#dcfce7" />
+          </svg>
+        </div>
+        <div class="bird-container bird-4">
+          <svg class="bird-svg" viewBox="0 0 44 24">
+            <path class="wing-left" d="M22 14 Q12 2 2 8 Q12 10 22 14" fill="#fbbf24" />
+            <path class="wing-right" d="M22 14 Q32 2 42 8 Q32 10 22 14" fill="#fef3c7" />
+          </svg>
+        </div>
+        <div class="bird-container bird-5">
+          <svg class="bird-svg" viewBox="0 0 44 24">
+            <path class="wing-left" d="M22 14 Q12 2 2 8 Q12 10 22 14" fill="#a855f7" />
+            <path class="wing-right" d="M22 14 Q32 2 42 8 Q32 10 22 14" fill="#f3e8ff" />
+          </svg>
+        </div>
+
+        <!-- തിളങ്ങുന്ന സ്പാർക്കിളുകൾ -->
+        <div class="sparkle" style="left: 28%; bottom: 25px; animation-delay: 0.5s;"></div>
+        <div class="sparkle" style="left: 52%; bottom: 35px; animation-delay: 2s;"></div>
+        <div class="sparkle" style="left: 74%; bottom: 20px; animation-delay: 3.5s;"></div>
+      </div>
+
       <!-- ഇടതുവശം: ചാനൽ ലോഗോ & പേര് -->
       <div class="left-section">
         <div class="avatar-ring">
@@ -583,7 +772,7 @@
         </div>
       </div>
 
-      <!-- വലതുവശം: QR കോഡ് -->
+      <!-- വലതുവശം: ഡയറക്ട് QR കോഡ് -->
       <div class="right-qr-section">
         <div class="qr-text-col">
           <span class="qr-badge">SCAN ME</span>
@@ -591,7 +780,7 @@
           <div class="qr-sub" id="qrLabelText">@kinggopan</div>
         </div>
         <div class="qr-frame">
-          <img id="qrCodeImg" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https%3A%2F%2Fwww.youtube.com%2F%40kinggopan%3Fsub_confirmation%3D1" alt="Channel QR Code" />
+          <img id="qrCodeImg" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https%3A%2F%2Fwww.youtube.com%2F%40kinggopan%3Fsub_confirmation%3D1" alt="QR Code" />
           <div class="qr-scan-line"></div>
         </div>
       </div>
@@ -608,10 +797,33 @@
       </div>
 
       <div class="prism-link-box">
-        <label>PRISM Live Overlay URL (Set Browser Size: 1920 × 320)</label>
+        <label>PRISM Live Overlay URL (Set Size: 1920 × 320)</label>
         <div class="copy-row">
           <input type="text" id="prismUrlInput" readonly value="" />
           <button class="copy-btn" id="copyUrlBtn">Copy Link</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Channel Name (Change Display Name Here)</label>
+        <input type="text" id="customNameInput" placeholder="Enter your Channel Name" />
+      </div>
+
+      <div class="form-group">
+        <label>Channel ID or @handle (for Stats & Auto QR)</label>
+        <input type="text" id="channelIdInput" placeholder="e.g. @kinggopan or UC..." />
+      </div>
+
+      <!-- ഡയറക്ട് QR കോഡ് അപ്ലോഡ് / ലിങ്ക് സെക്ഷൻ -->
+      <div class="qr-upload-box">
+        <label style="font-size: 11.5px; font-weight: 700; color: #38bdf8; display: block; margin-bottom: 5px;">
+          Direct QR Code (Upload Photo OR Paste Link/Image URL)
+        </label>
+        <input type="text" id="qrUrlInput" placeholder="Paste Link or Direct QR Image URL (.png/.jpg)" style="width:100%; padding:8px; border-radius:6px; border:1px solid #334155; background:#1e293b; color:#fff; font-size:12px;" />
+        <div class="qr-upload-row">
+          <label class="upload-label-btn" for="qrFileInput">📁 Upload QR Image</label>
+          <input type="file" id="qrFileInput" accept="image/*" style="display: none;" />
+          <button type="button" class="clear-qr-btn" id="clearQrBtn">Reset Auto QR</button>
         </div>
       </div>
 
@@ -631,23 +843,8 @@
       </div>
 
       <div class="form-group">
-        <label>Channel ID (UC... or @handle)</label>
-        <input type="text" id="channelIdInput" placeholder="e.g. @kinggopan or UC..." />
-      </div>
-
-      <div class="form-group">
         <label>Live Video ID / URL (Optional - Auto-detected)</label>
         <input type="text" id="liveVideoIdInput" placeholder="Auto-detects live, or paste Live Link/ID" />
-      </div>
-
-      <div class="form-group">
-        <label>QR Code Link (Optional - Auto-links to Channel)</label>
-        <input type="text" id="qrUrlInput" placeholder="Leave blank for YouTube Subscribe QR" />
-      </div>
-
-      <div class="form-group">
-        <label>Custom Display Name (Optional)</label>
-        <input type="text" id="customNameInput" placeholder="GOPANKING VLOGGER" />
       </div>
 
       <div class="btn-row">
@@ -670,6 +867,8 @@
     const channelIdInput = document.getElementById('channelIdInput');
     const liveVideoIdInput = document.getElementById('liveVideoIdInput');
     const qrUrlInput = document.getElementById('qrUrlInput');
+    const qrFileInput = document.getElementById('qrFileInput');
+    const clearQrBtn = document.getElementById('clearQrBtn');
     const customNameInput = document.getElementById('customNameInput');
     const prismUrlInput = document.getElementById('prismUrlInput');
     const copyUrlBtn = document.getElementById('copyUrlBtn');
@@ -697,8 +896,8 @@
     let detectedLiveVideoId = '';
     let lastLiveCheckTime = 0;
     let activeKeyIndex = 0;
+    let uploadedQrDataUrl = localStorage.getItem('yt_qr_uploaded_img') || '';
 
-    // 1920x320 ക്യാൻവാസ് ഏത് സ്ക്രീനിലും മുറിയാതെ കാണാൻ സ്കെയിൽ ചെയ്യുന്നു
     function scaleCanvasToFit() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
@@ -721,12 +920,25 @@
     }
 
     function updateQrCode() {
+      // 1. ഗാലറിയിൽ നിന്നും നേരിട്ട് അപ്ലോഡ് ചെയ്ത QR ഇമേജ് ഉണ്ടെങ്കിൽ അത് കാണിക്കുന്നു
+      if (uploadedQrDataUrl) {
+        qrCodeImg.src = uploadedQrDataUrl;
+        qrLabelText.textContent = customNameInput.value.trim() || 'SCAN QR';
+        return;
+      }
+
       const customQr = qrUrlInput.value.trim();
       const ch = channelIdInput.value.trim();
       let targetUrl = 'https://www.youtube.com/@kinggopan?sub_confirmation=1';
       let label = '@kinggopan';
 
       if (customQr) {
+        // നേരിട്ടുള്ള ഇമേജ് URL ആണെങ്കിൽ അത് തന്നെ കാണിക്കുന്നു
+        if (/\.(png|jpg|jpeg|webp|gif|svg)(\?.*)?$/i.test(customQr) || customQr.startsWith('data:image')) {
+          qrCodeImg.src = customQr;
+          qrLabelText.textContent = customNameInput.value.trim() || 'SCAN QR';
+          return;
+        }
         targetUrl = customQr.startsWith('http') ? customQr : `https://${customQr}`;
         label = 'SCAN LINK';
       } else if (ch) {
@@ -743,6 +955,30 @@
       qrLabelText.textContent = label;
       qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=4&data=${encodeURIComponent(targetUrl)}`;
     }
+
+    // നേരിട്ട് ഗാലറിയിൽ നിന്നും QR ഇമേജ് തിരഞ്ഞെടുക്കുമ്പോൾ
+    qrFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        uploadedQrDataUrl = evt.target.result;
+        localStorage.setItem('yt_qr_uploaded_img', uploadedQrDataUrl);
+        updateQrCode();
+        setConnectionState('connected', 'Custom QR Image Loaded!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    clearQrBtn.addEventListener('click', () => {
+      uploadedQrDataUrl = '';
+      qrUrlInput.value = '';
+      qrFileInput.value = '';
+      localStorage.removeItem('yt_qr_uploaded_img');
+      localStorage.removeItem('yt_qr_custom_url');
+      updateQrCode();
+      updatePrismUrl();
+    });
 
     function getAvailableKeys() {
       return [
@@ -858,8 +1094,19 @@
       settingsModal.classList.add('hidden');
     });
 
-    [apiKey1Input, apiKey2Input, apiKey3Input, channelIdInput, liveVideoIdInput, qrUrlInput, customNameInput].forEach(inp => {
+    customNameInput.addEventListener('input', () => {
+      const val = customNameInput.value.trim();
+      displayChannelName.textContent = val || 'GOPANKING VLOGGER';
+      updatePrismUrl();
+      updateQrCode();
+    });
+
+    [apiKey1Input, apiKey2Input, apiKey3Input, channelIdInput, liveVideoIdInput, qrUrlInput].forEach(inp => {
       inp.addEventListener('input', () => {
+        if (inp === qrUrlInput && qrUrlInput.value.trim()) {
+          uploadedQrDataUrl = '';
+          localStorage.removeItem('yt_qr_uploaded_img');
+        }
         updatePrismUrl();
         updateQrCode();
       });
