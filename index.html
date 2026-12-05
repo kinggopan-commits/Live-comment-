@@ -3,131 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1920x320 HD YouTube Live Overlay</title>
+  <title>1920x180 Slim Gaming Bottom Overlay</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
       width: 100%; height: 100%; background: transparent; overflow: hidden;
       font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-      display: flex; align-items: center; justify-content: center;
+      display: flex; align-items: flex-end; justify-content: center;
     }
 
-    .canvas-1920x320 {
-      width: 1920px; height: 320px; position: relative;
+    .canvas-1920x180 {
+      width: 1920px; height: 180px; position: relative;
       display: flex; align-items: center; justify-content: center;
-      padding: 18px 28px; transform-origin: center center;
+      transform-origin: bottom center;
     }
 
-    .hd-banner {
-      width: 100%; height: 100%; position: relative; border-radius: 36px;
-      background: linear-gradient(115deg, rgba(10, 15, 30, 0.96), rgba(22, 33, 62, 0.95), rgba(12, 20, 38, 0.97));
+    .gaming-bar {
+      width: 100%; height: 100%; position: relative;
+      background: linear-gradient(90deg, #0b0f19 0%, #1a120b 30%, #2b180a 55%, #0f172a 85%, #090d16 100%);
+      border-top: 3px solid #f59e0b;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 36px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-      overflow: hidden; cursor: pointer; border: 3px solid #ef4444;
-      animation: borderGlow 4s infinite alternate;
+      padding: 10px 26px; overflow: hidden; cursor: pointer;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.85);
+      animation: topBorderGlow 4s infinite alternate;
     }
 
-    @keyframes borderGlow {
-      0% { border-color: #ef4444; box-shadow: 0 0 25px rgba(239, 68, 68, 0.5); }
-      50% { border-color: #38bdf8; box-shadow: 0 0 25px rgba(56, 189, 248, 0.5); }
-      100% { border-color: #4ade80; box-shadow: 0 0 25px rgba(74, 222, 128, 0.5); }
+    @keyframes topBorderGlow {
+      0% { border-top-color: #ef4444; }
+      50% { border-top-color: #f59e0b; }
+      100% { border-top-color: #38bdf8; }
     }
 
-    /* പക്ഷികൾ പറക്കുന്ന ആനിമേഷൻ */
     .birds-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
     .bird {
-      position: absolute; left: -80px; width: 40px; height: 22px;
-      animation: flyAcross 14s linear infinite; opacity: 0.75;
+      position: absolute; left: -60px; width: 34px; height: 18px;
+      animation: flyAcross 13s linear infinite; opacity: 0.7;
     }
-    .bird.b1 { top: 24px; animation-duration: 12s; }
-    .bird.b2 { top: 55px; animation-duration: 15s; animation-delay: 3s; transform: scale(0.8); }
-    .bird.b3 { top: 38px; animation-duration: 13.5s; animation-delay: 7s; transform: scale(0.9); }
+    .bird.b1 { top: 14px; animation-duration: 11s; }
+    .bird.b2 { top: 38px; animation-duration: 14s; animation-delay: 3.5s; transform: scale(0.8); }
+    .bird.b3 { top: 22px; animation-duration: 12.5s; animation-delay: 7s; transform: scale(0.9); }
 
     @keyframes flyAcross {
-      0% { transform: translateX(-80px) translateY(0); }
-      25% { transform: translateX(500px) translateY(-15px); }
-      50% { transform: translateX(1000px) translateY(10px); }
-      75% { transform: translateX(1500px) translateY(-12px); }
-      100% { transform: translateX(2020px) translateY(0); }
+      0% { transform: translateX(-60px) translateY(0); }
+      25% { transform: translateX(480px) translateY(-10px); }
+      50% { transform: translateX(960px) translateY(8px); }
+      75% { transform: translateX(1440px) translateY(-10px); }
+      100% { transform: translateX(1980px) translateY(0); }
     }
-
-    .wing { transform-origin: 20px 12px; animation: flap 0.5s infinite alternate ease-in-out; }
+    .wing { transform-origin: 17px 10px; animation: flap 0.45s infinite alternate ease-in-out; }
     @keyframes flap { 0% { transform: scaleY(1); } 100% { transform: scaleY(-0.6); } }
 
-    .left-section { display: flex; align-items: center; gap: 24px; z-index: 3; }
-    .avatar-ring {
-      width: 170px; height: 170px; border-radius: 50%; padding: 5px;
-      background: linear-gradient(135deg, #ef4444, #f59e0b);
-      box-shadow: 0 0 28px rgba(239, 68, 68, 0.7); flex-shrink: 0;
+    .left-qr-social {
+      display: flex; align-items: center; gap: 16px; z-index: 3; flex-shrink: 0;
     }
-    .channel-avatar {
+    .qr-box {
+      width: 148px; height: 148px; background: #ffffff; border-radius: 12px;
+      padding: 6px; position: relative; overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7); border: 2px solid #f59e0b;
+    }
+    .qr-box img { width: 100%; height: 100%; object-fit: contain; }
+    .qr-scan {
+      position: absolute; left: 4px; right: 4px; height: 2.5px; background: #ef4444;
+      box-shadow: 0 0 8px #ef4444; animation: qrLine 2.2s infinite ease-in-out;
+    }
+    @keyframes qrLine { 0%, 100% { top: 6px; } 50% { top: 138px; } }
+
+    .social-list { display: flex; flex-direction: column; gap: 10px; }
+    .social-item { display: flex; align-items: center; gap: 10px; }
+    .s-badge {
+      padding: 4px 9px; border-radius: 6px; font-size: 13px; font-weight: 900;
+      color: #fff; min-width: 44px; text-align: center;
+    }
+    .s-upi { background: #6366f1; }
+    .s-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+    .s-yt { background: #ef4444; }
+    .s-text { font-size: 20px; font-weight: 800; color: #f8fafc; letter-spacing: 0.5px; }
+
+    .center-brand {
+      display: flex; align-items: center; gap: 20px; z-index: 3;
+    }
+    .avatar-circle {
+      width: 142px; height: 142px; border-radius: 50%; padding: 4px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.6); flex-shrink: 0;
+    }
+    .avatar-inner {
       width: 100%; height: 100%; border-radius: 50%; background: #1e293b;
-      overflow: hidden; display: flex; align-items: center; justify-content: center; border: 3px solid #fff;
+      overflow: hidden; display: flex; align-items: center; justify-content: center; border: 2.5px solid #fff;
     }
-    .channel-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .yt-play {
-      width: 0; height: 0; border-top: 22px solid transparent;
-      border-bottom: 22px solid transparent; border-left: 38px solid #fff; margin-left: 6px;
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+    .promo-text-box { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .top-shout {
+      font-size: 22px; font-weight: 900; color: #ffffff; letter-spacing: 1.5px;
+      text-transform: uppercase; transform: rotate(-2deg);
+      text-shadow: 0 3px 10px rgba(0,0,0,0.8);
     }
-
-    .channel-details { display: flex; flex-direction: column; gap: 10px; max-width: 350px; }
-    .live-tag {
-      display: inline-flex; align-items: center; gap: 8px; width: max-content;
-      background: rgba(239, 68, 68, 0.25); border: 1.5px solid #ef4444;
-      color: #fecaca; font-size: 16px; font-weight: 800; padding: 5px 14px; border-radius: 20px;
+    .main-banner-title {
+      font-size: 54px; font-weight: 900; text-transform: uppercase; line-height: 1.05;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
+      animation: titlePulse 2.5s infinite ease-in-out;
     }
-    .status-dot { width: 12px; height: 12px; border-radius: 50%; background: #f59e0b; }
-    .status-dot.connected { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
-    .status-dot.error { background: #ef4444; }
+    @keyframes titlePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    .status-line { font-size: 14px; font-weight: 700; color: #94a3b8; margin-top: 4px; }
 
-    .channel-title {
-      font-size: 36px; font-weight: 900; color: #fff; text-transform: uppercase;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .right-counters {
+      display: flex; align-items: center; gap: 18px; z-index: 3;
+      margin-right: 260px;
     }
-    .bar-status { font-size: 16px; font-weight: 600; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .center-stats { display: flex; align-items: center; gap: 20px; z-index: 3; }
-    .stat-card {
-      background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px; padding: 18px 26px; min-width: 220px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    .mini-stat {
+      background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px; padding: 10px 18px; min-width: 145px;
+      display: flex; flex-direction: column; align-items: center;
     }
-    .stat-card.subs { border-bottom: 4px solid #ef4444; }
-    .stat-card.likes { border-bottom: 4px solid #38bdf8; }
-    .stat-card.watch { border-bottom: 4px solid #4ade80; }
+    .mini-stat.likes { border-bottom: 3.5px solid #38bdf8; }
+    .mini-stat.subs { border-bottom: 3.5px solid #ef4444; }
+    .mini-stat.watch { border-bottom: 3.5px solid #4ade80; }
 
-    .stat-label { font-size: 17px; font-weight: 800; letter-spacing: 1.2px; margin-bottom: 6px; }
-    .subs .stat-label { color: #f87171; }
-    .likes .stat-label { color: #38bdf8; }
-    .watch .stat-label { color: #4ade80; }
+    .m-label { font-size: 13px; font-weight: 800; letter-spacing: 1px; margin-bottom: 2px; }
+    .likes .m-label { color: #38bdf8; }
+    .subs .m-label { color: #f87171; }
+    .watch .m-label { color: #4ade80; }
 
-    .stat-num {
-      font-size: 56px; font-weight: 900; color: #fff; line-height: 1.05;
+    .m-val {
+      font-size: 38px; font-weight: 900; color: #ffffff; line-height: 1.05;
       font-variant-numeric: tabular-nums; transition: transform 0.3s ease, color 0.3s ease;
     }
-    .pop-anim { transform: scale(1.18); color: #4ade80 !important; }
+    .pop-anim { transform: scale(1.2); color: #4ade80 !important; }
 
-    .right-qr {
-      display: flex; align-items: center; gap: 18px;
-      background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(56, 189, 248, 0.5);
-      border-radius: 26px; padding: 14px 20px; z-index: 3;
-    }
-    .qr-texts { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 6px; }
-    .qr-badge { background: #ef4444; color: #fff; font-size: 14px; font-weight: 800; padding: 5px 12px; border-radius: 20px; }
-    .qr-title { font-size: 22px; font-weight: 900; color: #fff; line-height: 1.2; }
-    .qr-sub { font-size: 14px; font-weight: 700; color: #38bdf8; max-width: 145px; overflow: hidden; text-overflow: ellipsis; }
-    .qr-frame {
-      width: 175px; height: 175px; background: #fff; border-radius: 18px;
-      padding: 8px; position: relative; overflow: hidden;
-    }
-    .qr-frame img { width: 100%; height: 100%; object-fit: contain; }
-    .qr-line {
-      position: absolute; left: 8px; right: 8px; height: 3px; background: #ef4444;
-      box-shadow: 0 0 10px #ef4444; animation: scan 2.4s infinite ease-in-out;
-    }
-    @keyframes scan { 0%, 100% { top: 10px; } 50% { top: 160px; } }
-
-    /* സെറ്റിംഗ്സ് മോഡൽ */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9);
       display: flex; align-items: center; justify-content: center; z-index: 999; padding: 14px;
@@ -139,68 +144,79 @@
     }
     .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .close-btn { background: #1e293b; border: none; color: #fff; width: 30px; height: 30px; border-radius: 8px; font-size: 16px; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 11.5px; color: #94a3b8; margin-bottom: 4px; font-weight: 600; }
+    .field { margin-bottom: 9px; }
+    .field label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 3px; font-weight: 600; }
     .field input[type="text"] {
-      width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #334155;
-      background: #1e293b; color: #fff; font-size: 12.5px; user-select: text;
+      width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #334155;
+      background: #1e293b; color: #fff; font-size: 12px; user-select: text;
     }
-    .link-box { background: #1e293b; border: 1px dashed #38bdf8; padding: 10px; border-radius: 10px; margin-bottom: 12px; }
-    .copy-row { display: flex; gap: 6px; margin-top: 5px; }
-    .copy-row input { flex: 1; padding: 7px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 11px; }
-    .btn { padding: 10px 14px; border: none; border-radius: 8px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .link-box { background: #1e293b; border: 1px dashed #38bdf8; padding: 9px; border-radius: 10px; margin-bottom: 10px; }
+    .copy-row { display: flex; gap: 6px; margin-top: 4px; }
+    .copy-row input { flex: 1; padding: 6px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 11px; user-select: text; }
+    .btn { padding: 9px 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
     .btn-blue { background: #0284c7; color: #fff; }
     .btn-red { background: #ef4444; color: #fff; flex: 1; }
     .btn-green { background: #22c55e; color: #052e16; flex: 1; }
-    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
-    .status-box { margin-top: 10px; padding: 8px; border-radius: 8px; background: #1e293b; text-align: center; font-size: 12px; color: #fbbf24; }
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .status-box { margin-top: 8px; padding: 7px; border-radius: 8px; background: #1e293b; text-align: center; font-size: 11.5px; color: #fbbf24; }
   </style>
 </head>
 <body>
 
-  <div class="canvas-1920x320" id="canvasBox">
-    <div class="hd-banner" id="subBar">
+  <div class="canvas-1920x180" id="canvasBox">
+    <div class="gaming-bar" id="subBar">
       <div class="birds-layer">
-        <svg class="bird b1" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#38bdf8"/></svg>
-        <svg class="bird b2" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#f87171"/></svg>
+        <svg class="bird b1" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#fde047"/></svg>
+        <svg class="bird b2" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#38bdf8"/></svg>
         <svg class="bird b3" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#4ade80"/></svg>
       </div>
 
-      <div class="left-section">
-        <div class="avatar-ring">
-          <div class="channel-avatar" id="avatarBox"><div class="yt-play"></div></div>
-        </div>
-        <div class="channel-details">
-          <div class="live-tag"><span class="status-dot" id="statusDot"></span><span>LIVE STATS</span></div>
-          <div class="channel-title" id="displayChannelName">GOPANKING VLOGGER</div>
-          <div class="bar-status" id="barStatusText">Tap banner to connect</div>
-        </div>
-      </div>
-
-      <div class="center-stats">
-        <div class="stat-card subs">
-          <div class="stat-label">SUBSCRIBERS</div>
-          <div class="stat-num" id="subCount">0</div>
-        </div>
-        <div class="stat-card likes">
-          <div class="stat-label">LIVE LIKES</div>
-          <div class="stat-num" id="likeCount">0</div>
-        </div>
-        <div class="stat-card watch">
-          <div class="stat-label">WATCHING</div>
-          <div class="stat-num" id="watchCount">0</div>
-        </div>
-      </div>
-
-      <div class="right-qr">
-        <div class="qr-texts">
-          <span class="qr-badge">SCAN ME</span>
-          <div class="qr-title">JOIN &amp;<br>SUBSCRIBE</div>
-          <div class="qr-sub" id="qrLabelText">@kinggopan</div>
-        </div>
-        <div class="qr-frame">
+      <div class="left-qr-social">
+        <div class="qr-box">
           <img id="qrCodeImg" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https%3A%2F%2Fwww.youtube.com%2F%40kinggopan%3Fsub_confirmation%3D1" alt="QR" />
-          <div class="qr-line"></div>
+          <div class="qr-scan"></div>
+        </div>
+        <div class="social-list">
+          <div class="social-item">
+            <span class="s-badge s-upi">UPI</span>
+            <span class="s-text" id="upiDisplay">GOPANKING@UPI</span>
+          </div>
+          <div class="social-item">
+            <span class="s-badge s-ig">IG</span>
+            <span class="s-text" id="igDisplay">@KINGGOPAN</span>
+          </div>
+          <div class="social-item">
+            <span class="s-badge s-yt">YT</span>
+            <span class="s-text" id="ytDisplay">@KINGGOPAN</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-brand">
+        <div class="avatar-circle">
+          <div class="avatar-inner" id="avatarBox">
+            <span style="color:#fff; font-weight:900; font-size:28px;">LIVE</span>
+          </div>
+        </div>
+        <div class="promo-text-box">
+          <div class="top-shout" id="topShoutText">LIKE ADIKKEDAA</div>
+          <div class="main-banner-title" id="displayChannelName">GOPANKING</div>
+          <div class="status-line" id="barStatusText">Tap bar to connect</div>
+        </div>
+      </div>
+
+      <div class="right-counters">
+        <div class="mini-stat likes">
+          <div class="m-label">👍 LIKES</div>
+          <div class="m-val" id="likeCount">0</div>
+        </div>
+        <div class="mini-stat subs">
+          <div class="m-label">🔔 SUBS</div>
+          <div class="m-val" id="subCount">0</div>
+        </div>
+        <div class="mini-stat watch">
+          <div class="m-label">👁️ WATCHING</div>
+          <div class="m-val" id="watchCount">0</div>
         </div>
       </div>
     </div>
@@ -209,7 +225,7 @@
   <div class="modal-bg hidden" id="settingsModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3>Overlay Settings (1920×320)</h3>
+        <h3>Gaming Bottom Bar Settings (1920×180)</h3>
         <button class="close-btn" id="closeModalBtn">✕</button>
       </div>
 
@@ -222,19 +238,34 @@
       </div>
 
       <div class="field">
-        <label>Channel Name (Display Name)</label>
-        <input type="text" id="customNameInput" placeholder="Enter Channel Name" />
+        <label>Main Channel Title (Big Yellow Text)</label>
+        <input type="text" id="customNameInput" placeholder="e.g. GOPANKING" />
       </div>
 
       <div class="field">
-        <label>Channel ID or @handle</label>
+        <label>Top Shout Text (e.g. LIKE ADIKKEDAA)</label>
+        <input type="text" id="shoutInput" placeholder="LIKE ADIKKEDAA" />
+      </div>
+
+      <div class="field">
+        <label>UPI ID (Left Top)</label>
+        <input type="text" id="upiInput" placeholder="e.g. gopanking@ybl" />
+      </div>
+
+      <div class="field">
+        <label>Instagram Handle (Left Middle)</label>
+        <input type="text" id="igInput" placeholder="e.g. @kinggopan" />
+      </div>
+
+      <div class="field">
+        <label>Channel ID or @handle (for Stats & YT Label)</label>
         <input type="text" id="channelIdInput" placeholder="@kinggopan or UC..." />
       </div>
 
       <div class="field">
         <label>Direct QR Code (Upload Photo OR Paste Link)</label>
         <input type="text" id="qrUrlInput" placeholder="Paste Link or Image URL" />
-        <div style="margin-top:6px; display:flex; gap:8px;">
+        <div style="margin-top:5px; display:flex; gap:8px;">
           <label for="qrFileInput" class="btn btn-blue" style="display:inline-block;">📁 Upload QR Image</label>
           <input type="file" id="qrFileInput" accept="image/*" style="display:none;" />
           <button type="button" class="btn" id="clearQrBtn" style="background:#334155; color:#fff;">Reset QR</button>
@@ -278,6 +309,9 @@
     const qrFileInput = document.getElementById('qrFileInput');
     const clearQrBtn = document.getElementById('clearQrBtn');
     const customNameInput = document.getElementById('customNameInput');
+    const shoutInput = document.getElementById('shoutInput');
+    const upiInput = document.getElementById('upiInput');
+    const igInput = document.getElementById('igInput');
     const prismUrlInput = document.getElementById('prismUrlInput');
     const copyUrlBtn = document.getElementById('copyUrlBtn');
     const saveConnectBtn = document.getElementById('saveConnectBtn');
@@ -288,17 +322,19 @@
     const likeCountEl = document.getElementById('likeCount');
     const watchCountEl = document.getElementById('watchCount');
     const displayChannelName = document.getElementById('displayChannelName');
+    const topShoutText = document.getElementById('topShoutText');
+    const upiDisplay = document.getElementById('upiDisplay');
+    const igDisplay = document.getElementById('igDisplay');
+    const ytDisplay = document.getElementById('ytDisplay');
     const avatarBox = document.getElementById('avatarBox');
-    const statusDot = document.getElementById('statusDot');
     const qrCodeImg = document.getElementById('qrCodeImg');
-    const qrLabelText = document.getElementById('qrLabelText');
 
     let curSubs = 0, curLikes = 0, curWatch = 0;
     let timer = null, resolvedChId = '', liveVidId = '', lastCheck = 0, keyIdx = 0;
     let uploadedQr = localStorage.getItem('yt_qr_img') || '';
 
     function scaleView() {
-      const s = Math.min(window.innerWidth / 1920, window.innerHeight / 320);
+      const s = Math.min(window.innerWidth / 1920, window.innerHeight / 180);
       canvasBox.style.transform = `scale(${s})`;
     }
     window.addEventListener('resize', scaleView);
@@ -310,36 +346,38 @@
       return m ? m[1] : val.trim();
     }
 
+    function updateTexts() {
+      displayChannelName.textContent = customNameInput.value.trim() || 'GOPANKING';
+      topShoutText.textContent = shoutInput.value.trim() || 'LIKE ADIKKEDAA';
+      upiDisplay.textContent = upiInput.value.trim() || 'GOPANKING@UPI';
+      igDisplay.textContent = igInput.value.trim() || '@KINGGOPAN';
+      const ch = channelIdInput.value.trim();
+      ytDisplay.textContent = ch ? ch.toUpperCase() : '@KINGGOPAN';
+    }
+
     function updateQr() {
       if (uploadedQr) {
         qrCodeImg.src = uploadedQr;
-        qrLabelText.textContent = customNameInput.value.trim() || 'SCAN QR';
         return;
       }
       const q = qrUrlInput.value.trim();
       const ch = channelIdInput.value.trim();
       let link = 'https://www.youtube.com/@kinggopan?sub_confirmation=1';
-      let lbl = '@kinggopan';
 
       if (q) {
         if (/\.(png|jpg|jpeg|webp|gif|svg)(\?.*)?$/i.test(q) || q.startsWith('data:image')) {
           qrCodeImg.src = q;
-          qrLabelText.textContent = customNameInput.value.trim() || 'SCAN QR';
           return;
         }
         link = q.startsWith('http') ? q : `https://${q}`;
-        lbl = 'SCAN LINK';
       } else if (ch) {
         if (ch.startsWith('UC') && ch.length >= 20) {
           link = `https://www.youtube.com/channel/${ch}?sub_confirmation=1`;
-          lbl = 'YOUTUBE';
         } else {
           const h = ch.startsWith('@') ? ch : `@${ch}`;
           link = `https://www.youtube.com/${h}?sub_confirmation=1`;
-          lbl = h;
         }
       }
-      qrLabelText.textContent = lbl;
       qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=4&data=${encodeURIComponent(link)}`;
     }
 
@@ -365,22 +403,29 @@
     });
 
     function updateUrl() {
-      const host = window.location.host || 'kinggopan-commits.github.io';
-      const path = window.location.pathname && window.location.pathname !== '/' ? window.location.pathname : '/Live-comment/';
+      let baseUrl = 'https://kinggopan-commits.github.io/Live-comment/';
+      if (window.location.protocol.startsWith('http') && window.location.host) {
+        const cleanPath = window.location.pathname.replace(/index\.html$/i, '');
+        baseUrl = `${window.location.origin}${cleanPath}`;
+      }
       const p = new URLSearchParams();
       if (apiKey1Input.value.trim()) p.set('key1', apiKey1Input.value.trim());
       if (apiKey2Input.value.trim()) p.set('key2', apiKey2Input.value.trim());
       if (channelIdInput.value.trim()) p.set('ch', channelIdInput.value.trim());
       if (extractVid(liveVideoIdInput.value.trim())) p.set('vid', extractVid(liveVideoIdInput.value.trim()));
       if (qrUrlInput.value.trim()) p.set('qr', qrUrlInput.value.trim());
-      if (customNameInput.value.trim()) p.set('name', customNameInput.value.trim());
-      prismUrlInput.value = `https://${host}${path}?${p.toString()}`;
+      if (customNameInput.value.trim() && customNameInput.value.trim() !== 'GOPANKING') p.set('name', customNameInput.value.trim());
+      if (shoutInput.value.trim() && shoutInput.value.trim() !== 'LIKE ADIKKEDAA') p.set('shout', shoutInput.value.trim());
+      if (upiInput.value.trim() && upiInput.value.trim() !== 'GOPANKING@UPI') p.set('upi', upiInput.value.trim());
+      if (igInput.value.trim() && igInput.value.trim() !== '@KINGGOPAN') p.set('ig', igInput.value.trim());
+
+      const qs = p.toString();
+      prismUrlInput.value = qs ? `${baseUrl}?${qs}` : baseUrl;
     }
 
     function setState(st, msg) {
       barStatusText.textContent = msg;
       statusText.textContent = msg;
-      statusDot.className = 'status-dot ' + (st === 'connected' ? 'connected' : st === 'error' ? 'error' : '');
       statusText.style.color = st === 'connected' ? '#4ade80' : st === 'error' ? '#f87171' : '#fbbf24';
     }
 
@@ -474,18 +519,18 @@
     subBar.addEventListener('click', () => { updateUrl(); settingsModal.classList.remove('hidden'); });
     closeModalBtn.addEventListener('click', () => settingsModal.classList.add('hidden'));
 
-    customNameInput.addEventListener('input', () => {
-      displayChannelName.textContent = customNameInput.value.trim() || 'GOPANKING VLOGGER';
-      updateUrl(); updateQr();
-    });
-
-    [apiKey1Input, apiKey2Input, channelIdInput, liveVideoIdInput, qrUrlInput].forEach(el => {
-      el.addEventListener('input', () => { updateUrl(); updateQr(); });
+    [apiKey1Input, apiKey2Input, channelIdInput, liveVideoIdInput, qrUrlInput, customNameInput, shoutInput, upiInput, igInput].forEach(el => {
+      el.addEventListener('input', () => { updateTexts(); updateUrl(); updateQr(); });
     });
 
     copyUrlBtn.addEventListener('click', () => {
       updateUrl();
-      navigator.clipboard?.writeText(prismUrlInput.value);
+      const val = prismUrlInput.value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      prismUrlInput.select();
+      document.execCommand('copy');
       copyUrlBtn.textContent = 'Copied!';
       setTimeout(() => copyUrlBtn.textContent = 'Copy', 2000);
     });
@@ -497,7 +542,10 @@
       localStorage.setItem('yt_vid', extractVid(liveVideoIdInput.value.trim()));
       localStorage.setItem('yt_qr_url', qrUrlInput.value.trim());
       localStorage.setItem('yt_name', customNameInput.value.trim());
-      updateUrl(); updateQr(); startLoop();
+      localStorage.setItem('yt_shout', shoutInput.value.trim());
+      localStorage.setItem('yt_upi', upiInput.value.trim());
+      localStorage.setItem('yt_ig', igInput.value.trim());
+      updateTexts(); updateUrl(); updateQr(); startLoop();
     });
 
     testPopBtn.addEventListener('click', () => {
@@ -514,8 +562,10 @@
       liveVideoIdInput.value = u.get('vid') || localStorage.getItem('yt_vid') || '';
       qrUrlInput.value = u.get('qr') || localStorage.getItem('yt_qr_url') || '';
       customNameInput.value = u.get('name') || localStorage.getItem('yt_name') || '';
-      if (customNameInput.value) displayChannelName.textContent = customNameInput.value;
-      updateQr(); updateUrl();
+      shoutInput.value = u.get('shout') || localStorage.getItem('yt_shout') || 'LIKE ADIKKEDAA';
+      upiInput.value = u.get('upi') || localStorage.getItem('yt_upi') || 'GOPANKING@UPI';
+      igInput.value = u.get('ig') || localStorage.getItem('yt_ig') || '@KINGGOPAN';
+      updateTexts(); updateQr(); updateUrl();
       if (apiKey1Input.value && channelIdInput.value) startLoop();
     })();
   </script>
