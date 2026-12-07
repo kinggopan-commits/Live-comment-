@@ -156,9 +156,10 @@
     .close-btn { background: #1e293b; border: none; color: #fff; width: 30px; height: 30px; border-radius: 8px; font-size: 16px; }
     .field { margin-bottom: 9px; }
     .field label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 3px; font-weight: 600; }
-    .field input[type="text"] {
+    .field input[type="search"] {
       width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #334155;
       background: #1e293b; color: #fff; font-size: 12px; user-select: text;
+      -webkit-appearance: none;
     }
     .link-box { background: #1e293b; border: 1px dashed #38bdf8; padding: 9px; border-radius: 10px; margin-bottom: 10px; }
     .copy-row { display: flex; gap: 6px; margin-top: 4px; }
@@ -241,9 +242,9 @@
     </div>
   </div>
 
-  <!-- Settings Modal -->
+  <!-- Settings Modal (Using type="search" & readonly-until-focus to completely block Chrome Autofill) -->
   <div class="modal-bg hidden" id="settingsModal">
-    <form class="modal-box" autocomplete="off" onsubmit="return false;">
+    <div class="modal-box">
       <div class="modal-top">
         <h3>Overlay Settings (1920×180)</h3>
         <button type="button" class="close-btn" id="closeModalBtn">✕</button>
@@ -252,24 +253,24 @@
       <div class="link-box">
         <label style="font-size:11px; color:#38bdf8; font-weight:700;">PRISM Live Overlay URL (Copy after Save)</label>
         <div class="copy-row">
-          <input type="text" id="prismUrlInput" readonly autocomplete="off" />
+          <input type="text" id="prismUrlInput" readonly />
           <button type="button" class="btn btn-blue" id="copyUrlBtn">Copy</button>
         </div>
       </div>
 
       <div class="field">
         <label>Your Display Name / Title (Manual Entry Only)</label>
-        <input type="text" id="customNameInput" name="ov_field_name" autocomplete="new-password" placeholder="Enter your custom display name" />
+        <input type="search" id="customNameInput" readonly onfocus="this.removeAttribute('readonly');" placeholder="Enter your custom display name" />
       </div>
 
       <div class="field">
         <label>Bank UPI ID (Auto-generates Bank Payment QR)</label>
-        <input type="text" id="upiInput" name="ov_field_upi" autocomplete="new-password" placeholder="e.g. yourname@okaxis" />
+        <input type="search" id="upiInput" readonly onfocus="this.removeAttribute('readonly');" placeholder="e.g. yourname@okaxis" />
       </div>
 
       <div class="field">
         <label>Bank QR Photo (Upload Image OR Paste Image URL)</label>
-        <input type="text" id="qrUrlInput" name="ov_field_qr" autocomplete="new-password" placeholder="Leave blank for Auto UPI QR, or paste QR image URL" />
+        <input type="search" id="qrUrlInput" readonly onfocus="this.removeAttribute('readonly');" placeholder="Leave blank for Auto UPI QR, or paste QR image URL" />
         <div style="margin-top:5px; display:flex; gap:8px;">
           <label for="qrFileInput" class="btn btn-green-sm" style="display:inline-block;">📁 Upload Bank QR Image</label>
           <input type="file" id="qrFileInput" accept="image/*" style="display:none;" />
@@ -279,37 +280,37 @@
 
       <div class="field">
         <label>Top Shout Text</label>
-        <input type="text" id="shoutInput" name="ov_field_shout" autocomplete="new-password" placeholder="e.g. LIKE & SUBSCRIBE" />
+        <input type="search" id="shoutInput" readonly onfocus="this.removeAttribute('readonly');" placeholder="e.g. LIKE & SUBSCRIBE" />
       </div>
 
       <div class="field">
         <label>Instagram Handle / Link</label>
-        <input type="text" id="igInput" name="ov_field_ig" autocomplete="new-password" placeholder="e.g. @yourhandle" />
+        <input type="search" id="igInput" readonly onfocus="this.removeAttribute('readonly');" placeholder="e.g. @yourhandle" />
       </div>
 
       <div class="field">
         <label>Facebook Link / Handle</label>
-        <input type="text" id="fbInput" name="ov_field_fb" autocomplete="new-password" placeholder="e.g. fb.com/yourpage" />
+        <input type="search" id="fbInput" readonly onfocus="this.removeAttribute('readonly');" placeholder="e.g. fb.com/yourpage" />
       </div>
 
       <div class="field">
         <label>YouTube Channel ID or @handle (for Stats & Logo)</label>
-        <input type="text" id="channelIdInput" name="ov_field_ch" autocomplete="new-password" placeholder="e.g. @yourchannel or UC..." />
+        <input type="search" id="channelIdInput" readonly onfocus="this.removeAttribute('readonly');" placeholder="e.g. @yourchannel or UC..." />
       </div>
 
       <div class="field">
         <label>YouTube API Key 1 (Primary)</label>
-        <input type="text" id="apiKey1Input" name="ov_field_k1" autocomplete="new-password" placeholder="Paste YouTube Data API v3 Key" />
+        <input type="search" id="apiKey1Input" readonly onfocus="this.removeAttribute('readonly');" placeholder="Paste YouTube Data API v3 Key" />
       </div>
 
       <div class="field">
         <label>YouTube API Key 2 (Backup - Optional)</label>
-        <input type="text" id="apiKey2Input" name="ov_field_k2" autocomplete="new-password" placeholder="Paste Backup API Key" />
+        <input type="search" id="apiKey2Input" readonly onfocus="this.removeAttribute('readonly');" placeholder="Paste Backup API Key" />
       </div>
 
       <div class="field">
         <label>Live Video ID / Link (Optional - Auto-detected)</label>
-        <input type="text" id="liveVideoIdInput" name="ov_field_vid" autocomplete="new-password" placeholder="Leave blank for auto-detection" />
+        <input type="search" id="liveVideoIdInput" readonly onfocus="this.removeAttribute('readonly');" placeholder="Leave blank for auto-detection" />
       </div>
 
       <div class="btn-row">
@@ -319,7 +320,7 @@
       </div>
 
       <div class="status-box" id="statusText">Enter API Key & Channel ID</div>
-    </form>
+    </div>
   </div>
 
   <script>
@@ -359,7 +360,7 @@
 
     let curSubs = 0, curLikes = 0, curWatch = 0;
     let timer = null, resolvedChId = '', liveVidId = '', lastCheck = 0, keyIdx = 0;
-    let uploadedQr = localStorage.getItem('clean_ov_qr_img') || '';
+    let uploadedQr = localStorage.getItem('fresh_ov_qr_img') || '';
 
     function scaleView() {
       const s = Math.min(window.innerWidth / 1920, window.innerHeight / 180);
@@ -409,7 +410,7 @@
       const r = new FileReader();
       r.onload = (ev) => {
         uploadedQr = ev.target.result;
-        localStorage.setItem('clean_ov_qr_img', uploadedQr);
+        localStorage.setItem('fresh_ov_qr_img', uploadedQr);
         updateQr();
         setState('connected', 'Bank QR Image Loaded!');
       };
@@ -420,8 +421,8 @@
       uploadedQr = '';
       qrUrlInput.value = '';
       qrFileInput.value = '';
-      localStorage.removeItem('clean_ov_qr_img');
-      localStorage.removeItem('clean_ov_qr_url');
+      localStorage.removeItem('fresh_ov_qr_img');
+      localStorage.removeItem('fresh_ov_qr_url');
       updateQr();
       updateUrl();
     });
@@ -548,7 +549,7 @@
       el.addEventListener('input', () => {
         if (el === qrUrlInput && qrUrlInput.value.trim()) {
           uploadedQr = '';
-          localStorage.removeItem('clean_ov_qr_img');
+          localStorage.removeItem('fresh_ov_qr_img');
         }
         updateTexts(); updateUrl(); updateQr();
       });
@@ -567,16 +568,16 @@
     });
 
     saveConnectBtn.addEventListener('click', () => {
-      localStorage.setItem('clean_ov_k1', apiKey1Input.value.trim());
-      localStorage.setItem('clean_ov_k2', apiKey2Input.value.trim());
-      localStorage.setItem('clean_ov_ch', channelIdInput.value.trim());
-      localStorage.setItem('clean_ov_vid', extractVid(liveVideoIdInput.value.trim()));
-      localStorage.setItem('clean_ov_qr_url', qrUrlInput.value.trim());
-      localStorage.setItem('clean_ov_name', customNameInput.value.trim());
-      localStorage.setItem('clean_ov_shout', shoutInput.value.trim());
-      localStorage.setItem('clean_ov_upi', upiInput.value.trim().toLowerCase());
-      localStorage.setItem('clean_ov_ig', igInput.value.trim().toLowerCase());
-      localStorage.setItem('clean_ov_fb', fbInput.value.trim().toLowerCase());
+      localStorage.setItem('fresh_ov_k1', apiKey1Input.value.trim());
+      localStorage.setItem('fresh_ov_k2', apiKey2Input.value.trim());
+      localStorage.setItem('fresh_ov_ch', channelIdInput.value.trim());
+      localStorage.setItem('fresh_ov_vid', extractVid(liveVideoIdInput.value.trim()));
+      localStorage.setItem('fresh_ov_qr_url', qrUrlInput.value.trim());
+      localStorage.setItem('fresh_ov_name', customNameInput.value.trim());
+      localStorage.setItem('fresh_ov_shout', shoutInput.value.trim());
+      localStorage.setItem('fresh_ov_upi', upiInput.value.trim().toLowerCase());
+      localStorage.setItem('fresh_ov_ig', igInput.value.trim().toLowerCase());
+      localStorage.setItem('fresh_ov_fb', fbInput.value.trim().toLowerCase());
       updateTexts(); updateUrl(); updateQr(); startLoop();
     });
 
@@ -600,16 +601,16 @@
 
     (function init() {
       const u = new URLSearchParams(window.location.search);
-      apiKey1Input.value = u.get('key1') || localStorage.getItem('clean_ov_k1') || '';
-      apiKey2Input.value = u.get('key2') || localStorage.getItem('clean_ov_k2') || '';
-      channelIdInput.value = u.get('ch') || localStorage.getItem('clean_ov_ch') || '';
-      liveVideoIdInput.value = u.get('vid') || localStorage.getItem('clean_ov_vid') || '';
-      qrUrlInput.value = u.get('qr') || localStorage.getItem('clean_ov_qr_url') || '';
-      customNameInput.value = u.get('name') || localStorage.getItem('clean_ov_name') || '';
-      shoutInput.value = u.get('shout') || localStorage.getItem('clean_ov_shout') || '';
-      upiInput.value = (u.get('upi') || localStorage.getItem('clean_ov_upi') || '').toLowerCase();
-      igInput.value = (u.get('ig') || localStorage.getItem('clean_ov_ig') || '').toLowerCase();
-      fbInput.value = (u.get('fb') || localStorage.getItem('clean_ov_fb') || '').toLowerCase();
+      apiKey1Input.value = u.get('key1') || localStorage.getItem('fresh_ov_k1') || '';
+      apiKey2Input.value = u.get('key2') || localStorage.getItem('fresh_ov_k2') || '';
+      channelIdInput.value = u.get('ch') || localStorage.getItem('fresh_ov_ch') || '';
+      liveVideoIdInput.value = u.get('vid') || localStorage.getItem('fresh_ov_vid') || '';
+      qrUrlInput.value = u.get('qr') || localStorage.getItem('fresh_ov_qr_url') || '';
+      customNameInput.value = u.get('name') || localStorage.getItem('fresh_ov_name') || '';
+      shoutInput.value = u.get('shout') || localStorage.getItem('fresh_ov_shout') || '';
+      upiInput.value = (u.get('upi') || localStorage.getItem('fresh_ov_upi') || '').toLowerCase();
+      igInput.value = (u.get('ig') || localStorage.getItem('fresh_ov_ig') || '').toLowerCase();
+      fbInput.value = (u.get('fb') || localStorage.getItem('fresh_ov_fb') || '').toLowerCase();
       updateTexts(); updateQr(); updateUrl();
       if (apiKey1Input.value && channelIdInput.value) startLoop();
     })();
