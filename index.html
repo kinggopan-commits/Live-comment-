@@ -142,7 +142,7 @@
     }
     .pop-anim { transform: scale(1.2); color: #4ade80 !important; }
 
-    /* Settings Modal - Browser Autofill 100% Blocked */
+    /* Settings Modal */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9);
       display: flex; align-items: center; justify-content: center; z-index: 999; padding: 14px;
@@ -219,7 +219,7 @@
         </div>
       </div>
 
-      <!-- Center Section: Channel Logo & Manual Title -->
+      <!-- Center Section: Auto Channel Logo & Auto Channel Name -->
       <div class="center-brand">
         <div class="avatar-circle">
           <div class="avatar-inner" id="avatarBox">
@@ -251,7 +251,7 @@
     </div>
   </div>
 
-  <!-- Settings Modal using contenteditable divs so Chrome Autofill NEVER triggers -->
+  <!-- Settings Modal (Display Name column completely removed; auto-fetched via API) -->
   <div class="modal-bg hidden" id="settingsModal">
     <div class="modal-box">
       <div class="modal-top">
@@ -268,8 +268,18 @@
       </div>
 
       <div class="field">
-        <label>Your Display Name / Title (Manual Entry Only)</label>
-        <div class="editable-input" contenteditable="true" id="customNameInput" data-placeholder="Enter your custom display name"></div>
+        <label>YouTube API Key 1 (Primary - Auto-fetches Channel Name & Stats)</label>
+        <div class="editable-input" contenteditable="true" id="apiKey1Input" data-placeholder="Paste YouTube Data API v3 Key"></div>
+      </div>
+
+      <div class="field">
+        <label>YouTube API Key 2 (Backup - Optional)</label>
+        <div class="editable-input" contenteditable="true" id="apiKey2Input" data-placeholder="Paste Backup API Key"></div>
+      </div>
+
+      <div class="field">
+        <label>YouTube Channel ID or @handle</label>
+        <div class="editable-input" contenteditable="true" id="channelIdInput" data-placeholder="e.g. @yourchannel or UC..."></div>
       </div>
 
       <div class="field">
@@ -303,21 +313,6 @@
       </div>
 
       <div class="field">
-        <label>YouTube Channel ID or @handle (for Stats & Logo)</label>
-        <div class="editable-input" contenteditable="true" id="channelIdInput" data-placeholder="e.g. @yourchannel or UC..."></div>
-      </div>
-
-      <div class="field">
-        <label>YouTube API Key 1 (Primary)</label>
-        <div class="editable-input" contenteditable="true" id="apiKey1Input" data-placeholder="Paste YouTube Data API v3 Key"></div>
-      </div>
-
-      <div class="field">
-        <label>YouTube API Key 2 (Backup - Optional)</label>
-        <div class="editable-input" contenteditable="true" id="apiKey2Input" data-placeholder="Paste Backup API Key"></div>
-      </div>
-
-      <div class="field">
         <label>Live Video ID / Link (Optional - Auto-detected)</label>
         <div class="editable-input" contenteditable="true" id="liveVideoIdInput" data-placeholder="Leave blank for auto-detection"></div>
       </div>
@@ -344,7 +339,6 @@
     const qrUrlInput = document.getElementById('qrUrlInput');
     const qrFileInput = document.getElementById('qrFileInput');
     const clearQrBtn = document.getElementById('clearQrBtn');
-    const customNameInput = document.getElementById('customNameInput');
     const shoutInput = document.getElementById('shoutInput');
     const upiInput = document.getElementById('upiInput');
     const igInput = document.getElementById('igInput');
@@ -369,7 +363,8 @@
 
     let curSubs = 0, curLikes = 0, curWatch = 0;
     let timer = null, resolvedChId = '', liveVidId = '', lastCheck = 0, keyIdx = 0;
-    let uploadedQr = localStorage.getItem('clean_div_qr_img') || '';
+    let autoChannelName = '';
+    let uploadedQr = localStorage.getItem('auto_ov_qr_img') || '';
 
     function getVal(el) {
       return (el.textContent || '').replace(/\u00A0/g, ' ').trim();
@@ -393,7 +388,7 @@
     }
 
     function updateTexts() {
-      displayChannelName.textContent = getVal(customNameInput) || 'YOUR CHANNEL';
+      displayChannelName.textContent = autoChannelName || 'YOUR CHANNEL';
       topShoutText.textContent = getVal(shoutInput) || 'LIKE & SUBSCRIBE';
       upiDisplay.textContent = (getVal(upiInput) || 'yourname@upi').toLowerCase();
       igDisplay.textContent = (getVal(igInput) || '@yourhandle').toLowerCase();
@@ -416,7 +411,7 @@
       }
 
       const upiId = (getVal(upiInput) || 'yourname@upi').toLowerCase();
-      const payeeName = encodeURIComponent(getVal(customNameInput) || 'CHANNEL');
+      const payeeName = encodeURIComponent(autoChannelName || 'CHANNEL');
       const upiPayload = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${payeeName}&cu=INR`;
       qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=4&data=${encodeURIComponent(upiPayload)}`;
     }
@@ -427,7 +422,7 @@
       const r = new FileReader();
       r.onload = (ev) => {
         uploadedQr = ev.target.result;
-        localStorage.setItem('clean_div_qr_img', uploadedQr);
+        localStorage.setItem('auto_ov_qr_img', uploadedQr);
         updateQr();
         setState('connected', 'Bank QR Image Loaded!');
       };
@@ -438,8 +433,8 @@
       uploadedQr = '';
       setVal(qrUrlInput, '');
       qrFileInput.value = '';
-      localStorage.removeItem('clean_div_qr_img');
-      localStorage.removeItem('clean_div_qr_url');
+      localStorage.removeItem('auto_ov_qr_img');
+      localStorage.removeItem('auto_ov_qr_url');
       updateQr();
       updateUrl();
     });
@@ -456,7 +451,6 @@
       if (getVal(channelIdInput)) p.set('ch', getVal(channelIdInput));
       if (extractVid(getVal(liveVideoIdInput))) p.set('vid', extractVid(getVal(liveVideoIdInput)));
       if (getVal(qrUrlInput)) p.set('qr', getVal(qrUrlInput));
-      if (getVal(customNameInput)) p.set('name', getVal(customNameInput));
       if (getVal(shoutInput)) p.set('shout', getVal(shoutInput));
       if (getVal(upiInput)) p.set('upi', getVal(upiInput).toLowerCase());
       if (getVal(igInput)) p.set('ig', getVal(igInput).toLowerCase());
@@ -516,7 +510,13 @@
         if (!chD.items || !chD.items.length) throw new Error('Invalid Channel');
         const item = chD.items[0];
         
-        if (item.snippet && item.snippet.thumbnails && item.snippet.thumbnails.medium) {
+        if (item.snippet && item.snippet.title) {
+          autoChannelName = item.snippet.title;
+          displayChannelName.textContent = autoChannelName;
+          if (!uploadedQr && !getVal(qrUrlInput)) updateQr();
+        }
+        
+        if (item.snippet.thumbnails && item.snippet.thumbnails.medium) {
           avatarBox.innerHTML = `<img src="${item.snippet.thumbnails.medium.url}" />`;
         }
         curSubs = animNum(subCountEl, item.statistics.subscriberCount, curSubs);
@@ -554,7 +554,7 @@
 
     function startLoop() {
       if (timer) clearInterval(timer);
-      resolvedChId = ''; liveVidId = ''; lastCheck = 0;
+      resolvedChId = ''; liveVidId = ''; lastCheck = 0; autoChannelName = '';
       runFetch();
       timer = setInterval(runFetch, 15000);
     }
@@ -562,7 +562,7 @@
     subBar.addEventListener('click', () => { updateUrl(); settingsModal.classList.remove('hidden'); });
     closeModalBtn.addEventListener('click', () => settingsModal.classList.add('hidden'));
 
-    const allFields = [apiKey1Input, apiKey2Input, channelIdInput, liveVideoIdInput, qrUrlInput, customNameInput, shoutInput, upiInput, igInput, fbInput];
+    const allFields = [apiKey1Input, apiKey2Input, channelIdInput, liveVideoIdInput, qrUrlInput, shoutInput, upiInput, igInput, fbInput];
     allFields.forEach(el => {
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') e.preventDefault();
@@ -570,7 +570,7 @@
       el.addEventListener('input', () => {
         if (el === qrUrlInput && getVal(qrUrlInput)) {
           uploadedQr = '';
-          localStorage.removeItem('clean_div_qr_img');
+          localStorage.removeItem('auto_ov_qr_img');
         }
         updateTexts(); updateUrl(); updateQr();
       });
@@ -589,16 +589,15 @@
     });
 
     saveConnectBtn.addEventListener('click', () => {
-      localStorage.setItem('clean_div_k1', getVal(apiKey1Input));
-      localStorage.setItem('clean_div_k2', getVal(apiKey2Input));
-      localStorage.setItem('clean_div_ch', getVal(channelIdInput));
-      localStorage.setItem('clean_div_vid', extractVid(getVal(liveVideoIdInput)));
-      localStorage.setItem('clean_div_qr_url', getVal(qrUrlInput));
-      localStorage.setItem('clean_div_name', getVal(customNameInput));
-      localStorage.setItem('clean_div_shout', getVal(shoutInput));
-      localStorage.setItem('clean_div_upi', getVal(upiInput).toLowerCase());
-      localStorage.setItem('clean_div_ig', getVal(igInput).toLowerCase());
-      localStorage.setItem('clean_div_fb', getVal(fbInput).toLowerCase());
+      localStorage.setItem('auto_ov_k1', getVal(apiKey1Input));
+      localStorage.setItem('auto_ov_k2', getVal(apiKey2Input));
+      localStorage.setItem('auto_ov_ch', getVal(channelIdInput));
+      localStorage.setItem('auto_ov_vid', extractVid(getVal(liveVideoIdInput)));
+      localStorage.setItem('auto_ov_qr_url', getVal(qrUrlInput));
+      localStorage.setItem('auto_ov_shout', getVal(shoutInput));
+      localStorage.setItem('auto_ov_upi', getVal(upiInput).toLowerCase());
+      localStorage.setItem('auto_ov_ig', getVal(igInput).toLowerCase());
+      localStorage.setItem('auto_ov_fb', getVal(fbInput).toLowerCase());
       updateTexts(); updateUrl(); updateQr(); startLoop();
     });
 
@@ -611,6 +610,7 @@
     resetAllBtn.addEventListener('click', () => {
       localStorage.clear();
       uploadedQr = '';
+      autoChannelName = '';
       allFields.forEach(el => setVal(el, ''));
       if (timer) clearInterval(timer);
       updateTexts(); updateQr(); updateUrl();
@@ -622,16 +622,15 @@
 
     (function init() {
       const u = new URLSearchParams(window.location.search);
-      setVal(apiKey1Input, u.get('key1') || localStorage.getItem('clean_div_k1') || '');
-      setVal(apiKey2Input, u.get('key2') || localStorage.getItem('clean_div_k2') || '');
-      setVal(channelIdInput, u.get('ch') || localStorage.getItem('clean_div_ch') || '');
-      setVal(liveVideoIdInput, u.get('vid') || localStorage.getItem('clean_div_vid') || '');
-      setVal(qrUrlInput, u.get('qr') || localStorage.getItem('clean_div_qr_url') || '');
-      setVal(customNameInput, u.get('name') || localStorage.getItem('clean_div_name') || '');
-      setVal(shoutInput, u.get('shout') || localStorage.getItem('clean_div_shout') || '');
-      setVal(upiInput, (u.get('upi') || localStorage.getItem('clean_div_upi') || '').toLowerCase());
-      setVal(igInput, (u.get('ig') || localStorage.getItem('clean_div_ig') || '').toLowerCase());
-      setVal(fbInput, (u.get('fb') || localStorage.getItem('clean_div_fb') || '').toLowerCase());
+      setVal(apiKey1Input, u.get('key1') || localStorage.getItem('auto_ov_k1') || '');
+      setVal(apiKey2Input, u.get('key2') || localStorage.getItem('auto_ov_k2') || '');
+      setVal(channelIdInput, u.get('ch') || localStorage.getItem('auto_ov_ch') || '');
+      setVal(liveVideoIdInput, u.get('vid') || localStorage.getItem('auto_ov_vid') || '');
+      setVal(qrUrlInput, u.get('qr') || localStorage.getItem('auto_ov_qr_url') || '');
+      setVal(shoutInput, u.get('shout') || localStorage.getItem('auto_ov_shout') || '');
+      setVal(upiInput, (u.get('upi') || localStorage.getItem('auto_ov_upi') || '').toLowerCase());
+      setVal(igInput, (u.get('ig') || localStorage.getItem('auto_ov_ig') || '').toLowerCase());
+      setVal(fbInput, (u.get('fb') || localStorage.getItem('auto_ov_fb') || '').toLowerCase());
       updateTexts(); updateQr(); updateUrl();
       if (getVal(apiKey1Input) && getVal(channelIdInput)) startLoop();
     })();
