@@ -142,7 +142,7 @@
     }
     .pop-anim { transform: scale(1.2); color: #4ade80 !important; }
 
-    /* സെറ്റിംഗ്സ് മോഡൽ */
+    /* Settings Modal */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9);
       display: flex; align-items: center; justify-content: center; z-index: 999; padding: 14px;
@@ -208,7 +208,7 @@
         </div>
       </div>
 
-      <!-- Center Section: Channel Logo & Title -->
+      <!-- Center Section: Channel Logo & Manual Title -->
       <div class="center-brand">
         <div class="avatar-circle">
           <div class="avatar-inner" id="avatarBox">
@@ -257,8 +257,8 @@
       </div>
 
       <div class="field">
-        <label>Your Channel Name (Display Title)</label>
-        <input type="text" id="customNameInput" placeholder="Enter your channel name" />
+        <label>Your Display Name / Title (Manual Entry Only)</label>
+        <input type="text" id="customNameInput" placeholder="Enter your custom display name" />
       </div>
 
       <div class="field">
@@ -356,7 +356,6 @@
 
     let curSubs = 0, curLikes = 0, curWatch = 0;
     let timer = null, resolvedChId = '', liveVidId = '', lastCheck = 0, keyIdx = 0;
-    let autoFetchedChannelTitle = '';
     let uploadedQr = localStorage.getItem('ov_bank_qr_img') || '';
 
     function scaleView() {
@@ -373,15 +372,7 @@
     }
 
     function updateTexts() {
-      const manualName = customNameInput.value.trim();
-      if (manualName) {
-        displayChannelName.textContent = manualName;
-      } else if (autoFetchedChannelTitle) {
-        displayChannelName.textContent = autoFetchedChannelTitle;
-      } else {
-        displayChannelName.textContent = 'YOUR CHANNEL';
-      }
-
+      displayChannelName.textContent = customNameInput.value.trim() || 'YOUR CHANNEL';
       topShoutText.textContent = shoutInput.value.trim() || 'LIKE & SUBSCRIBE';
       upiDisplay.textContent = (upiInput.value.trim() || 'yourname@upi').toLowerCase();
       igDisplay.textContent = (igInput.value.trim() || '@yourhandle').toLowerCase();
@@ -504,14 +495,7 @@
         if (!chD.items || !chD.items.length) throw new Error('Invalid Channel');
         const item = chD.items[0];
         
-        if (item.snippet && item.snippet.title) {
-          autoFetchedChannelTitle = item.snippet.title;
-          if (!customNameInput.value.trim()) {
-            displayChannelName.textContent = autoFetchedChannelTitle;
-          }
-        }
-        
-        if (item.snippet.thumbnails && item.snippet.thumbnails.medium) {
+        if (item.snippet && item.snippet.thumbnails && item.snippet.thumbnails.medium) {
           avatarBox.innerHTML = `<img src="${item.snippet.thumbnails.medium.url}" />`;
         }
         curSubs = animNum(subCountEl, item.statistics.subscriberCount, curSubs);
@@ -549,7 +533,7 @@
 
     function startLoop() {
       if (timer) clearInterval(timer);
-      resolvedChId = ''; liveVidId = ''; lastCheck = 0; autoFetchedChannelTitle = '';
+      resolvedChId = ''; liveVidId = ''; lastCheck = 0;
       runFetch();
       timer = setInterval(runFetch, 15000);
     }
