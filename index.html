@@ -243,33 +243,33 @@
 
   <!-- Settings Modal -->
   <div class="modal-bg hidden" id="settingsModal">
-    <div class="modal-box">
+    <form class="modal-box" autocomplete="off" onsubmit="return false;">
       <div class="modal-top">
         <h3>Overlay Settings (1920×180)</h3>
-        <button class="close-btn" id="closeModalBtn">✕</button>
+        <button type="button" class="close-btn" id="closeModalBtn">✕</button>
       </div>
 
       <div class="link-box">
         <label style="font-size:11px; color:#38bdf8; font-weight:700;">PRISM Live Overlay URL (Copy after Save)</label>
         <div class="copy-row">
-          <input type="text" id="prismUrlInput" readonly />
-          <button class="btn btn-blue" id="copyUrlBtn">Copy</button>
+          <input type="text" id="prismUrlInput" readonly autocomplete="off" />
+          <button type="button" class="btn btn-blue" id="copyUrlBtn">Copy</button>
         </div>
       </div>
 
       <div class="field">
         <label>Your Display Name / Title (Manual Entry Only)</label>
-        <input type="text" id="customNameInput" placeholder="Enter your custom display name" />
+        <input type="text" id="customNameInput" name="ov_field_name" autocomplete="new-password" placeholder="Enter your custom display name" />
       </div>
 
       <div class="field">
         <label>Bank UPI ID (Auto-generates Bank Payment QR)</label>
-        <input type="text" id="upiInput" placeholder="e.g. yourname@okaxis" />
+        <input type="text" id="upiInput" name="ov_field_upi" autocomplete="new-password" placeholder="e.g. yourname@okaxis" />
       </div>
 
       <div class="field">
         <label>Bank QR Photo (Upload Image OR Paste Image URL)</label>
-        <input type="text" id="qrUrlInput" placeholder="Leave blank for Auto UPI QR, or paste QR image URL" />
+        <input type="text" id="qrUrlInput" name="ov_field_qr" autocomplete="new-password" placeholder="Leave blank for Auto UPI QR, or paste QR image URL" />
         <div style="margin-top:5px; display:flex; gap:8px;">
           <label for="qrFileInput" class="btn btn-green-sm" style="display:inline-block;">📁 Upload Bank QR Image</label>
           <input type="file" id="qrFileInput" accept="image/*" style="display:none;" />
@@ -279,47 +279,47 @@
 
       <div class="field">
         <label>Top Shout Text</label>
-        <input type="text" id="shoutInput" placeholder="e.g. LIKE & SUBSCRIBE" />
+        <input type="text" id="shoutInput" name="ov_field_shout" autocomplete="new-password" placeholder="e.g. LIKE & SUBSCRIBE" />
       </div>
 
       <div class="field">
         <label>Instagram Handle / Link</label>
-        <input type="text" id="igInput" placeholder="e.g. @yourhandle" />
+        <input type="text" id="igInput" name="ov_field_ig" autocomplete="new-password" placeholder="e.g. @yourhandle" />
       </div>
 
       <div class="field">
         <label>Facebook Link / Handle</label>
-        <input type="text" id="fbInput" placeholder="e.g. fb.com/yourpage" />
+        <input type="text" id="fbInput" name="ov_field_fb" autocomplete="new-password" placeholder="e.g. fb.com/yourpage" />
       </div>
 
       <div class="field">
         <label>YouTube Channel ID or @handle (for Stats & Logo)</label>
-        <input type="text" id="channelIdInput" placeholder="e.g. @yourchannel or UC..." />
+        <input type="text" id="channelIdInput" name="ov_field_ch" autocomplete="new-password" placeholder="e.g. @yourchannel or UC..." />
       </div>
 
       <div class="field">
         <label>YouTube API Key 1 (Primary)</label>
-        <input type="text" id="apiKey1Input" placeholder="Paste YouTube Data API v3 Key" />
+        <input type="text" id="apiKey1Input" name="ov_field_k1" autocomplete="new-password" placeholder="Paste YouTube Data API v3 Key" />
       </div>
 
       <div class="field">
         <label>YouTube API Key 2 (Backup - Optional)</label>
-        <input type="text" id="apiKey2Input" placeholder="Paste Backup API Key" />
+        <input type="text" id="apiKey2Input" name="ov_field_k2" autocomplete="new-password" placeholder="Paste Backup API Key" />
       </div>
 
       <div class="field">
         <label>Live Video ID / Link (Optional - Auto-detected)</label>
-        <input type="text" id="liveVideoIdInput" placeholder="Leave blank for auto-detection" />
+        <input type="text" id="liveVideoIdInput" name="ov_field_vid" autocomplete="new-password" placeholder="Leave blank for auto-detection" />
       </div>
 
       <div class="btn-row">
-        <button class="btn btn-red" id="saveConnectBtn">Save & Connect</button>
-        <button class="btn btn-green" id="testPopBtn">Test +1</button>
-        <button class="btn btn-dark" id="resetAllBtn">Reset All</button>
+        <button type="button" class="btn btn-red" id="saveConnectBtn">Save & Connect</button>
+        <button type="button" class="btn btn-green" id="testPopBtn">Test +1</button>
+        <button type="button" class="btn btn-dark" id="resetAllBtn">Reset All</button>
       </div>
 
       <div class="status-box" id="statusText">Enter API Key & Channel ID</div>
-    </div>
+    </form>
   </div>
 
   <script>
