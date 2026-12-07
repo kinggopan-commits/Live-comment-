@@ -168,6 +168,7 @@
     .btn-green-sm { background: #16a34a; color: #fff; }
     .btn-red { background: #ef4444; color: #fff; flex: 1; }
     .btn-green { background: #22c55e; color: #052e16; flex: 1; }
+    .btn-dark { background: #334155; color: #f87171; }
     .btn-row { display: flex; gap: 8px; margin-top: 10px; }
     .status-box { margin-top: 8px; padding: 7px; border-radius: 8px; background: #1e293b; text-align: center; font-size: 11.5px; color: #fbbf24; }
   </style>
@@ -314,6 +315,7 @@
       <div class="btn-row">
         <button class="btn btn-red" id="saveConnectBtn">Save & Connect</button>
         <button class="btn btn-green" id="testPopBtn">Test +1</button>
+        <button class="btn btn-dark" id="resetAllBtn">Reset All</button>
       </div>
 
       <div class="status-box" id="statusText">Enter API Key & Channel ID</div>
@@ -341,6 +343,7 @@
     const copyUrlBtn = document.getElementById('copyUrlBtn');
     const saveConnectBtn = document.getElementById('saveConnectBtn');
     const testPopBtn = document.getElementById('testPopBtn');
+    const resetAllBtn = document.getElementById('resetAllBtn');
     const statusText = document.getElementById('statusText');
     const barStatusText = document.getElementById('barStatusText');
     const subCountEl = document.getElementById('subCount');
@@ -356,7 +359,7 @@
 
     let curSubs = 0, curLikes = 0, curWatch = 0;
     let timer = null, resolvedChId = '', liveVidId = '', lastCheck = 0, keyIdx = 0;
-    let uploadedQr = localStorage.getItem('ov_bank_qr_img') || '';
+    let uploadedQr = localStorage.getItem('clean_ov_qr_img') || '';
 
     function scaleView() {
       const s = Math.min(window.innerWidth / 1920, window.innerHeight / 180);
@@ -406,7 +409,7 @@
       const r = new FileReader();
       r.onload = (ev) => {
         uploadedQr = ev.target.result;
-        localStorage.setItem('ov_bank_qr_img', uploadedQr);
+        localStorage.setItem('clean_ov_qr_img', uploadedQr);
         updateQr();
         setState('connected', 'Bank QR Image Loaded!');
       };
@@ -417,8 +420,8 @@
       uploadedQr = '';
       qrUrlInput.value = '';
       qrFileInput.value = '';
-      localStorage.removeItem('ov_bank_qr_img');
-      localStorage.removeItem('ov_bank_qr_url');
+      localStorage.removeItem('clean_ov_qr_img');
+      localStorage.removeItem('clean_ov_qr_url');
       updateQr();
       updateUrl();
     });
@@ -545,7 +548,7 @@
       el.addEventListener('input', () => {
         if (el === qrUrlInput && qrUrlInput.value.trim()) {
           uploadedQr = '';
-          localStorage.removeItem('ov_bank_qr_img');
+          localStorage.removeItem('clean_ov_qr_img');
         }
         updateTexts(); updateUrl(); updateQr();
       });
@@ -564,16 +567,16 @@
     });
 
     saveConnectBtn.addEventListener('click', () => {
-      localStorage.setItem('ov_k1', apiKey1Input.value.trim());
-      localStorage.setItem('ov_k2', apiKey2Input.value.trim());
-      localStorage.setItem('ov_ch', channelIdInput.value.trim());
-      localStorage.setItem('ov_vid', extractVid(liveVideoIdInput.value.trim()));
-      localStorage.setItem('ov_bank_qr_url', qrUrlInput.value.trim());
-      localStorage.setItem('ov_name', customNameInput.value.trim());
-      localStorage.setItem('ov_shout', shoutInput.value.trim());
-      localStorage.setItem('ov_upi', upiInput.value.trim().toLowerCase());
-      localStorage.setItem('ov_ig', igInput.value.trim().toLowerCase());
-      localStorage.setItem('ov_fb', fbInput.value.trim().toLowerCase());
+      localStorage.setItem('clean_ov_k1', apiKey1Input.value.trim());
+      localStorage.setItem('clean_ov_k2', apiKey2Input.value.trim());
+      localStorage.setItem('clean_ov_ch', channelIdInput.value.trim());
+      localStorage.setItem('clean_ov_vid', extractVid(liveVideoIdInput.value.trim()));
+      localStorage.setItem('clean_ov_qr_url', qrUrlInput.value.trim());
+      localStorage.setItem('clean_ov_name', customNameInput.value.trim());
+      localStorage.setItem('clean_ov_shout', shoutInput.value.trim());
+      localStorage.setItem('clean_ov_upi', upiInput.value.trim().toLowerCase());
+      localStorage.setItem('clean_ov_ig', igInput.value.trim().toLowerCase());
+      localStorage.setItem('clean_ov_fb', fbInput.value.trim().toLowerCase());
       updateTexts(); updateUrl(); updateQr(); startLoop();
     });
 
@@ -583,18 +586,30 @@
       curWatch = animNum(watchCountEl, curWatch + 1, curWatch);
     });
 
+    resetAllBtn.addEventListener('click', () => {
+      localStorage.clear();
+      uploadedQr = '';
+      [apiKey1Input, apiKey2Input, channelIdInput, liveVideoIdInput, qrUrlInput, customNameInput, shoutInput, upiInput, igInput, fbInput].forEach(el => el.value = '');
+      if (timer) clearInterval(timer);
+      updateTexts(); updateQr(); updateUrl();
+      setState('connecting', 'All Data Cleared');
+      if (window.location.search) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    });
+
     (function init() {
       const u = new URLSearchParams(window.location.search);
-      apiKey1Input.value = u.get('key1') || localStorage.getItem('ov_k1') || '';
-      apiKey2Input.value = u.get('key2') || localStorage.getItem('ov_k2') || '';
-      channelIdInput.value = u.get('ch') || localStorage.getItem('ov_ch') || '';
-      liveVideoIdInput.value = u.get('vid') || localStorage.getItem('ov_vid') || '';
-      qrUrlInput.value = u.get('qr') || localStorage.getItem('ov_bank_qr_url') || '';
-      customNameInput.value = u.get('name') || localStorage.getItem('ov_name') || '';
-      shoutInput.value = u.get('shout') || localStorage.getItem('ov_shout') || '';
-      upiInput.value = (u.get('upi') || localStorage.getItem('ov_upi') || '').toLowerCase();
-      igInput.value = (u.get('ig') || localStorage.getItem('ov_ig') || '').toLowerCase();
-      fbInput.value = (u.get('fb') || localStorage.getItem('ov_fb') || '').toLowerCase();
+      apiKey1Input.value = u.get('key1') || localStorage.getItem('clean_ov_k1') || '';
+      apiKey2Input.value = u.get('key2') || localStorage.getItem('clean_ov_k2') || '';
+      channelIdInput.value = u.get('ch') || localStorage.getItem('clean_ov_ch') || '';
+      liveVideoIdInput.value = u.get('vid') || localStorage.getItem('clean_ov_vid') || '';
+      qrUrlInput.value = u.get('qr') || localStorage.getItem('clean_ov_qr_url') || '';
+      customNameInput.value = u.get('name') || localStorage.getItem('clean_ov_name') || '';
+      shoutInput.value = u.get('shout') || localStorage.getItem('clean_ov_shout') || '';
+      upiInput.value = (u.get('upi') || localStorage.getItem('clean_ov_upi') || '').toLowerCase();
+      igInput.value = (u.get('ig') || localStorage.getItem('clean_ov_ig') || '').toLowerCase();
+      fbInput.value = (u.get('fb') || localStorage.getItem('clean_ov_fb') || '').toLowerCase();
       updateTexts(); updateQr(); updateUrl();
       if (apiKey1Input.value && channelIdInput.value) startLoop();
     })();
