@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1920x180 Slim Gaming Live Overlay</title>
+  <title>1920x180 HD RGB Neon Gaming Live Overlay</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
@@ -18,26 +18,52 @@
       transform-origin: bottom center;
     }
 
+    /* Main RGB Neon Gaming Bar */
     .gaming-bar {
       width: 100%; height: 100%; position: relative;
-      background: linear-gradient(90deg, #0b0f19 0%, #1a120b 30%, #2b180a 55%, #0f172a 85%, #090d16 100%);
-      border-top: 3px solid #f59e0b;
+      background: linear-gradient(125deg, #060918 0%, #160c2e 30%, #0a1f33 65%, #070b19 100%);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 26px; overflow: hidden; cursor: pointer;
-      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.85);
-      animation: topBorderGlow 4s infinite alternate;
+      padding: 12px 26px 10px 26px; overflow: hidden; cursor: pointer;
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.9);
     }
 
-    @keyframes topBorderGlow {
-      0% { border-top-color: #ef4444; }
-      50% { border-top-color: #f59e0b; }
-      100% { border-top-color: #38bdf8; }
+    /* Flowing RGB Rainbow Top Border */
+    .rgb-top-border {
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, #ff0080, #ff8c00, #ffd700, #00ff88, #00d2ff, #8a2be2, #ff0080);
+      background-size: 300% 100%;
+      animation: rgbBorderSlide 3.5s linear infinite;
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.8), 0 0 10px rgba(255, 0, 128, 0.7);
+      z-index: 10;
     }
 
-    .birds-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+    @keyframes rgbBorderSlide {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    /* Multi-color Rotating Glow Beam Background */
+    .rgb-ambient-beam {
+      position: absolute;
+      top: -140%; left: 15%; width: 70%; height: 380%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 210, 255, 0.16) 60deg, rgba(168, 85, 247, 0.2) 130deg, rgba(255, 196, 0, 0.15) 200deg, rgba(0, 255, 136, 0.15) 270deg, transparent 360deg);
+      animation: beamRotate 9s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(22px);
+    }
+
+    @keyframes beamRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Flying Birds Animation Layer */
+    .birds-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
     .bird {
       position: absolute; left: -60px; width: 34px; height: 18px;
-      animation: flyAcross 13s linear infinite; opacity: 0.7;
+      animation: flyAcross 13s linear infinite; opacity: 0.8;
+      filter: drop-shadow(0 0 6px rgba(255,255,255,0.4));
     }
     .bird.b1 { top: 14px; animation-duration: 11s; }
     .bird.b2 { top: 38px; animation-duration: 14s; animation-delay: 3.5s; transform: scale(0.8); }
@@ -53,20 +79,22 @@
     .wing { transform-origin: 17px 10px; animation: flap 0.45s infinite alternate ease-in-out; }
     @keyframes flap { 0% { transform: scaleY(1); } 100% { transform: scaleY(-0.6); } }
 
+    /* Left Section: Bank UPI QR & Socials */
     .left-qr-social {
-      display: flex; align-items: center; gap: 16px; z-index: 3; flex-shrink: 0;
+      display: flex; align-items: center; gap: 16px; z-index: 4; flex-shrink: 0;
     }
     .qr-box {
-      width: 148px; height: 148px; background: #ffffff; border-radius: 12px;
+      width: 146px; height: 146px; background: #ffffff; border-radius: 14px;
       padding: 6px; position: relative; overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7); border: 2.5px solid #22c55e;
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.45); border: 2.5px solid #00d2ff;
     }
     .qr-box img { width: 100%; height: 100%; object-fit: contain; }
     .qr-scan {
-      position: absolute; left: 4px; right: 4px; height: 2.5px; background: #22c55e;
-      box-shadow: 0 0 8px #22c55e; animation: qrLine 2.2s infinite ease-in-out;
+      position: absolute; left: 4px; right: 4px; height: 3px;
+      background: linear-gradient(90deg, transparent, #ff0080, #00d2ff, transparent);
+      box-shadow: 0 0 10px #00d2ff; animation: qrLine 2.2s infinite ease-in-out;
     }
-    @keyframes qrLine { 0%, 100% { top: 6px; } 50% { top: 138px; } }
+    @keyframes qrLine { 0%, 100% { top: 6px; } 50% { top: 136px; } }
 
     .social-list { display: flex; flex-direction: column; gap: 10px; }
     .social-item { display: flex; align-items: center; gap: 11px; }
@@ -74,7 +102,7 @@
     .s-icon-box {
       width: 34px; height: 34px; border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      flex-shrink: 0; box-shadow: 0 2px 10px rgba(0,0,0,0.6);
     }
     .s-upi { background: #16a34a; font-size: 11px; font-weight: 900; color: #fff; }
     .s-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
@@ -85,62 +113,103 @@
     .s-text {
       font-size: 20px; font-weight: 700; color: #f8fafc;
       letter-spacing: 0.3px; text-transform: lowercase;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
     }
 
+    /* Center Section: Spinning RGB Ring Avatar & Neon Title */
     .center-brand {
-      display: flex; align-items: center; gap: 20px; z-index: 3;
+      display: flex; align-items: center; gap: 22px; z-index: 4;
     }
-    .avatar-circle {
-      width: 142px; height: 142px; border-radius: 50%; padding: 4px;
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
-      box-shadow: 0 0 22px rgba(245, 158, 11, 0.6); flex-shrink: 0;
+    .avatar-ring-wrap {
+      width: 146px; height: 146px; border-radius: 50%;
+      position: relative; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .avatar-rgb-spinner {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(#ff0080, #ff8c00, #ffd700, #00ff88, #00d2ff, #8a2be2, #ff0080);
+      animation: spinRing 3s linear infinite;
+      box-shadow: 0 0 24px rgba(0, 210, 255, 0.65), 0 0 18px rgba(255, 0, 128, 0.55);
+    }
+    @keyframes spinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
     .avatar-inner {
-      width: 100%; height: 100%; border-radius: 50%; background: #1e293b;
-      overflow: hidden; display: flex; align-items: center; justify-content: center; border: 2.5px solid #fff;
+      width: 134px; height: 134px; border-radius: 50%; background: #0d1426;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      border: 3px solid #ffffff; position: relative; z-index: 2;
+      box-shadow: inset 0 0 18px rgba(0, 210, 255, 0.4);
     }
     .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
 
-    .promo-text-box { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 440px; }
+    .promo-text-box { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 450px; }
     .top-shout {
-      font-size: 21px; font-weight: 900; color: #ffffff; letter-spacing: 1.5px;
-      text-transform: uppercase; transform: rotate(-2deg);
-      text-shadow: 0 3px 10px rgba(0,0,0,0.8);
+      font-size: 21px; font-weight: 900; letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #c084fc, #f472b6, #38bdf8, #c084fc);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: textShimmer 3s linear infinite;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.85));
     }
     .main-banner-title {
-      font-size: 50px; font-weight: 900; text-transform: uppercase; line-height: 1.08;
-      background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+      font-size: 52px; font-weight: 900; text-transform: uppercase; line-height: 1.06;
+      background: linear-gradient(180deg, #fff066 0%, #ffae00 45%, #ff5500 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
-      animation: titlePulse 2.5s infinite ease-in-out;
+      filter: drop-shadow(0 0 16px rgba(255, 140, 0, 0.65)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.95));
+      animation: titleGlowPulse 2.4s infinite ease-in-out;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
     }
-    @keyframes titlePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
-    .status-line { font-size: 14px; font-weight: 700; color: #94a3b8; margin-top: 4px; }
+    @keyframes textShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes titleGlowPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 14px rgba(255, 140, 0, 0.6)) drop-shadow(0 4px 10px rgba(0,0,0,0.9)); }
+      50% { transform: scale(1.03); filter: drop-shadow(0 0 24px rgba(255, 215, 0, 0.9)) drop-shadow(0 4px 12px rgba(0,0,0,0.95)); }
+    }
+    .status-line {
+      font-size: 14px; font-weight: 800; color: #38bdf8; margin-top: 4px;
+      letter-spacing: 0.5px; text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }
 
+    /* Right Section: Neon Bottom-Bordered Stat Cards */
     .right-counters {
-      display: flex; align-items: center; gap: 18px; z-index: 3;
+      display: flex; align-items: center; gap: 16px; z-index: 4;
       margin-right: 260px;
     }
     .mini-stat {
-      background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px; padding: 10px 18px; min-width: 145px;
+      background: linear-gradient(180deg, rgba(16, 24, 48, 0.92), rgba(9, 14, 30, 0.96));
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px; padding: 10px 18px; min-width: 144px;
       display: flex; flex-direction: column; align-items: center;
+      position: relative; overflow: hidden;
     }
-    .mini-stat.likes { border-bottom: 3.5px solid #38bdf8; }
-    .mini-stat.subs { border-bottom: 3.5px solid #ef4444; }
-    .mini-stat.watch { border-bottom: 3.5px solid #4ade80; }
+    .mini-stat.likes {
+      border-bottom: 4.5px solid #00e5ff;
+      box-shadow: 0 8px 22px rgba(0, 229, 255, 0.25), inset 0 0 12px rgba(0, 229, 255, 0.1);
+    }
+    .mini-stat.subs {
+      border-bottom: 4.5px solid #ff2a85;
+      box-shadow: 0 8px 22px rgba(255, 42, 133, 0.25), inset 0 0 12px rgba(255, 42, 133, 0.1);
+    }
+    .mini-stat.watch {
+      border-bottom: 4.5px solid #00ff88;
+      box-shadow: 0 8px 22px rgba(0, 255, 136, 0.25), inset 0 0 12px rgba(0, 255, 136, 0.1);
+    }
 
     .m-label { font-size: 13px; font-weight: 800; letter-spacing: 1px; margin-bottom: 2px; }
     .likes .m-label { color: #38bdf8; }
-    .subs .m-label { color: #f87171; }
+    .subs .m-label { color: #f472b6; }
     .watch .m-label { color: #4ade80; }
 
     .m-val {
       font-size: 38px; font-weight: 900; color: #ffffff; line-height: 1.05;
       font-variant-numeric: tabular-nums; transition: transform 0.3s ease, color 0.3s ease;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
     }
-    .pop-anim { transform: scale(1.2); color: #4ade80 !important; }
+    .pop-anim { transform: scale(1.22); color: #00ff88 !important; text-shadow: 0 0 18px #00ff88; }
 
     /* Settings Modal */
     .modal-bg {
@@ -187,10 +256,16 @@
 
   <div class="canvas-1920x180" id="canvasBox">
     <div class="gaming-bar" id="subBar">
+      <!-- Flowing RGB Rainbow Top Border -->
+      <div class="rgb-top-border"></div>
+      <!-- Multi-Color Rotating Ambient Beam -->
+      <div class="rgb-ambient-beam"></div>
+
+      <!-- Flying Birds Layer -->
       <div class="birds-layer">
-        <svg class="bird b1" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#fde047"/></svg>
-        <svg class="bird b2" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#38bdf8"/></svg>
-        <svg class="bird b3" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#4ade80"/></svg>
+        <svg class="bird b1" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#ffd700"/></svg>
+        <svg class="bird b2" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#00d2ff"/></svg>
+        <svg class="bird b3" viewBox="0 0 40 22"><path class="wing" d="M20 12 Q10 0 0 6 Q10 8 20 12 Q30 8 40 6 Q30 0 20 12" fill="#00ff88"/></svg>
       </div>
 
       <!-- Left Section: Bank UPI QR & Social Links -->
@@ -219,17 +294,18 @@
         </div>
       </div>
 
-      <!-- Center Section: Auto Channel Logo & Auto Channel Name -->
+      <!-- Center Section: Spinning RGB Ring Logo & Auto Channel Title -->
       <div class="center-brand">
-        <div class="avatar-circle">
+        <div class="avatar-ring-wrap">
+          <div class="avatar-rgb-spinner"></div>
           <div class="avatar-inner" id="avatarBox">
-            <span style="color:#fff; font-weight:900; font-size:28px;">LIVE</span>
+            <span style="color:#fff; font-weight:900; font-size:28px; letter-spacing:1px;">LIVE</span>
           </div>
         </div>
         <div class="promo-text-box">
           <div class="top-shout" id="topShoutText">LIKE &amp; SUBSCRIBE</div>
           <div class="main-banner-title" id="displayChannelName">YOUR CHANNEL</div>
-          <div class="status-line" id="barStatusText">Tap bar to setup</div>
+          <div class="status-line" id="barStatusText">Tap overlay to setup</div>
         </div>
       </div>
 
@@ -251,11 +327,11 @@
     </div>
   </div>
 
-  <!-- Settings Modal (Display Name column completely removed; auto-fetched via API) -->
+  <!-- Settings Modal -->
   <div class="modal-bg hidden" id="settingsModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3>Overlay Settings (1920×180)</h3>
+        <h3>RGB Overlay Settings (1920×180)</h3>
         <button type="button" class="close-btn" id="closeModalBtn">✕</button>
       </div>
 
@@ -364,7 +440,7 @@
     let curSubs = 0, curLikes = 0, curWatch = 0;
     let timer = null, resolvedChId = '', liveVidId = '', lastCheck = 0, keyIdx = 0;
     let autoChannelName = '';
-    let uploadedQr = localStorage.getItem('auto_ov_qr_img') || '';
+    let uploadedQr = localStorage.getItem('rgb_ov_qr_img') || '';
 
     function getVal(el) {
       return (el.textContent || '').replace(/\u00A0/g, ' ').trim();
@@ -422,7 +498,7 @@
       const r = new FileReader();
       r.onload = (ev) => {
         uploadedQr = ev.target.result;
-        localStorage.setItem('auto_ov_qr_img', uploadedQr);
+        localStorage.setItem('rgb_ov_qr_img', uploadedQr);
         updateQr();
         setState('connected', 'Bank QR Image Loaded!');
       };
@@ -433,8 +509,8 @@
       uploadedQr = '';
       setVal(qrUrlInput, '');
       qrFileInput.value = '';
-      localStorage.removeItem('auto_ov_qr_img');
-      localStorage.removeItem('auto_ov_qr_url');
+      localStorage.removeItem('rgb_ov_qr_img');
+      localStorage.removeItem('rgb_ov_qr_url');
       updateQr();
       updateUrl();
     });
@@ -463,7 +539,7 @@
     function setState(st, msg) {
       barStatusText.textContent = msg;
       statusText.textContent = msg;
-      statusText.style.color = st === 'connected' ? '#4ade80' : st === 'error' ? '#f87171' : '#fbbf24';
+      statusText.style.color = st === 'connected' ? '#4ade80' : st === 'error' ? '#f87171' : '#38bdf8';
     }
 
     function animNum(el, val, cur) {
@@ -570,7 +646,7 @@
       el.addEventListener('input', () => {
         if (el === qrUrlInput && getVal(qrUrlInput)) {
           uploadedQr = '';
-          localStorage.removeItem('auto_ov_qr_img');
+          localStorage.removeItem('rgb_ov_qr_img');
         }
         updateTexts(); updateUrl(); updateQr();
       });
@@ -589,15 +665,15 @@
     });
 
     saveConnectBtn.addEventListener('click', () => {
-      localStorage.setItem('auto_ov_k1', getVal(apiKey1Input));
-      localStorage.setItem('auto_ov_k2', getVal(apiKey2Input));
-      localStorage.setItem('auto_ov_ch', getVal(channelIdInput));
-      localStorage.setItem('auto_ov_vid', extractVid(getVal(liveVideoIdInput)));
-      localStorage.setItem('auto_ov_qr_url', getVal(qrUrlInput));
-      localStorage.setItem('auto_ov_shout', getVal(shoutInput));
-      localStorage.setItem('auto_ov_upi', getVal(upiInput).toLowerCase());
-      localStorage.setItem('auto_ov_ig', getVal(igInput).toLowerCase());
-      localStorage.setItem('auto_ov_fb', getVal(fbInput).toLowerCase());
+      localStorage.setItem('rgb_ov_k1', getVal(apiKey1Input));
+      localStorage.setItem('rgb_ov_k2', getVal(apiKey2Input));
+      localStorage.setItem('rgb_ov_ch', getVal(channelIdInput));
+      localStorage.setItem('rgb_ov_vid', extractVid(getVal(liveVideoIdInput)));
+      localStorage.setItem('rgb_ov_qr_url', getVal(qrUrlInput));
+      localStorage.setItem('rgb_ov_shout', getVal(shoutInput));
+      localStorage.setItem('rgb_ov_upi', getVal(upiInput).toLowerCase());
+      localStorage.setItem('rgb_ov_ig', getVal(igInput).toLowerCase());
+      localStorage.setItem('rgb_ov_fb', getVal(fbInput).toLowerCase());
       updateTexts(); updateUrl(); updateQr(); startLoop();
     });
 
@@ -622,15 +698,15 @@
 
     (function init() {
       const u = new URLSearchParams(window.location.search);
-      setVal(apiKey1Input, u.get('key1') || localStorage.getItem('auto_ov_k1') || '');
-      setVal(apiKey2Input, u.get('key2') || localStorage.getItem('auto_ov_k2') || '');
-      setVal(channelIdInput, u.get('ch') || localStorage.getItem('auto_ov_ch') || '');
-      setVal(liveVideoIdInput, u.get('vid') || localStorage.getItem('auto_ov_vid') || '');
-      setVal(qrUrlInput, u.get('qr') || localStorage.getItem('auto_ov_qr_url') || '');
-      setVal(shoutInput, u.get('shout') || localStorage.getItem('auto_ov_shout') || '');
-      setVal(upiInput, (u.get('upi') || localStorage.getItem('auto_ov_upi') || '').toLowerCase());
-      setVal(igInput, (u.get('ig') || localStorage.getItem('auto_ov_ig') || '').toLowerCase());
-      setVal(fbInput, (u.get('fb') || localStorage.getItem('auto_ov_fb') || '').toLowerCase());
+      setVal(apiKey1Input, u.get('key1') || localStorage.getItem('rgb_ov_k1') || '');
+      setVal(apiKey2Input, u.get('key2') || localStorage.getItem('rgb_ov_k2') || '');
+      setVal(channelIdInput, u.get('ch') || localStorage.getItem('rgb_ov_ch') || '');
+      setVal(liveVideoIdInput, u.get('vid') || localStorage.getItem('rgb_ov_vid') || '');
+      setVal(qrUrlInput, u.get('qr') || localStorage.getItem('rgb_ov_qr_url') || '');
+      setVal(shoutInput, u.get('shout') || localStorage.getItem('rgb_ov_shout') || '');
+      setVal(upiInput, (u.get('upi') || localStorage.getItem('rgb_ov_upi') || '').toLowerCase());
+      setVal(igInput, (u.get('ig') || localStorage.getItem('rgb_ov_ig') || '').toLowerCase());
+      setVal(fbInput, (u.get('fb') || localStorage.getItem('rgb_ov_fb') || '').toLowerCase());
       updateTexts(); updateQr(); updateUrl();
       if (getVal(apiKey1Input) && getVal(channelIdInput)) startLoop();
     })();
