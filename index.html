@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+https://kinggopan-commits.github.io/Live-co<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1920x1080 Full Screen Scenic RGB Bottom Overlay + Lightning Explosion Live Chat</title>
+  <title>1920x1080 Full Screen Scenic RGB Overlay + Lightning Explosion + Voice TTS</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
@@ -341,7 +341,7 @@
     .modal-bg.hidden { display: none; }
     .modal-box {
       background: #0f172a; border: 1px solid #334155; border-radius: 16px;
-      width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto; padding: 18px; color: #fff;
+      width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto; padding: 18px; color: #fff;
     }
     .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .close-btn { background: #1e293b; border: none; color: #fff; width: 30px; height: 30px; border-radius: 8px; font-size: 16px; cursor: pointer; }
@@ -359,6 +359,30 @@
       content: attr(data-placeholder);
       color: #64748b;
       pointer-events: none;
+    }
+
+    /* Voice TTS Control Panel */
+    .tts-panel {
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .tts-panel-title {
+      font-size: 11.5px; font-weight: 800; color: #38bdf8;
+      margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .tts-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+      font-size: 11.5px; color: #e2e8f0;
+    }
+    .tts-select {
+      background: #0f172a; color: #fff; border: 1px solid #334155;
+      border-radius: 6px; padding: 5px 8px; font-size: 11.5px; flex: 1;
+    }
+    .tts-toggle {
+      display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700;
     }
 
     .link-box { background: #1e293b; border: 1px dashed #38bdf8; padding: 9px; border-radius: 10px; margin-bottom: 10px; }
@@ -454,7 +478,7 @@
   <div class="modal-bg hidden" id="settingsModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3>All-in-One Live Overlay (1920×1080)</h3>
+        <h3>All-in-One Live Overlay + Voice TTS</h3>
         <button type="button" class="close-btn" id="closeModalBtn">✕</button>
       </div>
 
@@ -463,6 +487,32 @@
         <div class="copy-row">
           <input type="text" id="prismUrlInput" readonly />
           <button type="button" class="btn btn-blue" id="copyUrlBtn">Copy</button>
+        </div>
+      </div>
+
+      <!-- VOICE TTS SETTINGS PANEL -->
+      <div class="tts-panel">
+        <div class="tts-panel-title">
+          <span>🎙️ Comment Voice Reader (TTS)</span>
+          <label class="tts-toggle">
+            <input type="checkbox" id="ttsEnabledToggle" checked />
+            <span>ON / OFF</span>
+          </label>
+        </div>
+        <div class="tts-row">
+          <span>Language:</span>
+          <select id="ttsLangSelect" class="tts-select">
+            <option value="ml-IN">Malayalam (ml-IN)</option>
+            <option value="en-IN">English - India (en-IN)</option>
+            <option value="en-US">English - US (en-US)</option>
+            <option value="hi-IN">Hindi (hi-IN)</option>
+            <option value="ta-IN">Tamil (ta-IN)</option>
+          </select>
+        </div>
+        <div class="tts-row">
+          <span>Volume:</span>
+          <input type="range" id="ttsVolInput" min="0" max="1" step="0.1" value="1" style="flex:1;" />
+          <span id="ttsVolVal">100%</span>
         </div>
       </div>
 
@@ -518,7 +568,7 @@
 
       <div class="btn-row">
         <button type="button" class="btn btn-red" id="saveConnectBtn">Save & Connect</button>
-        <button type="button" class="btn btn-amber" id="testThunderBtn">⚡ Test Comment</button>
+        <button type="button" class="btn btn-amber" id="testThunderBtn">⚡ Test Voice & Blast</button>
         <button type="button" class="btn btn-green" id="testPopBtn">+1 Stat</button>
         <button type="button" class="btn btn-dark" id="resetAllBtn">Reset</button>
       </div>
@@ -528,6 +578,72 @@
   </div>
 
   <script>
+    /* =========================================================================
+       1. VOICE TTS ENGINE (Reads Commenter Name & Message Aloud)
+       ========================================================================= */
+    const ttsEnabledToggle = document.getElementById('ttsEnabledToggle');
+    const ttsLangSelect = document.getElementById('ttsLangSelect');
+    const ttsVolInput = document.getElementById('ttsVolInput');
+    const ttsVolVal = document.getElementById('ttsVolVal');
+
+    ttsVolInput.addEventListener('input', () => {
+      ttsVolVal.textContent = Math.round(parseFloat(ttsVolInput.value) * 100) + '%';
+    });
+
+    function cleanTextForSpeech(text) {
+      return String(text || '')
+        .replace(/https?:\/\/\S+/gi, ' link ')
+        .replace(/[^\p{L}\p{N}\s.,!?@]/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function speakComment(author, message) {
+      if (!ttsEnabledToggle.checked) return;
+      if (!('speechSynthesis' in window)) return;
+
+      try {
+        window.speechSynthesis.cancel();
+        const lang = ttsLangSelect.value || 'ml-IN';
+        const cleanAuthor = cleanTextForSpeech(author) || 'Viewer';
+        const cleanMsg = cleanTextForSpeech(message);
+        if (!cleanMsg) return;
+
+        let spokenLine = `${cleanAuthor} says: ${cleanMsg}`;
+        if (lang === 'ml-IN') {
+          spokenLine = `${cleanAuthor} പറയുന്നു: ${cleanMsg}`;
+        } else if (lang === 'hi-IN') {
+          spokenLine = `${cleanAuthor} कह रहे हैं: ${cleanMsg}`;
+        } else if (lang === 'ta-IN') {
+          spokenLine = `${cleanAuthor} சொல்கிறார்: ${cleanMsg}`;
+        }
+
+        const utter = new SpeechSynthesisUtterance(spokenLine);
+        utter.lang = lang;
+        utter.volume = parseFloat(ttsVolInput.value) || 1;
+        utter.rate = 0.98;
+        utter.pitch = 1.05;
+
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length > 0) {
+          const matchedVoice = voices.find(v => v.lang.toLowerCase() === lang.toLowerCase()) ||
+                               voices.find(v => v.lang.toLowerCase().startsWith(lang.split('-')[0].toLowerCase()));
+          if (matchedVoice) utter.voice = matchedVoice;
+        }
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    /* =========================================================================
+       2. FULL-SCREEN LIGHTNING BOLT, EXPLOSION & THUNDER SOUND ENGINE
+       ========================================================================= */
     const fxCanvas = document.getElementById('fxCanvas');
     const fxCtx = fxCanvas.getContext('2d');
     const commentZone = document.getElementById('commentZone');
@@ -545,7 +661,7 @@
         }
         if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        const duration = 1.6;
+        const duration = 1.5;
         const sampleRate = audioCtx.sampleRate;
         const bufferSize = sampleRate * duration;
         const buffer = audioCtx.createBuffer(1, bufferSize, sampleRate);
@@ -553,7 +669,7 @@
 
         for (let i = 0; i < bufferSize; i++) {
           const t = i / sampleRate;
-          const env = Math.exp(-t * 2.8);
+          const env = Math.exp(-t * 2.9);
           data[i] = (Math.random() * 2 - 1) * env;
         }
 
@@ -563,10 +679,10 @@
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'lowpass';
         filter.frequency.setValueAtTime(950, audioCtx.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 1.2);
+        filter.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 1.15);
 
         const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.65, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
 
         noise.connect(filter);
@@ -702,6 +818,11 @@
       const item = commentQueue.shift();
       triggerLightningExplosion();
 
+      // Speak the commenter's name and message aloud right after the initial thunder strike
+      setTimeout(() => {
+        speakComment(item.author, item.message);
+      }, 450);
+
       const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(item.author)}&background=0284c7&color=fff&bold=true&size=128`;
       const imgSrc = item.avatarUrl || fallbackAvatar;
 
@@ -729,7 +850,7 @@
           isShowingComment = false;
           processCommentQueue();
         }, 460);
-      }, 5200);
+      }, 5500);
     }
 
     function escapeHtml(str) {
@@ -1210,6 +1331,9 @@
       if (getVal(upiInput)) p.set('upi', getVal(upiInput).toLowerCase());
       if (getVal(igInput)) p.set('ig', getVal(igInput).toLowerCase());
       if (getVal(fbInput)) p.set('fb', getVal(fbInput).toLowerCase());
+      p.set('tts', ttsEnabledToggle.checked ? '1' : '0');
+      p.set('lang', ttsLangSelect.value);
+      p.set('vol', ttsVolInput.value);
 
       const qs = p.toString();
       prismUrlInput.value = qs ? `${baseUrl}?${qs}` : baseUrl;
@@ -1337,7 +1461,7 @@
                 if (chatTimer) clearTimeout(chatTimer);
                 pollLiveChat();
               }
-              note = 'Live Stream & Chat Active';
+              note = 'Live Stream & Voice Chat Active';
             }
           } else {
             curWatch = animNum(watchCountEl, 0, curWatch);
@@ -1375,6 +1499,10 @@
       });
     });
 
+    [ttsEnabledToggle, ttsLangSelect, ttsVolInput].forEach(el => {
+      el.addEventListener('change', updateUrl);
+    });
+
     copyUrlBtn.addEventListener('click', () => {
       updateUrl();
       const val = prismUrlInput.value;
@@ -1397,12 +1525,19 @@
       localStorage.setItem('allinone_ov_upi', getVal(upiInput).toLowerCase());
       localStorage.setItem('allinone_ov_ig', getVal(igInput).toLowerCase());
       localStorage.setItem('allinone_ov_fb', getVal(fbInput).toLowerCase());
+      localStorage.setItem('allinone_ov_tts', ttsEnabledToggle.checked ? '1' : '0');
+      localStorage.setItem('allinone_ov_lang', ttsLangSelect.value);
+      localStorage.setItem('allinone_ov_vol', ttsVolInput.value);
       updateTexts(); updateUrl(); updateQr(); startLoop();
     });
 
     testThunderBtn.addEventListener('click', () => {
       settingsModal.classList.add('hidden');
-      enqueueThunderComment('Super Fan Gamer', 'Poli Gameplay Bro! Thunder Mass 🔥⚡', '');
+      const lang = ttsLangSelect.value;
+      const sampleMsg = lang === 'ml-IN'
+        ? 'പൊളി ഗെയിംപ്ലേ ബ്രോ! അടിപൊളി സ്ട്രീം!'
+        : (lang === 'hi-IN' ? 'बहुत बढ़िया गेमप्ले भाई!' : (lang === 'ta-IN' ? 'செம கேம்ப்ளே ப்ரோ!' : 'Awesome gameplay bro! Keep it up!'));
+      enqueueThunderComment('Super Fan', sampleMsg, '');
     });
 
     testPopBtn.addEventListener('click', () => {
@@ -1436,6 +1571,17 @@
       setVal(upiInput, (u.get('upi') || localStorage.getItem('allinone_ov_upi') || '').toLowerCase());
       setVal(igInput, (u.get('ig') || localStorage.getItem('allinone_ov_ig') || '').toLowerCase());
       setVal(fbInput, (u.get('fb') || localStorage.getItem('allinone_ov_fb') || '').toLowerCase());
+
+      const ttsParam = u.get('tts') ?? localStorage.getItem('allinone_ov_tts');
+      if (ttsParam !== null) ttsEnabledToggle.checked = (ttsParam !== '0');
+      const langParam = u.get('lang') || localStorage.getItem('allinone_ov_lang');
+      if (langParam) ttsLangSelect.value = langParam;
+      const volParam = u.get('vol') || localStorage.getItem('allinone_ov_vol');
+      if (volParam) {
+        ttsVolInput.value = volParam;
+        ttsVolVal.textContent = Math.round(parseFloat(volParam) * 100) + '%';
+      }
+
       updateTexts(); updateQr(); updateUrl();
       if (getVal(apiKey1Input) && getVal(channelIdInput)) startLoop();
     })();
