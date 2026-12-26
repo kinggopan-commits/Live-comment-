@@ -679,15 +679,23 @@
     let flashAlpha = 0;
 
     let audioCtx = null;
-    function playThunderBlastSound() {
+    function unlockAudio() {
       try {
         if (!audioCtx) {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
           audioCtx = new AudioContext();
         }
         if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+    window.addEventListener('pointerdown', unlockAudio, { once: true });
 
-        const duration = 1.5;
+    function playThunderBlastSound() {
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+
+        const duration = 1.1;
         const sampleRate = audioCtx.sampleRate;
         const bufferSize = sampleRate * duration;
         const buffer = audioCtx.createBuffer(1, bufferSize, sampleRate);
@@ -695,7 +703,7 @@
 
         for (let i = 0; i < bufferSize; i++) {
           const t = i / sampleRate;
-          const env = Math.exp(-t * 2.9);
+          const env = Math.exp(-t * 3.5);
           data[i] = (Math.random() * 2 - 1) * env;
         }
 
@@ -705,10 +713,10 @@
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'lowpass';
         filter.frequency.setValueAtTime(950, audioCtx.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 1.15);
+        filter.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.9);
 
         const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.65, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.55, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
 
         noise.connect(filter);
@@ -846,7 +854,7 @@
 
       setTimeout(() => {
         speakComment(item.author, item.message);
-      }, 450);
+      }, 750);
 
       const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(item.author)}&background=0284c7&color=fff&bold=true&size=128`;
       const imgSrc = item.avatarUrl || fallbackAvatar;
@@ -1557,9 +1565,10 @@
     });
 
     testThunderBtn.addEventListener('click', () => {
+      unlockAudio();
       settingsModal.classList.add('hidden');
       const lang = ttsLangSelect.value;
-      const sampleMsg = lang === 'ml-IN' || lang === 'auto'
+      const sampleMsg = (lang === 'ml-IN' || lang === 'auto')
         ? 'പൊളി ഗെയിംപ്ലേ ബ്രോ! അടിപൊളി സ്ട്രീം!'
         : (lang === 'hi-IN' ? 'बहुत बढ़िया गेमप्ले भाई!' : (lang === 'ta-IN' ? 'செம கேம்ப்ளே ப்ரோ!' : 'Awesome gameplay bro! Keep it up!'));
       enqueueThunderComment('Super Fan', sampleMsg, '');
