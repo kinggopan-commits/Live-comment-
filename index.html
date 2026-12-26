@@ -1,9 +1,9 @@
-https://kinggopan-commits.github.io/Live-co<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1920x1080 Full Screen Scenic RGB Overlay + Lightning Explosion + Voice TTS</title>
+  <title>1920x1080 Full Screen Scenic RGB Overlay + Lightning Explosion + Auto Voice TTS</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
@@ -12,7 +12,7 @@ https://kinggopan-commits.github.io/Live-co<!DOCTYPE html>
       position: relative;
     }
 
-    /* Full 1920 x 1080 Stream Canvas (Fixed top-left scaling so it NEVER crops on mobile or OBS/PRISM) */
+    /* Full 1920 x 1080 Stream Canvas */
     .stage-1920x1080 {
       width: 1920px; height: 1080px;
       position: absolute;
@@ -478,7 +478,7 @@ https://kinggopan-commits.github.io/Live-co<!DOCTYPE html>
   <div class="modal-bg hidden" id="settingsModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3>All-in-One Live Overlay + Voice TTS</h3>
+        <h3>All-in-One Live Overlay + Auto Voice TTS</h3>
         <button type="button" class="close-btn" id="closeModalBtn">✕</button>
       </div>
 
@@ -502,11 +502,16 @@ https://kinggopan-commits.github.io/Live-co<!DOCTYPE html>
         <div class="tts-row">
           <span>Language:</span>
           <select id="ttsLangSelect" class="tts-select">
+            <option value="auto" selected>Auto-Detect (ഏത് ഭാഷയിലാണോ അതേ ഭാഷയിൽ)</option>
             <option value="ml-IN">Malayalam (ml-IN)</option>
             <option value="en-IN">English - India (en-IN)</option>
             <option value="en-US">English - US (en-US)</option>
             <option value="hi-IN">Hindi (hi-IN)</option>
             <option value="ta-IN">Tamil (ta-IN)</option>
+            <option value="kn-IN">Kannada (kn-IN)</option>
+            <option value="te-IN">Telugu (te-IN)</option>
+            <option value="bn-IN">Bengali (bn-IN)</option>
+            <option value="ar-SA">Arabic (ar-SA)</option>
           </select>
         </div>
         <div class="tts-row">
@@ -579,7 +584,7 @@ https://kinggopan-commits.github.io/Live-co<!DOCTYPE html>
 
   <script>
     /* =========================================================================
-       1. VOICE TTS ENGINE (Reads Commenter Name & Message Aloud)
+       1. AUTO-DETECT VOICE TTS ENGINE
        ========================================================================= */
     const ttsEnabledToggle = document.getElementById('ttsEnabledToggle');
     const ttsLangSelect = document.getElementById('ttsLangSelect');
@@ -598,16 +603,29 @@ https://kinggopan-commits.github.io/Live-co<!DOCTYPE html>
         .trim();
     }
 
+    function detectCommentLanguage(text) {
+      if (/[\u0D00-\u0D7F]/.test(text)) return 'ml-IN'; // Malayalam
+      if (/[\u0B80-\u0BFF]/.test(text)) return 'ta-IN'; // Tamil
+      if (/[\u0900-\u097F]/.test(text)) return 'hi-IN'; // Hindi / Devanagari
+      if (/[\u0C80-\u0CFF]/.test(text)) return 'kn-IN'; // Kannada
+      if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN'; // Telugu
+      if (/[\u0980-\u09FF]/.test(text)) return 'bn-IN'; // Bengali
+      if (/[\u0600-\u06FF]/.test(text)) return 'ar-SA'; // Arabic
+      return 'en-IN'; // Default English / Manglish
+    }
+
     function speakComment(author, message) {
       if (!ttsEnabledToggle.checked) return;
       if (!('speechSynthesis' in window)) return;
 
       try {
         window.speechSynthesis.cancel();
-        const lang = ttsLangSelect.value || 'ml-IN';
         const cleanAuthor = cleanTextForSpeech(author) || 'Viewer';
         const cleanMsg = cleanTextForSpeech(message);
         if (!cleanMsg) return;
+
+        const selectedLang = ttsLangSelect.value || 'auto';
+        const lang = selectedLang === 'auto' ? detectCommentLanguage(cleanMsg) : selectedLang;
 
         let spokenLine = `${cleanAuthor} says: ${cleanMsg}`;
         if (lang === 'ml-IN') {
@@ -616,6 +634,14 @@ https://kinggopan-commits.github.io/Live-co<!DOCTYPE html>
           spokenLine = `${cleanAuthor} कह रहे हैं: ${cleanMsg}`;
         } else if (lang === 'ta-IN') {
           spokenLine = `${cleanAuthor} சொல்கிறார்: ${cleanMsg}`;
+        } else if (lang === 'kn-IN') {
+          spokenLine = `${cleanAuthor} ಹೇಳುತ್ತಿದ್ದಾರೆ: ${cleanMsg}`;
+        } else if (lang === 'te-IN') {
+          spokenLine = `${cleanAuthor} చెబుతున్నారు: ${cleanMsg}`;
+        } else if (lang === 'bn-IN') {
+          spokenLine = `${cleanAuthor} বলছেন: ${cleanMsg}`;
+        } else if (lang === 'ar-SA') {
+          spokenLine = `${cleanAuthor} يقول: ${cleanMsg}`;
         }
 
         const utter = new SpeechSynthesisUtterance(spokenLine);
@@ -818,7 +844,6 @@ https://kinggopan-commits.github.io/Live-co<!DOCTYPE html>
       const item = commentQueue.shift();
       triggerLightningExplosion();
 
-      // Speak the commenter's name and message aloud right after the initial thunder strike
       setTimeout(() => {
         speakComment(item.author, item.message);
       }, 450);
@@ -1461,7 +1486,7 @@ https://kinggopan-commits.github.io/Live-co<!DOCTYPE html>
                 if (chatTimer) clearTimeout(chatTimer);
                 pollLiveChat();
               }
-              note = 'Live Stream & Voice Chat Active';
+              note = 'Live Stream & Auto Voice Chat Active';
             }
           } else {
             curWatch = animNum(watchCountEl, 0, curWatch);
@@ -1534,7 +1559,7 @@ https://kinggopan-commits.github.io/Live-co<!DOCTYPE html>
     testThunderBtn.addEventListener('click', () => {
       settingsModal.classList.add('hidden');
       const lang = ttsLangSelect.value;
-      const sampleMsg = lang === 'ml-IN'
+      const sampleMsg = lang === 'ml-IN' || lang === 'auto'
         ? 'പൊളി ഗെയിംപ്ലേ ബ്രോ! അടിപൊളി സ്ട്രീം!'
         : (lang === 'hi-IN' ? 'बहुत बढ़िया गेमप्ले भाई!' : (lang === 'ta-IN' ? 'செம கேம்ப்ளே ப்ரோ!' : 'Awesome gameplay bro! Keep it up!'));
       enqueueThunderComment('Super Fan', sampleMsg, '');
