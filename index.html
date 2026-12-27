@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1920x1080 Full Screen Scenic RGB Overlay + Lightning Explosion + Auto Welcome TTS</title>
+  <title>1920x1080 Auto Vertical/Landscape Scenic RGB Overlay + Lightning + Auto Welcome TTS</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
@@ -36,7 +36,7 @@
        ========================================================================= */
     .comment-strike-zone {
       position: absolute;
-      top: 36%;
+      top: 38%;
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 45;
@@ -134,7 +134,7 @@
     }
 
     /* =========================================================================
-       BOTTOM 1920 x 180 SCENIC RGB NEON GAMING BAR
+       SCENIC RGB NEON GAMING BAR (Auto Top on Vertical / Bottom on Landscape)
        ========================================================================= */
     .bottom-bar-anchor {
       position: absolute;
@@ -163,6 +163,38 @@
       animation: rgbBorderSlide 3.5s linear infinite;
       box-shadow: 0 0 18px rgba(0, 210, 255, 0.85), 0 0 10px rgba(255, 0, 128, 0.75);
       z-index: 10;
+    }
+
+    /* Landscape (വീതി കൂടുതലുള്ളത്) - ബാർ താഴെ */
+    .stage-1920x1080.landscape-mode .bottom-bar-anchor {
+      top: auto;
+      bottom: 0;
+    }
+    .stage-1920x1080.landscape-mode .gaming-bar {
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.9);
+    }
+    .stage-1920x1080.landscape-mode .rgb-top-border {
+      top: 0;
+      bottom: auto;
+    }
+    .stage-1920x1080.landscape-mode .comment-strike-zone {
+      top: 38%;
+    }
+
+    /* Vertical / Portrait (ഉയരം കൂടുതലുള്ളത്) - ബാർ മുകളിൽ */
+    .stage-1920x1080.vertical-mode .bottom-bar-anchor {
+      top: 0;
+      bottom: auto;
+    }
+    .stage-1920x1080.vertical-mode .gaming-bar {
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9);
+    }
+    .stage-1920x1080.vertical-mode .rgb-top-border {
+      top: auto;
+      bottom: 0;
+    }
+    .stage-1920x1080.vertical-mode .comment-strike-zone {
+      top: 56%;
     }
 
     @keyframes rgbBorderSlide {
@@ -401,7 +433,7 @@
 </head>
 <body>
 
-  <div class="stage-1920x1080" id="stageBox">
+  <div class="stage-1920x1080 landscape-mode" id="stageBox">
     <canvas id="fxCanvas" width="1920" height="1080"></canvas>
     <div class="comment-strike-zone" id="commentZone"></div>
 
@@ -478,7 +510,7 @@
   <div class="modal-bg hidden" id="settingsModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3>All-in-One Live Overlay + Auto Welcome TTS</h3>
+        <h3>Auto Vertical/Landscape Overlay + TTS</h3>
         <button type="button" class="close-btn" id="closeModalBtn">✕</button>
       </div>
 
@@ -585,7 +617,6 @@
   <script>
     /* =========================================================================
        1. AUTO-DETECT WELCOME VOICE TTS ENGINE
-          (Does NOT read the comment text — speaks ONLY Name + Welcome + Nice Line)
        ========================================================================= */
     const ttsEnabledToggle = document.getElementById('ttsEnabledToggle');
     const ttsLangSelect = document.getElementById('ttsLangSelect');
@@ -653,7 +684,6 @@
         } else if (lang === 'ar-SA') {
           spokenLine = `${cleanAuthor}, أهلاً بك في البث! شكراً جزيلاً لدعمك!`;
         } else {
-          // English / Default
           const enLines = [
             `${cleanAuthor}, welcome to the stream! Thanks for joining, keep supporting and enjoy!`,
             `${cleanAuthor}, welcome to the live! Glad you are here, stay awesome!`,
@@ -688,6 +718,7 @@
     /* =========================================================================
        2. FULL-SCREEN LIGHTNING BOLT, EXPLOSION & THUNDER SOUND ENGINE
        ========================================================================= */
+    const stageBox = document.getElementById('stageBox');
     const fxCanvas = document.getElementById('fxCanvas');
     const fxCtx = fxCanvas.getContext('2d');
     const commentZone = document.getElementById('commentZone');
@@ -763,14 +794,16 @@
     }
 
     function triggerLightningExplosion() {
+      const isVertical = stageBox.classList.contains('vertical-mode');
       const cx = 960;
-      const cy = 388;
+      const cy = isVertical ? 605 : 410; // Matches 56% (vertical) or 38% (landscape)
+      const startY = isVertical ? 180 : 0;
       flashAlpha = 0.45;
 
-      createLightningBolt(cx - 260, 0, cx - 120, cy - 30, 140, '#38bdf8');
-      createLightningBolt(cx + 240, 0, cx + 110, cy - 25, 140, '#f472b6');
-      createLightningBolt(cx - 40, 0, cx, cy, 120, '#ffffff');
-      createLightningBolt(cx - 420, 120, cx - 180, cy + 10, 110, '#ffd700');
+      createLightningBolt(cx - 260, startY, cx - 120, cy - 30, 140, '#38bdf8');
+      createLightningBolt(cx + 240, startY, cx + 110, cy - 25, 140, '#f472b6');
+      createLightningBolt(cx - 40, startY, cx, cy, 120, '#ffffff');
+      createLightningBolt(cx - 420, startY + 110, cx - 180, cy + 10, 110, '#ffd700');
 
       const palette = ['#ffffff', '#38bdf8', '#ffd700', '#ff5500', '#ff0080', '#00ff88'];
       for (let i = 0; i < 95; i++) {
@@ -870,7 +903,6 @@
       const item = commentQueue.shift();
       triggerLightningExplosion();
 
-      // Speak Name + Welcome + Nice Line (after thunder sound fades slightly)
       setTimeout(() => {
         speakComment(item.author, item.message);
       }, 750);
@@ -914,7 +946,7 @@
     }
 
     /* =========================================================================
-       3. SCENIC DAY/NIGHT SKY CANVAS (Sunrise, Sunset, Mountains, Rainbow, Moon, Stars, Fireworks, Sea)
+       3. SCENIC DAY/NIGHT SKY CANVAS
        ========================================================================= */
     const sCanvas = document.getElementById('scenicCanvas');
     const ctx = sCanvas.getContext('2d');
@@ -1250,7 +1282,6 @@
     /* =========================================================================
        4. YOUTUBE API STATS, LIVE CHAT, QR CODE & SETTINGS ENGINE
        ========================================================================= */
-    const stageBox = document.getElementById('stageBox');
     const subBar = document.getElementById('subBar');
     const settingsModal = document.getElementById('settingsModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
@@ -1300,12 +1331,25 @@
       el.textContent = val || '';
     }
 
-    /* Simple & Reliable Scaling for PRISM Live Studio */
+    /* Auto Vertical / Landscape Detection & Scaling */
     function scaleView() {
-      const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const s = Math.min(vw / 1920, vh / 1080);
       stageBox.style.transform = `scale(${s})`;
+
+      if (vh > vw) {
+        // Vertical (Portrait) -> ബാർ മുകളിൽ
+        stageBox.classList.add('vertical-mode');
+        stageBox.classList.remove('landscape-mode');
+      } else {
+        // Landscape -> ബാർ താഴെ
+        stageBox.classList.add('landscape-mode');
+        stageBox.classList.remove('vertical-mode');
+      }
     }
     window.addEventListener('resize', scaleView);
+    window.addEventListener('orientationchange', () => setTimeout(scaleView, 150));
     scaleView();
 
     function extractVid(val) {
