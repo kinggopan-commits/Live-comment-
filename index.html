@@ -12,7 +12,23 @@
       display: flex; align-items: center; justify-content: center;
     }
 
-    /* Full 1920 x 1080 Stream Canvas (Simple center scaling for PRISM Live Studio) */
+    /* Vertical (Portrait) മോഡിൽ ബാർ സ്ക്രീനിന്റെ ഏറ്റവും മുകളിൽ മുട്ടി നിൽക്കാൻ */
+    body.vertical-body {
+      align-items: flex-start;
+    }
+    .stage-1920x1080.vertical-mode {
+      transform-origin: top center;
+    }
+
+    /* Landscape മോഡിൽ ബാർ സ്ക്രീനിന്റെ ഏറ്റവും താഴെ മുട്ടി നിൽക്കാൻ */
+    body.landscape-body {
+      align-items: flex-end;
+    }
+    .stage-1920x1080.landscape-mode {
+      transform-origin: bottom center;
+    }
+
+    /* Full 1920 x 1080 Stream Canvas (Full-width scaling for PRISM Live Studio) */
     .stage-1920x1080 {
       width: 1920px; height: 1080px;
       position: relative;
@@ -431,7 +447,7 @@
     .status-box { margin-top: 8px; padding: 7px; border-radius: 8px; background: #1e293b; text-align: center; font-size: 11.5px; color: #fbbf24; }
   </style>
 </head>
-<body>
+<body class="landscape-body">
 
   <div class="stage-1920x1080 landscape-mode" id="stageBox">
     <canvas id="fxCanvas" width="1920" height="1080"></canvas>
@@ -1331,19 +1347,25 @@
       el.textContent = val || '';
     }
 
-    /* Auto Vertical / Landscape Detection & Scaling */
+    /* Full-width Scaling + Edge-pinned Auto Vertical / Landscape Detection */
     function scaleView() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const s = Math.min(vw / 1920, vh / 1080);
+      
+      // PRISM-ൽ വീതി എപ്പോഴും ഫുൾ സൈസിൽ തന്നെ നിൽക്കാൻ vw / 1920 ഉപയോഗിക്കുന്നു
+      const s = vw / 1920;
       stageBox.style.transform = `scale(${s})`;
 
       if (vh > vw) {
-        // Vertical (Portrait) -> ബാർ മുകളിൽ
+        // Vertical (Portrait) -> ബാർ ഏറ്റവും മുകളിൽ
+        document.body.classList.add('vertical-body');
+        document.body.classList.remove('landscape-body');
         stageBox.classList.add('vertical-mode');
         stageBox.classList.remove('landscape-mode');
       } else {
-        // Landscape -> ബാർ താഴെ
+        // Landscape -> ബാർ ഏറ്റവും താഴെ
+        document.body.classList.add('landscape-body');
+        document.body.classList.remove('vertical-body');
         stageBox.classList.add('landscape-mode');
         stageBox.classList.remove('vertical-mode');
       }
