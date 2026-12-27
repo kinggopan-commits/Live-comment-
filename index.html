@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1920x1080 Full Screen Scenic RGB Overlay + Lightning Explosion + Auto Voice TTS</title>
+  <title>1920x1080 Full Screen Scenic RGB Overlay + Lightning Explosion + Auto Welcome TTS</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
@@ -12,7 +12,7 @@
       display: flex; align-items: center; justify-content: center;
     }
 
-    /* Full 1920 x 1080 Stream Canvas (Fixed simple center scaling for PRISM Live Studio) */
+    /* Full 1920 x 1080 Stream Canvas (Simple center scaling for PRISM Live Studio) */
     .stage-1920x1080 {
       width: 1920px; height: 1080px;
       position: relative;
@@ -478,7 +478,7 @@
   <div class="modal-bg hidden" id="settingsModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3>All-in-One Live Overlay + Auto Voice TTS</h3>
+        <h3>All-in-One Live Overlay + Auto Welcome TTS</h3>
         <button type="button" class="close-btn" id="closeModalBtn">✕</button>
       </div>
 
@@ -493,7 +493,7 @@
       <!-- VOICE TTS SETTINGS PANEL -->
       <div class="tts-panel">
         <div class="tts-panel-title">
-          <span>🎙️ Comment Voice Reader (TTS)</span>
+          <span>🎙️ Welcome Voice Reader (Auto-Detect)</span>
           <label class="tts-toggle">
             <input type="checkbox" id="ttsEnabledToggle" checked />
             <span>ON / OFF</span>
@@ -584,7 +584,8 @@
 
   <script>
     /* =========================================================================
-       1. AUTO-DETECT VOICE TTS ENGINE
+       1. AUTO-DETECT WELCOME VOICE TTS ENGINE
+          (Does NOT read the comment text — speaks ONLY Name + Welcome + Nice Line)
        ========================================================================= */
     const ttsEnabledToggle = document.getElementById('ttsEnabledToggle');
     const ttsLangSelect = document.getElementById('ttsLangSelect');
@@ -597,7 +598,7 @@
 
     function cleanTextForSpeech(text) {
       return String(text || '')
-        .replace(/https?:\/\/\S+/gi, ' link ')
+        .replace(/https?:\/\/\S+/gi, ' ')
         .replace(/[^\p{L}\p{N}\s.,!?@]/gu, ' ')
         .replace(/\s+/g, ' ')
         .trim();
@@ -611,7 +612,7 @@
       if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN'; // Telugu
       if (/[\u0980-\u09FF]/.test(text)) return 'bn-IN'; // Bengali
       if (/[\u0600-\u06FF]/.test(text)) return 'ar-SA'; // Arabic
-      return 'en-IN'; // Default English / Manglish
+      return 'en-IN'; // Default English
     }
 
     function speakComment(author, message) {
@@ -620,28 +621,45 @@
 
       try {
         window.speechSynthesis.cancel();
-        const cleanAuthor = cleanTextForSpeech(author) || 'Viewer';
-        const cleanMsg = cleanTextForSpeech(message);
-        if (!cleanMsg) return;
+        const cleanAuthor = cleanTextForSpeech(author) || 'Friend';
+        const rawMsg = String(message || '');
 
         const selectedLang = ttsLangSelect.value || 'auto';
-        const lang = selectedLang === 'auto' ? detectCommentLanguage(cleanMsg) : selectedLang;
+        const lang = selectedLang === 'auto' ? detectCommentLanguage(rawMsg) : selectedLang;
 
-        let spokenLine = `${cleanAuthor} says: ${cleanMsg}`;
+        let spokenLine = '';
         if (lang === 'ml-IN') {
-          spokenLine = `${cleanAuthor} പറയുന്നു: ${cleanMsg}`;
+          const mlLines = [
+            `${cleanAuthor}, വെൽക്കം ടു സ്ട്രീം! ലൈവ് കാണുന്നതിന് ഒരുപാട് നന്ദി, സപ്പോർട്ട് തുടരുക!`,
+            `${cleanAuthor}, ലൈവിലേക്ക് സ്വാഗതം! സപ്പോർട്ടിന് ഒരുപാട് നന്ദി!`,
+            `${cleanAuthor}, വെൽക്കം ടു ദി ലൈവ്! ഇതുപോലെ കൂടെ നിൽക്കണം കേട്ടോ!`
+          ];
+          spokenLine = mlLines[Math.floor(Math.random() * mlLines.length)];
         } else if (lang === 'hi-IN') {
-          spokenLine = `${cleanAuthor} कह रहे हैं: ${cleanMsg}`;
+          const hiLines = [
+            `${cleanAuthor}, वेलकम टू स्ट्रीम! लाइव में जुड़ने के लिए आपका बहुत-बहुत धन्यवाद!`,
+            `${cleanAuthor}, स्ट्रीम में आपका स्वागत है! ऐसे ही सपोर्ट करते रहें!`,
+            `${cleanAuthor}, वेलकम टू द लाइव! आपका सपोर्ट हमारे लिए बहुत खास है!`
+          ];
+          spokenLine = hiLines[Math.floor(Math.random() * hiLines.length)];
         } else if (lang === 'ta-IN') {
-          spokenLine = `${cleanAuthor} சொல்கிறார்: ${cleanMsg}`;
+          spokenLine = `${cleanAuthor}, வெல்கம் டு ஸ்ட்ரீம்! இணைந்ததற்கு மிக்க நன்றி, தொடர்ந்து ஆதரவு தாருங்கள்!`;
         } else if (lang === 'kn-IN') {
-          spokenLine = `${cleanAuthor} ಹೇಳುತ್ತಿದ್ದಾರೆ: ${cleanMsg}`;
+          spokenLine = `${cleanAuthor}, ವೆಲ್ಕಮ್ ಟು ಸ್ಟ್ರೀಮ್! ಲೈವ್‌ಗೆ ಸ್ವಾಗತ, ನಿಮ್ಮ ಬೆಂಬಲಕ್ಕೆ ಧನ್ಯವಾದಗಳು!`;
         } else if (lang === 'te-IN') {
-          spokenLine = `${cleanAuthor} చెబుతున్నారు: ${cleanMsg}`;
+          spokenLine = `${cleanAuthor}, వెల్కమ్ టు స్ట్రీమ్! లైవ్‌లో చేరినందుకు చాలా ధన్యవాదాలు!`;
         } else if (lang === 'bn-IN') {
-          spokenLine = `${cleanAuthor} বলছেন: ${cleanMsg}`;
+          spokenLine = `${cleanAuthor}, ওয়েলকাম টু স্ট্রিম! লাইভে যুক্ত হওয়ার জন্য অনেক ধন্যবাদ!`;
         } else if (lang === 'ar-SA') {
-          spokenLine = `${cleanAuthor} يقول: ${cleanMsg}`;
+          spokenLine = `${cleanAuthor}, أهلاً بك في البث! شكراً جزيلاً لدعمك!`;
+        } else {
+          // English / Default
+          const enLines = [
+            `${cleanAuthor}, welcome to the stream! Thanks for joining, keep supporting and enjoy!`,
+            `${cleanAuthor}, welcome to the live! Glad you are here, stay awesome!`,
+            `${cleanAuthor}, welcome to the stream! Thank you so much for your love and support!`
+          ];
+          spokenLine = enLines[Math.floor(Math.random() * enLines.length)];
         }
 
         const utter = new SpeechSynthesisUtterance(spokenLine);
@@ -852,6 +870,7 @@
       const item = commentQueue.shift();
       triggerLightningExplosion();
 
+      // Speak Name + Welcome + Nice Line (after thunder sound fades slightly)
       setTimeout(() => {
         speakComment(item.author, item.message);
       }, 750);
@@ -894,7 +913,9 @@
         .replace(/"/g, '&quot;');
     }
 
-    /* Scenic Day/Night Sky Canvas */
+    /* =========================================================================
+       3. SCENIC DAY/NIGHT SKY CANVAS (Sunrise, Sunset, Mountains, Rainbow, Moon, Stars, Fireworks, Sea)
+       ========================================================================= */
     const sCanvas = document.getElementById('scenicCanvas');
     const ctx = sCanvas.getContext('2d');
     const W = 1920, H = 180;
@@ -1226,7 +1247,9 @@
     setTimeout(() => { spawnFirework(520); spawnFirework(1120); }, 400);
     requestAnimationFrame(renderScenicFrame);
 
-    /* Controls & Responsive Scaling */
+    /* =========================================================================
+       4. YOUTUBE API STATS, LIVE CHAT, QR CODE & SETTINGS ENGINE
+       ========================================================================= */
     const stageBox = document.getElementById('stageBox');
     const subBar = document.getElementById('subBar');
     const settingsModal = document.getElementById('settingsModal');
@@ -1489,7 +1512,7 @@
                 if (chatTimer) clearTimeout(chatTimer);
                 pollLiveChat();
               }
-              note = 'Live Stream & Auto Voice Chat Active';
+              note = 'Live Stream & Auto Welcome Active';
             }
           } else {
             curWatch = animNum(watchCountEl, 0, curWatch);
