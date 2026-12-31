@@ -598,7 +598,7 @@
 
   <script>
     /* =========================================================================
-       1. GEMINI AI (AUTO-DETECT WORKING MODEL) + FREE GOOGLE TRANSLATE TTS
+       1. GEMINI AI (AUTO-DETECT WORKING TEXT MODEL) + FREE GOOGLE TRANSLATE TTS
        ========================================================================= */
     const geminiEnabledToggle = document.getElementById('geminiEnabledToggle');
     const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
@@ -701,15 +701,28 @@
         const models = (data.models || []).filter(m =>
           m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent')
         );
-        const preferred = models.find(m => m.name.includes('gemini-2.5-flash')) ||
-                          models.find(m => m.name.includes('gemini-2.0-flash')) ||
-                          models.find(m => m.name.includes('flash')) ||
-                          models[0];
+        const preferred =
+          models.find(m => m.name === 'models/gemini-2.5-flash') ||
+          models.find(m => m.name === 'models/gemini-2.0-flash') ||
+          models.find(m =>
+            m.name.includes('flash') &&
+            !m.name.includes('tts') &&
+            !m.name.includes('image') &&
+            !m.name.includes('audio') &&
+            !m.name.includes('lite') &&
+            !m.name.includes('thinking')
+          ) ||
+          models.find(m =>
+            !m.name.includes('tts') &&
+            !m.name.includes('image') &&
+            !m.name.includes('audio')
+          );
+
         if (preferred && preferred.name) {
           cachedWorkingModel = preferred.name.replace('models/', '');
           return cachedWorkingModel;
         }
-        setState('error', 'No supported Gemini model found for this key');
+        setState('error', 'No supported Gemini text model found for this key');
         return null;
       } catch (e) {
         setState('error', 'Model List Fail: ' + e.message);
