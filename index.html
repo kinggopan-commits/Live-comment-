@@ -769,7 +769,7 @@
         await activeElevenAudio.play();
         return true;
       } catch (e) {
-        setState('error', 'ElevenLabs Fail');
+        setState('error', 'ElevenLabs Fail: ' + (e.message || e.name || 'Error'));
         return false;
       }
     }
