@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1920x1080 Auto Vertical/Landscape Scenic RGB Overlay + Gemini AI + ElevenLabs Voice</title>
+  <title>1920x1080 Auto Overlay + Gemini 2.5 Flash + Free Natural Malayalam TTS</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
@@ -12,23 +12,12 @@
       display: flex; align-items: center; justify-content: center;
     }
 
-    /* Vertical (Portrait) മോഡിൽ ബാർ സ്ക്രീനിന്റെ ഏറ്റവും മുകളിൽ മുട്ടി നിൽക്കാൻ */
-    body.vertical-body {
-      align-items: flex-start;
-    }
-    .stage-1920x1080.vertical-mode {
-      transform-origin: top center;
-    }
+    body.vertical-body { align-items: flex-start; }
+    .stage-1920x1080.vertical-mode { transform-origin: top center; }
 
-    /* Landscape മോഡിൽ ബാർ സ്ക്രീനിന്റെ ഏറ്റവും താഴെ മുട്ടി നിൽക്കാൻ */
-    body.landscape-body {
-      align-items: flex-end;
-    }
-    .stage-1920x1080.landscape-mode {
-      transform-origin: bottom center;
-    }
+    body.landscape-body { align-items: flex-end; }
+    .stage-1920x1080.landscape-mode { transform-origin: bottom center; }
 
-    /* Full 1920 x 1080 Stream Canvas (Full-width scaling for PRISM Live Studio) */
     .stage-1920x1080 {
       width: 1920px; height: 1080px;
       position: relative;
@@ -150,7 +139,7 @@
     }
 
     /* =========================================================================
-       SCENIC RGB NEON GAMING BAR (Auto Top on Vertical / Bottom on Landscape)
+       SCENIC RGB NEON GAMING BAR
        ========================================================================= */
     .bottom-bar-anchor {
       position: absolute;
@@ -181,37 +170,15 @@
       z-index: 10;
     }
 
-    /* Landscape (വീതി കൂടുതലുള്ളത്) - ബാർ താഴെ */
-    .stage-1920x1080.landscape-mode .bottom-bar-anchor {
-      top: auto;
-      bottom: 0;
-    }
-    .stage-1920x1080.landscape-mode .gaming-bar {
-      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.9);
-    }
-    .stage-1920x1080.landscape-mode .rgb-top-border {
-      top: 0;
-      bottom: auto;
-    }
-    .stage-1920x1080.landscape-mode .comment-strike-zone {
-      top: 38%;
-    }
+    .stage-1920x1080.landscape-mode .bottom-bar-anchor { top: auto; bottom: 0; }
+    .stage-1920x1080.landscape-mode .gaming-bar { box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.9); }
+    .stage-1920x1080.landscape-mode .rgb-top-border { top: 0; bottom: auto; }
+    .stage-1920x1080.landscape-mode .comment-strike-zone { top: 38%; }
 
-    /* Vertical / Portrait (ഉയരം കൂടുതലുള്ളത്) - ബാർ മുകളിൽ */
-    .stage-1920x1080.vertical-mode .bottom-bar-anchor {
-      top: 0;
-      bottom: auto;
-    }
-    .stage-1920x1080.vertical-mode .gaming-bar {
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9);
-    }
-    .stage-1920x1080.vertical-mode .rgb-top-border {
-      top: auto;
-      bottom: 0;
-    }
-    .stage-1920x1080.vertical-mode .comment-strike-zone {
-      top: 56%;
-    }
+    .stage-1920x1080.vertical-mode .bottom-bar-anchor { top: 0; bottom: auto; }
+    .stage-1920x1080.vertical-mode .gaming-bar { box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9); }
+    .stage-1920x1080.vertical-mode .rgb-top-border { top: auto; bottom: 0; }
+    .stage-1920x1080.vertical-mode .comment-strike-zone { top: 56%; }
 
     @keyframes rgbBorderSlide {
       0% { background-position: 0% 50%; }
@@ -251,9 +218,7 @@
     .wing { transform-origin: 17px 10px; animation: flap 0.45s infinite alternate ease-in-out; }
     @keyframes flap { 0% { transform: scaleY(1); } 100% { transform: scaleY(-0.6); } }
 
-    .left-qr-social {
-      display: flex; align-items: center; gap: 16px; z-index: 5; flex-shrink: 0;
-    }
+    .left-qr-social { display: flex; align-items: center; gap: 16px; z-index: 5; flex-shrink: 0; }
     .qr-box {
       width: 146px; height: 146px; background: #ffffff; border-radius: 14px;
       padding: 6px; position: relative; overflow: hidden;
@@ -269,7 +234,6 @@
 
     .social-list { display: flex; flex-direction: column; gap: 10px; }
     .social-item { display: flex; align-items: center; gap: 11px; }
-    
     .s-icon-box {
       width: 34px; height: 34px; border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
@@ -278,18 +242,14 @@
     .s-upi { background: #16a34a; font-size: 11px; font-weight: 900; color: #fff; }
     .s-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
     .s-fb { background: #1877F2; }
-    
     .s-icon-box svg { width: 20px; height: 20px; fill: #ffffff; }
-    
     .s-text {
       font-size: 20px; font-weight: 800; color: #ffffff;
       letter-spacing: 0.3px; text-transform: lowercase;
       text-shadow: 0 2px 8px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.8);
     }
 
-    .center-brand {
-      display: flex; align-items: center; gap: 22px; z-index: 5;
-    }
+    .center-brand { display: flex; align-items: center; gap: 22px; z-index: 5; }
     .avatar-ring-wrap {
       width: 146px; height: 146px; border-radius: 50%;
       position: relative; display: flex; align-items: center; justify-content: center;
@@ -301,10 +261,7 @@
       animation: spinRing 3s linear infinite;
       box-shadow: 0 0 24px rgba(0, 210, 255, 0.7), 0 0 18px rgba(255, 0, 128, 0.6);
     }
-    @keyframes spinRing {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
+    @keyframes spinRing { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     .avatar-inner {
       width: 134px; height: 134px; border-radius: 50%; background: #0d1426;
       overflow: hidden; display: flex; align-items: center; justify-content: center;
@@ -331,10 +288,7 @@
       animation: titleGlowPulse 2.4s infinite ease-in-out;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
     }
-    @keyframes textShimmer {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
+    @keyframes textShimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
     @keyframes titleGlowPulse {
       0%, 100% { transform: scale(1); filter: drop-shadow(0 0 14px rgba(255, 140, 0, 0.7)) drop-shadow(0 4px 10px rgba(0,0,0,0.95)); }
       50% { transform: scale(1.03); filter: drop-shadow(0 0 24px rgba(255, 215, 0, 0.95)) drop-shadow(0 4px 12px rgba(0,0,0,0.95)); }
@@ -344,10 +298,7 @@
       letter-spacing: 0.5px; text-shadow: 0 2px 8px rgba(0,0,0,0.95);
     }
 
-    .right-counters {
-      display: flex; align-items: center; gap: 16px; z-index: 5;
-      margin-right: 260px;
-    }
+    .right-counters { display: flex; align-items: center; gap: 16px; z-index: 5; margin-right: 260px; }
     .mini-stat {
       background: linear-gradient(180deg, rgba(12, 18, 38, 0.88), rgba(7, 11, 24, 0.94));
       backdrop-filter: blur(6px);
@@ -356,24 +307,13 @@
       display: flex; flex-direction: column; align-items: center;
       position: relative; overflow: hidden;
     }
-    .mini-stat.likes {
-      border-bottom: 4.5px solid #00e5ff;
-      box-shadow: 0 8px 22px rgba(0, 229, 255, 0.28), inset 0 0 12px rgba(0, 229, 255, 0.12);
-    }
-    .mini-stat.subs {
-      border-bottom: 4.5px solid #ff2a85;
-      box-shadow: 0 8px 22px rgba(255, 42, 133, 0.28), inset 0 0 12px rgba(255, 42, 133, 0.12);
-    }
-    .mini-stat.watch {
-      border-bottom: 4.5px solid #00ff88;
-      box-shadow: 0 8px 22px rgba(0, 255, 136, 0.28), inset 0 0 12px rgba(0, 255, 136, 0.12);
-    }
-
+    .mini-stat.likes { border-bottom: 4.5px solid #00e5ff; box-shadow: 0 8px 22px rgba(0, 229, 255, 0.28), inset 0 0 12px rgba(0, 229, 255, 0.12); }
+    .mini-stat.subs { border-bottom: 4.5px solid #ff2a85; box-shadow: 0 8px 22px rgba(255, 42, 133, 0.28), inset 0 0 12px rgba(255, 42, 133, 0.12); }
+    .mini-stat.watch { border-bottom: 4.5px solid #00ff88; box-shadow: 0 8px 22px rgba(0, 255, 136, 0.28), inset 0 0 12px rgba(0, 255, 136, 0.12); }
     .m-label { font-size: 13px; font-weight: 800; letter-spacing: 1px; margin-bottom: 2px; }
     .likes .m-label { color: #38bdf8; }
     .subs .m-label { color: #f472b6; }
     .watch .m-label { color: #4ade80; }
-
     .m-val {
       font-size: 38px; font-weight: 900; color: #ffffff; line-height: 1.05;
       font-variant-numeric: tabular-nums; transition: transform 0.3s ease, color 0.3s ease;
@@ -403,13 +343,8 @@
       white-space: nowrap; overflow-x: auto;
     }
     .editable-input:focus { border-color: #38bdf8; }
-    .editable-input:empty::before {
-      content: attr(data-placeholder);
-      color: #64748b;
-      pointer-events: none;
-    }
+    .editable-input:empty::before { content: attr(data-placeholder); color: #64748b; pointer-events: none; }
 
-    /* Voice TTS, Gemini AI & ElevenLabs Panels */
     .tts-panel {
       background: rgba(14, 165, 233, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.45);
@@ -424,23 +359,12 @@
       padding: 10px 12px;
       margin-bottom: 10px;
     }
-    .eleven-panel {
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.5);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
     .tts-panel-title {
       font-size: 11.5px; font-weight: 800; color: #38bdf8;
       margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
     }
     .ai-panel-title {
       font-size: 11.5px; font-weight: 800; color: #d8b4fe;
-      margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
-    }
-    .eleven-panel-title {
-      font-size: 11.5px; font-weight: 800; color: #6ee7b7;
       margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
     }
     .tts-row {
@@ -451,9 +375,7 @@
       background: #0f172a; color: #fff; border: 1px solid #334155;
       border-radius: 6px; padding: 5px 8px; font-size: 11.5px; flex: 1;
     }
-    .tts-toggle {
-      display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700;
-    }
+    .tts-toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; }
 
     .link-box { background: #1e293b; border: 1px dashed #38bdf8; padding: 9px; border-radius: 10px; margin-bottom: 10px; }
     .copy-row { display: flex; gap: 6px; margin-top: 4px; }
@@ -548,7 +470,7 @@
   <div class="modal-bg hidden" id="settingsModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3>Auto Overlay + Gemini AI + ElevenLabs</h3>
+        <h3>Auto Overlay + Gemini 2.5 + Free Voice</h3>
         <button type="button" class="close-btn" id="closeModalBtn">✕</button>
       </div>
 
@@ -563,11 +485,19 @@
       <!-- GEMINI AI SMART REPLY PANEL -->
       <div class="ai-panel">
         <div class="ai-panel-title">
-          <span>✨ Gemini AI (Games & All Topics Auto-Reply)</span>
+          <span>✨ Gemini AI (Auto-Fallback Model)</span>
           <label class="tts-toggle">
             <input type="checkbox" id="geminiEnabledToggle" checked />
             <span>ON / OFF</span>
           </label>
+        </div>
+        <div class="tts-row" style="margin-bottom:6px;">
+          <span style="color:#e9d5ff;">Model:</span>
+          <select id="geminiModelSelect" class="tts-select">
+            <option value="gemini-2.5-flash" selected>gemini-2.5-flash (Latest Recommended)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+          </select>
         </div>
         <div class="field" style="margin-bottom:0;">
           <label style="color:#e9d5ff;">Gemini API Key (AIza... or AQ... Auth Key)</label>
@@ -575,33 +505,21 @@
         </div>
       </div>
 
-      <!-- ELEVENLABS NATURAL VOICE PANEL -->
-      <div class="eleven-panel">
-        <div class="eleven-panel-title">
-          <span>🔊 ElevenLabs Natural Voice</span>
-          <label class="tts-toggle">
-            <input type="checkbox" id="elevenEnabledToggle" />
-            <span>ON / OFF</span>
-          </label>
-        </div>
-        <div class="field" style="margin-bottom:6px;">
-          <label style="color:#a7f3d0;">ElevenLabs API Key</label>
-          <div class="editable-input" contenteditable="true" id="elevenApiKeyInput" data-placeholder="Paste sk_... API Key"></div>
-        </div>
-        <div class="field" style="margin-bottom:0;">
-          <label style="color:#a7f3d0;">Voice ID (Default: Rachel - Female)</label>
-          <div class="editable-input" contenteditable="true" id="elevenVoiceIdInput" data-placeholder="Default: 21m00Tcm4TlvDq8ikWAM (Rachel)"></div>
-        </div>
-      </div>
-
-      <!-- VOICE TTS SETTINGS PANEL -->
+      <!-- FREE VOICE TTS SETTINGS PANEL -->
       <div class="tts-panel">
         <div class="tts-panel-title">
-          <span>🎙️ Welcome Voice Reader (Auto-Detect)</span>
+          <span>🎙️ Natural Voice Reader (No API Key Needed)</span>
           <label class="tts-toggle">
             <input type="checkbox" id="ttsEnabledToggle" checked />
             <span>ON / OFF</span>
           </label>
+        </div>
+        <div class="tts-row">
+          <span>Voice Engine:</span>
+          <select id="ttsEngineSelect" class="tts-select">
+            <option value="gtranslate" selected>Google Translate TTS (Clear Free Malayalam Female)</option>
+            <option value="browser">Browser Default TTS (speechSynthesis)</option>
+          </select>
         </div>
         <div class="tts-row">
           <span>Language:</span>
@@ -688,28 +606,25 @@
 
   <script>
     /* =========================================================================
-       1. GEMINI AI + ELEVENLABS + AUTO-DETECT WELCOME VOICE TTS ENGINE
+       1. GEMINI 2.5 FLASH (AUTO-FALLBACK) + FREE GOOGLE TRANSLATE TTS ENGINE
        ========================================================================= */
     const geminiEnabledToggle = document.getElementById('geminiEnabledToggle');
+    const geminiModelSelect = document.getElementById('geminiModelSelect');
     const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
-    const elevenEnabledToggle = document.getElementById('elevenEnabledToggle');
-    const elevenApiKeyInput = document.getElementById('elevenApiKeyInput');
-    const elevenVoiceIdInput = document.getElementById('elevenVoiceIdInput');
     const ttsEnabledToggle = document.getElementById('ttsEnabledToggle');
+    const ttsEngineSelect = document.getElementById('ttsEngineSelect');
     const ttsLangSelect = document.getElementById('ttsLangSelect');
     const ttsVolInput = document.getElementById('ttsVolInput');
     const ttsVolVal = document.getElementById('ttsVolVal');
 
-    // Auto-detected live stream context from YouTube API
     let currentLiveTitle = '';
     let currentLiveDesc = '';
-    let activeElevenAudio = null;
+    let activeTtsAudio = null;
 
     ttsVolInput.addEventListener('input', () => {
       ttsVolVal.textContent = Math.round(parseFloat(ttsVolInput.value) * 100) + '%';
     });
 
-    // Fixed with \p{M} so Malayalam vowel signs (സ്വരചിഹ്നങ്ങൾ) are preserved!
     function cleanTextForSpeech(text) {
       return String(text || '')
         .replace(/https?:\/\/\S+/gi, ' ')
@@ -719,84 +634,88 @@
     }
 
     function detectCommentLanguage(text) {
-      if (/[\u0D00-\u0D7F]/.test(text)) return 'ml-IN'; // Malayalam
-      if (/[\u0B80-\u0BFF]/.test(text)) return 'ta-IN'; // Tamil
-      if (/[\u0900-\u097F]/.test(text)) return 'hi-IN'; // Hindi / Devanagari
-      if (/[\u0C80-\u0CFF]/.test(text)) return 'kn-IN'; // Kannada
-      if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN'; // Telugu
-      if (/[\u0980-\u09FF]/.test(text)) return 'bn-IN'; // Bengali
-      if (/[\u0600-\u06FF]/.test(text)) return 'ar-SA'; // Arabic
-      return 'en-IN'; // Default English
+      if (/[\u0D00-\u0D7F]/.test(text)) return 'ml-IN';
+      if (/[\u0B80-\u0BFF]/.test(text)) return 'ta-IN';
+      if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
+      if (/[\u0C80-\u0CFF]/.test(text)) return 'kn-IN';
+      if (/[\u0C00-\u0C7F]/.test(text)) return 'te-IN';
+      if (/[\u0980-\u09FF]/.test(text)) return 'bn-IN';
+      if (/[\u0600-\u06FF]/.test(text)) return 'ar-SA';
+      return 'en-IN';
     }
 
-    async function speakWithElevenLabs(text) {
-      const apiKey = getVal(elevenApiKeyInput);
-      // Default changed to Rachel (Female Voice)
-      const voiceId = getVal(elevenVoiceIdInput) || '21m00Tcm4TlvDq8ikWAM';
-      if (!elevenEnabledToggle.checked || !apiKey || !text) return false;
-
-      try {
-        if (activeElevenAudio) {
-          activeElevenAudio.pause();
-          activeElevenAudio = null;
+    // Split text into <= 160-char chunks so Google Translate TTS plays cleanly
+    function splitTextChunks(text, maxLen = 160) {
+      const words = text.split(/\s+/);
+      const chunks = [];
+      let current = '';
+      for (const w of words) {
+        if ((current + ' ' + w).trim().length <= maxLen) {
+          current = (current + ' ' + w).trim();
+        } else {
+          if (current) chunks.push(current);
+          current = w;
         }
-
-        const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'xi-api-key': apiKey
-          },
-          body: JSON.stringify({
-            text: text,
-            model_id: 'eleven_multilingual_v2',
-            voice_settings: {
-              stability: 0.5,
-              similarity_boost: 0.75
-            }
-          })
-        });
-
-        if (!res.ok) {
-          setState('error', `ElevenLabs Err ${res.status}`);
-          return false;
-        }
-
-        const blob = await res.blob();
-        const audioUrl = URL.createObjectURL(blob);
-        activeElevenAudio = new Audio(audioUrl);
-        activeElevenAudio.volume = parseFloat(ttsVolInput.value) || 1;
-        await activeElevenAudio.play();
-        return true;
-      } catch (e) {
-        setState('error', 'ElevenLabs Fail: ' + (e.message || e.name || 'Error'));
-        return false;
       }
+      if (current) chunks.push(current);
+      return chunks;
+    }
+
+    function playGoogleTranslateTTS(text, lang) {
+      return new Promise(async (resolve) => {
+        try {
+          if (activeTtsAudio) {
+            activeTtsAudio.pause();
+            activeTtsAudio = null;
+          }
+          const tl = (lang || 'ml-IN').split('-')[0];
+          const chunks = splitTextChunks(text, 160);
+          const vol = parseFloat(ttsVolInput.value) || 1;
+
+          for (const chunk of chunks) {
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${encodeURIComponent(tl)}&client=tw-ob&q=${encodeURIComponent(chunk)}`;
+            const audio = new Audio(url);
+            audio.volume = vol;
+            activeTtsAudio = audio;
+
+            const ok = await new Promise((res) => {
+              audio.onended = () => res(true);
+              audio.onerror = () => res(false);
+              audio.play().catch(() => res(false));
+            });
+            if (!ok) {
+              resolve(false);
+              return;
+            }
+          }
+          resolve(true);
+        } catch (e) {
+          resolve(false);
+        }
+      });
     }
 
     async function fetchGeminiSmartReply(author, message, lang) {
       const apiKey = getVal(geminiApiKeyInput);
       if (!geminiEnabledToggle.checked || !apiKey) return null;
 
-      try {
-        const langNameMap = {
-          'ml-IN': 'Malayalam',
-          'hi-IN': 'Hindi',
-          'ta-IN': 'Tamil',
-          'kn-IN': 'Kannada',
-          'te-IN': 'Telugu',
-          'bn-IN': 'Bengali',
-          'ar-SA': 'Arabic',
-          'en-IN': 'English',
-          'en-US': 'English'
-        };
-        const targetLangName = langNameMap[lang] || 'Malayalam';
-        const streamContext = currentLiveTitle
-          ? `Current YouTube Live Stream Title: "${currentLiveTitle}". Stream Description snippet: "${currentLiveDesc}".`
-          : 'The live stream title is not specified.';
+      const langNameMap = {
+        'ml-IN': 'Malayalam',
+        'hi-IN': 'Hindi',
+        'ta-IN': 'Tamil',
+        'kn-IN': 'Kannada',
+        'te-IN': 'Telugu',
+        'bn-IN': 'Bengali',
+        'ar-SA': 'Arabic',
+        'en-IN': 'English',
+        'en-US': 'English'
+      };
+      const targetLangName = langNameMap[lang] || 'Malayalam';
+      const streamContext = currentLiveTitle
+        ? `Current YouTube Live Stream Title: "${currentLiveTitle}". Stream Description snippet: "${currentLiveDesc}".`
+        : 'The live stream title is not specified.';
 
-        const prompt = `You are a friendly, smart live stream assistant who knows about games AND all general topics. ${streamContext}
+      const prompt = `You are a friendly, smart live stream assistant who knows about games AND all general topics. ${streamContext}
 A viewer named "${author}" just commented: "${message}".
 Rules:
 1. If they ask about a game (such as tips, controls, tricks, or whatever game is mentioned in the stream title or comment), give a brief, helpful explanation.
@@ -804,43 +723,50 @@ Rules:
 3. If it is just a greeting or casual comment, warmly welcome them to the live stream.
 Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT use emojis, hashtags, markdown, or quotes.`;
 
-        // Using gemini-2.0-flash with x-goog-api-key header (supports AQ. & AIza keys)
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent`;
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 9000);
+      // Try selected model first, then auto-fallback across latest Gemini models
+      const primary = geminiModelSelect.value || 'gemini-2.5-flash';
+      const modelQueue = [...new Set([primary, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'])];
 
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey
-          },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }]
-          }),
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
+      let lastErr = '';
+      for (const model of modelQueue) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 9000);
 
-        if (!res.ok) {
-          const errText = await res.text();
-          setState('error', `Gemini Err ${res.status}: ${errText.slice(0, 60)}`);
-          return null;
-        }
-        const data = await res.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (reply) {
-          const cleaned = cleanTextForSpeech(reply);
-          if (cleaned) {
-            setState('connected', 'AI: ' + cleaned.slice(0, 65));
-            return cleaned;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey
+            },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }]
+            }),
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
+
+          if (!res.ok) {
+            const errText = await res.text();
+            lastErr = `${model} (${res.status}): ${errText.slice(0, 45)}`;
+            continue;
           }
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) {
+            const cleaned = cleanTextForSpeech(reply);
+            if (cleaned) {
+              setState('connected', `AI (${model}): ${cleaned.slice(0, 55)}`);
+              return cleaned;
+            }
+          }
+        } catch (e) {
+          lastErr = `${model}: ${e.message}`;
         }
-        return null;
-      } catch (e) {
-        setState('error', 'Gemini Fail: ' + e.message);
-        return null;
       }
+      setState('error', 'Gemini Fail: ' + (lastErr || 'Unknown'));
+      return null;
     }
 
     async function speakComment(author, message) {
@@ -864,12 +790,7 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
             ];
             spokenLine = mlLines[Math.floor(Math.random() * mlLines.length)];
           } else if (lang === 'hi-IN') {
-            const hiLines = [
-              `${cleanAuthor}, वेलकम टू स्ट्रीम! लाइव में जुड़ने के लिए आपका बहुत-बहुत धन्यवाद!`,
-              `${cleanAuthor}, स्ट्रीम में आपका स्वागत है! ऐसे ही सपोर्ट करते रहें!`,
-              `${cleanAuthor}, वेलकम टू द लाइव! आपका सपोर्ट हमारे लिए बहुत खास है!`
-            ];
-            spokenLine = hiLines[Math.floor(Math.random() * hiLines.length)];
+            spokenLine = `${cleanAuthor}, वेलकम टू स्ट्रीम! लाइव में जुड़ने के लिए आपका बहुत-बहुत धन्यवाद!`;
           } else if (lang === 'ta-IN') {
             spokenLine = `${cleanAuthor}, வெல்கம் டு ஸ்ட்ரீம்! இணைந்ததற்கு மிக்க நன்றி, தொடர்ந்து ஆதரவு தாருங்கள்!`;
           } else if (lang === 'kn-IN') {
@@ -881,23 +802,18 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
           } else if (lang === 'ar-SA') {
             spokenLine = `${cleanAuthor}, أهلاً بك في البث! شكراً جزيلاً لدعمك!`;
           } else {
-            const enLines = [
-              `${cleanAuthor}, welcome to the stream! Thanks for joining, keep supporting and enjoy!`,
-              `${cleanAuthor}, welcome to the live! Glad you are here, stay awesome!`,
-              `${cleanAuthor}, welcome to the stream! Thank you so much for your love and support!`
-            ];
-            spokenLine = enLines[Math.floor(Math.random() * enLines.length)];
+            spokenLine = `${cleanAuthor}, welcome to the stream! Thanks for joining, keep supporting and enjoy!`;
           }
         }
 
-        // Try ElevenLabs first for natural voice
-        const playedByEleven = await speakWithElevenLabs(spokenLine);
-        if (playedByEleven) return;
+        // Primary: Free Google Translate TTS (Clear Malayalam Female Voice, No API Key)
+        if (ttsEngineSelect.value === 'gtranslate') {
+          const played = await playGoogleTranslateTTS(spokenLine, lang);
+          if (played) return;
+        }
 
-        // Fallback to browser SpeechSynthesis TTS
+        // Fallback: Browser SpeechSynthesis TTS
         if (!('speechSynthesis' in window)) return;
-        // window.speechSynthesis.cancel(); // Disabled for PRISM Live Studio stability
-
         const utter = new SpeechSynthesisUtterance(spokenLine);
         utter.lang = lang;
         utter.volume = parseFloat(ttsVolInput.value) || 1;
@@ -910,15 +826,12 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
                                voices.find(v => v.lang.toLowerCase().startsWith(lang.split('-')[0].toLowerCase()));
           if (matchedVoice) utter.voice = matchedVoice;
         }
-
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
 
     if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices();
-      };
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
     /* =========================================================================
@@ -949,7 +862,6 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       try {
         unlockAudio();
         if (!audioCtx) return;
-
         const duration = 1.1;
         const sampleRate = audioCtx.sampleRate;
         const bufferSize = sampleRate * duration;
@@ -1026,7 +938,6 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
           color: palette[Math.floor(Math.random() * palette.length)]
         });
       }
-
       playThunderBlastSound();
     }
 
@@ -1053,12 +964,10 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
           else fxCtx.lineTo(p.x, p.y);
         });
         fxCtx.stroke();
-
         fxCtx.strokeStyle = '#ffffff';
         fxCtx.lineWidth = 1.8;
         fxCtx.stroke();
         fxCtx.restore();
-
         b.alpha -= 0.045;
         if (b.alpha <= 0) bolts.splice(i, 1);
       }
@@ -1070,7 +979,6 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
         sp.vy += 0.18;
         sp.vx *= 0.96;
         sp.alpha -= sp.decay;
-
         if (sp.alpha <= 0) {
           blastSparks.splice(i, 1);
           continue;
@@ -1085,7 +993,6 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
         fxCtx.fill();
         fxCtx.restore();
       }
-
       requestAnimationFrame(renderFxLoop);
     }
     requestAnimationFrame(renderFxLoop);
@@ -1094,11 +1001,7 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
     let isShowingComment = false;
 
     function enqueueThunderComment(author, message, avatarUrl) {
-      commentQueue.push({
-        author: author || 'Viewer',
-        message: message || '',
-        avatarUrl: avatarUrl || ''
-      });
+      commentQueue.push({ author: author || 'Viewer', message: message || '', avatarUrl: avatarUrl || '' });
       processCommentQueue();
     }
 
@@ -1109,9 +1012,7 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       const item = commentQueue.shift();
       triggerLightningExplosion();
 
-      setTimeout(() => {
-        speakComment(item.author, item.message);
-      }, 750);
+      setTimeout(() => speakComment(item.author, item.message), 750);
 
       const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(item.author)}&background=0284c7&color=fff&bold=true&size=128`;
       const imgSrc = item.avatarUrl || fallbackAvatar;
@@ -1144,11 +1045,7 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     /* =========================================================================
@@ -1159,26 +1056,19 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
     const W = 1920, H = 180;
 
     const stars = Array.from({ length: 85 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * 115,
-      r: Math.random() * 1.8 + 0.5,
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.03 + Math.random() * 0.04
+      x: Math.random() * W, y: Math.random() * 115, r: Math.random() * 1.8 + 0.5,
+      phase: Math.random() * Math.PI * 2, speed: 0.03 + Math.random() * 0.04
     }));
 
-    let rockets = [];
-    let sparks = [];
+    let rockets = [], sparks = [];
     const fwColors = ['#ff2a85', '#00e5ff', '#ffd700', '#00ff88', '#c084fc', '#ff6b00', '#ffffff'];
 
     function spawnFirework(customX) {
       const x = customX !== undefined ? customX : (220 + Math.random() * (W - 440));
-      const targetY = 24 + Math.random() * 55;
-      const color = fwColors[Math.floor(Math.random() * fwColors.length)];
       rockets.push({
-        x, y: H - 20,
-        vx: (Math.random() - 0.5) * 1.4,
-        vy: -(4.2 + Math.random() * 1.8),
-        targetY, color
+        x, y: H - 20, vx: (Math.random() - 0.5) * 1.4,
+        vy: -(4.2 + Math.random() * 1.8), targetY: 24 + Math.random() * 55,
+        color: fwColors[Math.floor(Math.random() * fwColors.length)]
       });
     }
 
@@ -1189,23 +1079,16 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
         const speed = 1.2 + Math.random() * 3.4;
         sparks.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1,
-          decay: 0.015 + Math.random() * 0.015,
-          color: i % 3 === 0 ? secondaryColor : baseColor,
-          size: 1.6 + Math.random() * 1.6
+          x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          alpha: 1, decay: 0.015 + Math.random() * 0.015,
+          color: i % 3 === 0 ? secondaryColor : baseColor, size: 1.6 + Math.random() * 1.6
         });
       }
     }
 
     function lerp(a, b, t) { return a + (b - a) * t; }
     function lerpColor(c1, c2, t) {
-      const r = Math.round(lerp(c1[0], c2[0], t));
-      const g = Math.round(lerp(c1[1], c2[1], t));
-      const b = Math.round(lerp(c1[2], c2[2], t));
-      return `rgb(${r},${g},${b})`;
+      return `rgb(${Math.round(lerp(c1[0], c2[0], t))},${Math.round(lerp(c1[1], c2[1], t))},${Math.round(lerp(c1[2], c2[2], t))})`;
     }
 
     const CYCLE_DURATION = 48000;
@@ -1217,47 +1100,21 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       backGrad.addColorStop(0, lerpColor([45, 58, 95], [14, 20, 42], isNightFactor));
       backGrad.addColorStop(1, lerpColor([22, 30, 55], [7, 10, 24], isNightFactor));
       ctx.fillStyle = backGrad;
-
       ctx.beginPath();
-      ctx.moveTo(0, 160);
-      ctx.lineTo(0, 110);
-      ctx.lineTo(140, 72);
-      ctx.lineTo(290, 122);
-      ctx.lineTo(470, 62);
-      ctx.lineTo(660, 128);
-      ctx.lineTo(860, 58);
-      ctx.lineTo(1060, 120);
-      ctx.lineTo(1260, 65);
-      ctx.lineTo(1460, 126);
-      ctx.lineTo(1680, 60);
-      ctx.lineTo(1840, 108);
-      ctx.lineTo(1920, 88);
-      ctx.lineTo(1920, 160);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(0, 160); ctx.lineTo(0, 110); ctx.lineTo(140, 72); ctx.lineTo(290, 122);
+      ctx.lineTo(470, 62); ctx.lineTo(660, 128); ctx.lineTo(860, 58); ctx.lineTo(1060, 120);
+      ctx.lineTo(1260, 65); ctx.lineTo(1460, 126); ctx.lineTo(1680, 60); ctx.lineTo(1840, 108);
+      ctx.lineTo(1920, 88); ctx.lineTo(1920, 160); ctx.closePath(); ctx.fill();
 
       const frontGrad = ctx.createLinearGradient(0, 80, 0, 165);
       frontGrad.addColorStop(0, lerpColor([24, 34, 62], [8, 12, 28], isNightFactor));
       frontGrad.addColorStop(1, '#050814');
       ctx.fillStyle = frontGrad;
-
       ctx.beginPath();
-      ctx.moveTo(0, 165);
-      ctx.lineTo(0, 132);
-      ctx.lineTo(190, 96);
-      ctx.lineTo(380, 138);
-      ctx.lineTo(560, 92);
-      ctx.lineTo(660, 136);
-      ctx.lineTo(790, 88);
-      ctx.lineTo(980, 135);
-      ctx.lineTo(1180, 86);
-      ctx.lineTo(1460, 136);
-      ctx.lineTo(1620, 94);
-      ctx.lineTo(1790, 130);
-      ctx.lineTo(1920, 105);
-      ctx.lineTo(1920, 165);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(0, 165); ctx.lineTo(0, 132); ctx.lineTo(190, 96); ctx.lineTo(380, 138);
+      ctx.lineTo(560, 92); ctx.lineTo(660, 136); ctx.lineTo(790, 88); ctx.lineTo(980, 135);
+      ctx.lineTo(1180, 86); ctx.lineTo(1460, 136); ctx.lineTo(1620, 94); ctx.lineTo(1790, 130);
+      ctx.lineTo(1920, 105); ctx.lineTo(1920, 165); ctx.closePath(); ctx.fill();
       ctx.restore();
     }
 
@@ -1265,133 +1122,86 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       if (alpha <= 0.01) return;
       ctx.save();
       ctx.globalAlpha = alpha * 0.42;
-      const cx = 960, cy = 230;
       const colors = ['#ff0044', '#ff7700', '#ffdd00', '#00e676', '#00b0ff', '#651fff', '#d500f9'];
       for (let i = 0; i < colors.length; i++) {
-        ctx.beginPath();
-        ctx.arc(cx, cy, 225 - i * 5.5, Math.PI * 1.12, Math.PI * 1.88);
-        ctx.strokeStyle = colors[i];
-        ctx.lineWidth = 6;
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(960, 230, 225 - i * 5.5, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.strokeStyle = colors[i]; ctx.lineWidth = 6; ctx.stroke();
       }
       ctx.restore();
     }
 
     function drawSeaWaves(timeMs, isNightFactor, sunGlowX, sunGlowAlpha) {
-      const t = timeMs * 0.0022;
-      const seaTop = 142;
+      const t = timeMs * 0.0022, seaTop = 142;
       const seaGrad = ctx.createLinearGradient(0, seaTop, 0, H);
       seaGrad.addColorStop(0, lerpColor([14, 116, 144], [8, 28, 62], isNightFactor));
       seaGrad.addColorStop(0.5, lerpColor([3, 105, 161], [6, 18, 44], isNightFactor));
       seaGrad.addColorStop(1, '#04091a');
 
       ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(0, H);
+      ctx.beginPath(); ctx.moveTo(0, H);
       for (let x = 0; x <= W; x += 24) {
-        const y = seaTop + Math.sin(x * 0.012 + t) * 4.5 + Math.cos(x * 0.025 - t * 0.8) * 2.5;
-        ctx.lineTo(x, y);
+        ctx.lineTo(x, seaTop + Math.sin(x * 0.012 + t) * 4.5 + Math.cos(x * 0.025 - t * 0.8) * 2.5);
       }
-      ctx.lineTo(W, H);
-      ctx.closePath();
-      ctx.fillStyle = seaGrad;
-      ctx.fill();
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fillStyle = seaGrad; ctx.fill();
 
       if (sunGlowAlpha > 0.05) {
         const reflGrad = ctx.createRadialGradient(sunGlowX, 155, 5, sunGlowX, 158, 170);
         reflGrad.addColorStop(0, `rgba(255, 220, 120, ${sunGlowAlpha * 0.45})`);
         reflGrad.addColorStop(1, 'rgba(255, 180, 60, 0)');
-        ctx.fillStyle = reflGrad;
-        ctx.fillRect(sunGlowX - 180, seaTop, 360, H - seaTop);
+        ctx.fillStyle = reflGrad; ctx.fillRect(sunGlowX - 180, seaTop, 360, H - seaTop);
       }
 
       ctx.beginPath();
       for (let x = 0; x <= W; x += 20) {
         const y = (seaTop + 8) + Math.sin(x * 0.016 - t * 1.35) * 4 + Math.sin(x * 0.032 + t) * 2;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.strokeStyle = isNightFactor > 0.5 ? 'rgba(56, 189, 248, 0.55)' : 'rgba(224, 242, 254, 0.7)';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-
-      ctx.lineTo(W, H);
-      ctx.lineTo(0, H);
-      ctx.closePath();
+      ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
       ctx.fillStyle = isNightFactor > 0.5 ? 'rgba(4, 12, 32, 0.65)' : 'rgba(7, 89, 133, 0.45)';
-      ctx.fill();
-      ctx.restore();
+      ctx.fill(); ctx.restore();
     }
 
     function renderScenicFrame(now) {
       const elapsed = (now - startTime) % CYCLE_DURATION;
       const phase = elapsed / CYCLE_DURATION;
-
-      let isNightFactor = 0;
-      let rainbowAlpha = 0;
-      let sunVisible = false;
-      let sunX = 660, sunY = 140;
-      let moonVisible = false;
-      let moonX = 1260, moonY = 140;
-
-      let topSky = [10, 16, 40];
-      let midSky = [25, 45, 95];
-      let horSky = [255, 130, 50];
+      let isNightFactor = 0, rainbowAlpha = 0, sunVisible = false, sunX = 660, sunY = 140;
+      let moonVisible = false, moonX = 1260, moonY = 140;
+      let topSky = [10, 16, 40], midSky = [25, 45, 95], horSky = [255, 130, 50];
 
       if (phase < 0.25) {
-        const p = phase / 0.25;
-        sunVisible = true;
-        sunX = lerp(640, 740, p);
-        sunY = lerp(148, 36, p);
-        isNightFactor = lerp(0.85, 0.0, p);
-        rainbowAlpha = p > 0.45 ? (p - 0.45) / 0.55 : 0;
-
+        const p = phase / 0.25; sunVisible = true; sunX = lerp(640, 740, p); sunY = lerp(148, 36, p);
+        isNightFactor = lerp(0.85, 0.0, p); rainbowAlpha = p > 0.45 ? (p - 0.45) / 0.55 : 0;
         topSky = [Math.round(lerp(10, 18, p)), Math.round(lerp(15, 65, p)), Math.round(lerp(42, 145, p))];
         midSky = [Math.round(lerp(35, 56, p)), Math.round(lerp(28, 130, p)), Math.round(lerp(75, 200, p))];
         horSky = [255, Math.round(lerp(95, 190, p)), Math.round(lerp(40, 110, p))];
       } else if (phase < 0.50) {
-        const p = (phase - 0.25) / 0.25;
-        sunVisible = true;
-        sunX = lerp(740, 1460, p);
-        sunY = lerp(36, 150, Math.pow(p, 1.3));
-        isNightFactor = p > 0.6 ? (p - 0.6) / 0.4 * 0.75 : 0;
-        rainbowAlpha = p < 0.55 ? (1 - p / 0.55) : 0;
-
+        const p = (phase - 0.25) / 0.25; sunVisible = true; sunX = lerp(740, 1460, p); sunY = lerp(36, 150, Math.pow(p, 1.3));
+        isNightFactor = p > 0.6 ? (p - 0.6) / 0.4 * 0.75 : 0; rainbowAlpha = p < 0.55 ? (1 - p / 0.55) : 0;
         topSky = [Math.round(lerp(18, 22, p)), Math.round(lerp(65, 20, p)), Math.round(lerp(145, 65, p))];
         midSky = [Math.round(lerp(56, 140, p)), Math.round(lerp(130, 45, p)), Math.round(lerp(200, 85, p))];
         horSky = [255, Math.round(lerp(190, 80, p)), Math.round(lerp(110, 35, p))];
       } else {
         const p = (phase - 0.50) / 0.50;
         isNightFactor = p < 0.15 ? lerp(0.75, 1, p / 0.15) : (p > 0.85 ? lerp(1, 0.85, (p - 0.85) / 0.15) : 1);
-        moonVisible = true;
-        moonX = lerp(520, 1420, p);
-        moonY = 44 + Math.sin(p * Math.PI) * -14;
-
-        topSky = [5, 8, 24];
-        midSky = [12, 18, 48];
-        horSky = [24, 30, 72];
-
-        if (Math.random() < 0.055) {
-          spawnFirework();
-        }
+        moonVisible = true; moonX = lerp(520, 1420, p); moonY = 44 + Math.sin(p * Math.PI) * -14;
+        topSky = [5, 8, 24]; midSky = [12, 18, 48]; horSky = [24, 30, 72];
+        if (Math.random() < 0.055) spawnFirework();
       }
 
       const skyGrad = ctx.createLinearGradient(0, 0, 0, 150);
       skyGrad.addColorStop(0, `rgb(${topSky[0]},${topSky[1]},${topSky[2]})`);
       skyGrad.addColorStop(0.55, `rgb(${midSky[0]},${midSky[1]},${midSky[2]})`);
       skyGrad.addColorStop(1, `rgb(${horSky[0]},${horSky[1]},${horSky[2]})`);
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, W, H);
 
       if (isNightFactor > 0.25) {
         ctx.save();
         for (const st of stars) {
           st.phase += st.speed;
-          const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(st.phase));
-          ctx.fillStyle = `rgba(255, 255, 255, ${twinkle * isNightFactor})`;
-          ctx.beginPath();
-          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = `rgba(255, 255, 255, ${(0.35 + 0.65 * Math.abs(Math.sin(st.phase))) * isNightFactor})`;
+          ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
       }
@@ -1401,84 +1211,37 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       if (sunVisible) {
         ctx.save();
         const sunHalo = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 95);
-        sunHalo.addColorStop(0, 'rgba(255, 250, 200, 1)');
-        sunHalo.addColorStop(0.25, 'rgba(255, 200, 60, 0.85)');
-        sunHalo.addColorStop(0.6, 'rgba(255, 110, 20, 0.35)');
-        sunHalo.addColorStop(1, 'rgba(255, 80, 0, 0)');
-        ctx.fillStyle = sunHalo;
-        ctx.beginPath();
-        ctx.arc(sunX, sunY, 95, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#fff9c4';
-        ctx.beginPath();
-        ctx.arc(sunX, sunY, 22, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        sunHalo.addColorStop(0, 'rgba(255, 250, 200, 1)'); sunHalo.addColorStop(0.25, 'rgba(255, 200, 60, 0.85)');
+        sunHalo.addColorStop(0.6, 'rgba(255, 110, 20, 0.35)'); sunHalo.addColorStop(1, 'rgba(255, 80, 0, 0)');
+        ctx.fillStyle = sunHalo; ctx.beginPath(); ctx.arc(sunX, sunY, 95, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff9c4'; ctx.beginPath(); ctx.arc(sunX, sunY, 22, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
 
       if (moonVisible) {
         ctx.save();
         const moonHalo = ctx.createRadialGradient(moonX, moonY, 8, moonX, moonY, 75);
-        moonHalo.addColorStop(0, 'rgba(224, 242, 254, 0.9)');
-        moonHalo.addColorStop(0.4, 'rgba(125, 211, 252, 0.3)');
+        moonHalo.addColorStop(0, 'rgba(224, 242, 254, 0.9)'); moonHalo.addColorStop(0.4, 'rgba(125, 211, 252, 0.3)');
         moonHalo.addColorStop(1, 'rgba(56, 189, 248, 0)');
-        ctx.fillStyle = moonHalo;
-        ctx.beginPath();
-        ctx.arc(moonX, moonY, 75, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#f0f9ff';
-        ctx.beginPath();
-        ctx.arc(moonX, moonY, 18, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        ctx.fillStyle = moonHalo; ctx.beginPath(); ctx.arc(moonX, moonY, 75, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f0f9ff'; ctx.beginPath(); ctx.arc(moonX, moonY, 18, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
 
       drawMountains(isNightFactor);
 
       ctx.save();
       for (let i = rockets.length - 1; i >= 0; i--) {
-        const r = rockets[i];
-        r.x += r.vx;
-        r.y += r.vy;
-        r.vy += 0.04;
-
-        ctx.fillStyle = r.color;
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (r.y <= r.targetY || r.vy >= 0) {
-          explodeFirework(r.x, r.y, r.color);
-          rockets.splice(i, 1);
-        }
+        const r = rockets[i]; r.x += r.vx; r.y += r.vy; r.vy += 0.04;
+        ctx.fillStyle = r.color; ctx.beginPath(); ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2); ctx.fill();
+        if (r.y <= r.targetY || r.vy >= 0) { explodeFirework(r.x, r.y, r.color); rockets.splice(i, 1); }
       }
-
       for (let i = sparks.length - 1; i >= 0; i--) {
-        const sp = sparks[i];
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.vy += 0.035;
-        sp.vx *= 0.985;
-        sp.alpha -= sp.decay;
-
-        if (sp.alpha <= 0) {
-          sparks.splice(i, 1);
-          continue;
-        }
-        ctx.globalAlpha = sp.alpha;
-        ctx.fillStyle = sp.color;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-        ctx.fill();
+        const sp = sparks[i]; sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.035; sp.vx *= 0.985; sp.alpha -= sp.decay;
+        if (sp.alpha <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = sp.alpha; ctx.fillStyle = sp.color; ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
 
-      const activeGlowX = sunVisible ? sunX : moonX;
-      const activeGlowAlpha = sunVisible ? 0.9 : 0.45;
-      drawSeaWaves(now, isNightFactor, activeGlowX, activeGlowAlpha);
-
+      drawSeaWaves(now, isNightFactor, sunVisible ? sunX : moonX, sunVisible ? 0.9 : 0.45);
       requestAnimationFrame(renderScenicFrame);
     }
 
@@ -1529,32 +1292,18 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
     const seenMsgIds = new Set();
     let uploadedQr = localStorage.getItem('allinone_ov_qr_img') || '';
 
-    function getVal(el) {
-      return (el.textContent || '').replace(/\u00A0/g, ' ').trim();
-    }
+    function getVal(el) { return (el.textContent || '').replace(/\u00A0/g, ' ').trim(); }
+    function setVal(el, val) { el.textContent = val || ''; }
 
-    function setVal(el, val) {
-      el.textContent = val || '';
-    }
-
-    /* Full-width Scaling + Edge-pinned Auto Vertical / Landscape Detection */
     function scaleView() {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      
-      const s = vw / 1920;
-      stageBox.style.transform = `scale(${s})`;
-
+      const vw = window.innerWidth, vh = window.innerHeight;
+      stageBox.style.transform = `scale(${vw / 1920})`;
       if (vh > vw) {
-        document.body.classList.add('vertical-body');
-        document.body.classList.remove('landscape-body');
-        stageBox.classList.add('vertical-mode');
-        stageBox.classList.remove('landscape-mode');
+        document.body.classList.add('vertical-body'); document.body.classList.remove('landscape-body');
+        stageBox.classList.add('vertical-mode'); stageBox.classList.remove('landscape-mode');
       } else {
-        document.body.classList.add('landscape-body');
-        document.body.classList.remove('vertical-body');
-        stageBox.classList.add('landscape-mode');
-        stageBox.classList.remove('vertical-mode');
+        document.body.classList.add('landscape-body'); document.body.classList.remove('vertical-body');
+        stageBox.classList.add('landscape-mode'); stageBox.classList.remove('vertical-mode');
       }
     }
     window.addEventListener('resize', scaleView);
@@ -1576,55 +1325,40 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
     }
 
     function updateQr() {
-      if (uploadedQr) {
-        qrCodeImg.src = uploadedQr;
-        return;
-      }
+      if (uploadedQr) { qrCodeImg.src = uploadedQr; return; }
       const q = getVal(qrUrlInput);
       if (q) {
         if (/\.(png|jpg|jpeg|webp|gif|svg)(\?.*)?$/i.test(q) || q.startsWith('data:image')) {
-          qrCodeImg.src = q;
-          return;
+          qrCodeImg.src = q; return;
         }
         qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=4&data=${encodeURIComponent(q)}`;
         return;
       }
-
       const upiId = (getVal(upiInput) || 'yourname@upi').toLowerCase();
-      const payeeName = encodeURIComponent(autoChannelName || 'CHANNEL');
-      const upiPayload = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${payeeName}&cu=INR`;
+      const upiPayload = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(autoChannelName || 'CHANNEL')}&cu=INR`;
       qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=4&data=${encodeURIComponent(upiPayload)}`;
     }
 
     qrFileInput.addEventListener('change', (e) => {
-      const f = e.target.files[0];
-      if (!f) return;
+      const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = (ev) => {
         uploadedQr = ev.target.result;
         localStorage.setItem('allinone_ov_qr_img', uploadedQr);
-        updateQr();
-        setState('connected', 'Bank QR Image Loaded!');
+        updateQr(); setState('connected', 'Bank QR Image Loaded!');
       };
       r.readAsDataURL(f);
     });
 
     clearQrBtn.addEventListener('click', () => {
-      uploadedQr = '';
-      setVal(qrUrlInput, '');
-      qrFileInput.value = '';
-      localStorage.removeItem('allinone_ov_qr_img');
-      localStorage.removeItem('allinone_ov_qr_url');
-      updateQr();
-      updateUrl();
+      uploadedQr = ''; setVal(qrUrlInput, ''); qrFileInput.value = '';
+      localStorage.removeItem('allinone_ov_qr_img'); localStorage.removeItem('allinone_ov_qr_url');
+      updateQr(); updateUrl();
     });
 
     function updateUrl() {
       const cleanPath = window.location.pathname.replace(/index\.html$/i, '');
-      const baseUrl = window.location.protocol.startsWith('http')
-        ? `${window.location.origin}${cleanPath}`
-        : window.location.href.split('?')[0];
-
+      const baseUrl = window.location.protocol.startsWith('http') ? `${window.location.origin}${cleanPath}` : window.location.href.split('?')[0];
       const p = new URLSearchParams();
       if (getVal(apiKey1Input)) p.set('key1', getVal(apiKey1Input));
       if (getVal(apiKey2Input)) p.set('key2', getVal(apiKey2Input));
@@ -1636,33 +1370,27 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       if (getVal(igInput)) p.set('ig', getVal(igInput).toLowerCase());
       if (getVal(fbInput)) p.set('fb', getVal(fbInput).toLowerCase());
       if (getVal(geminiApiKeyInput)) p.set('gkey', getVal(geminiApiKeyInput));
+      p.set('gmodel', geminiModelSelect.value);
       p.set('ai', geminiEnabledToggle.checked ? '1' : '0');
-      if (getVal(elevenApiKeyInput)) p.set('ekey', getVal(elevenApiKeyInput));
-      if (getVal(elevenVoiceIdInput)) p.set('evid', getVal(elevenVoiceIdInput));
-      p.set('el', elevenEnabledToggle.checked ? '1' : '0');
       p.set('tts', ttsEnabledToggle.checked ? '1' : '0');
+      p.set('ttse', ttsEngineSelect.value);
       p.set('lang', ttsLangSelect.value);
       p.set('vol', ttsVolInput.value);
-
       const qs = p.toString();
       prismUrlInput.value = qs ? `${baseUrl}?${qs}` : baseUrl;
     }
 
     function setState(st, msg) {
-      barStatusText.textContent = msg;
-      statusText.textContent = msg;
+      barStatusText.textContent = msg; statusText.textContent = msg;
       statusText.style.color = st === 'connected' ? '#4ade80' : st === 'error' ? '#f87171' : '#38bdf8';
     }
 
     function animNum(el, val, cur) {
-      const n = parseInt(val, 10);
-      if (isNaN(n)) return cur;
+      const n = parseInt(val, 10); if (isNaN(n)) return cur;
       if (n !== cur) {
-        el.textContent = n.toLocaleString('en-US');
-        el.classList.add('pop-anim');
+        el.textContent = n.toLocaleString('en-US'); el.classList.add('pop-anim');
         setTimeout(() => el.classList.remove('pop-anim'), 400);
-        spawnFirework(450 + Math.random() * 400);
-        spawnFirework(950 + Math.random() * 450);
+        spawnFirework(450 + Math.random() * 400); spawnFirework(950 + Math.random() * 450);
         return n;
       }
       return cur;
@@ -1686,57 +1414,41 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
         const pageParam = nextPageToken ? `&pageToken=${encodeURIComponent(nextPageToken)}` : '';
         const cData = await apiFetch(k => `https://www.googleapis.com/youtube/v3/liveChat/messages?liveChatId=${encodeURIComponent(liveChatId)}&part=snippet,authorDetails${pageParam}&key=${encodeURIComponent(k)}`);
         if (cData.nextPageToken) nextPageToken = cData.nextPageToken;
-
         const items = cData.items || [];
-        if (isFirstChatBatch) {
-          items.forEach(it => seenMsgIds.add(it.id));
-          isFirstChatBatch = false;
-        } else {
+        if (isFirstChatBatch) { items.forEach(it => seenMsgIds.add(it.id)); isFirstChatBatch = false; }
+        else {
           for (const it of items) {
-            if (seenMsgIds.has(it.id)) continue;
-            seenMsgIds.add(it.id);
+            if (seenMsgIds.has(it.id)) continue; seenMsgIds.add(it.id);
             const author = (it.authorDetails && it.authorDetails.displayName) ? it.authorDetails.displayName : 'Viewer';
             const avatar = (it.authorDetails && it.authorDetails.profileImageUrl) ? it.authorDetails.profileImageUrl : '';
             const msg = (it.snippet && it.snippet.displayMessage) ? it.snippet.displayMessage : '';
-            if (msg) {
-              enqueueThunderComment(author, msg, avatar);
-            }
+            if (msg) enqueueThunderComment(author, msg, avatar);
           }
         }
-
-        const waitMs = Math.max(cData.pollingIntervalMillis || 5000, 4500);
-        chatTimer = setTimeout(pollLiveChat, waitMs);
-      } catch (e) {
-        chatTimer = setTimeout(pollLiveChat, 8000);
-      }
+        chatTimer = setTimeout(pollLiveChat, Math.max(cData.pollingIntervalMillis || 5000, 4500));
+      } catch (e) { chatTimer = setTimeout(pollLiveChat, 8000); }
     }
 
     async function runFetch() {
-      const rawCh = getVal(channelIdInput);
-      if (!rawCh) return;
+      const rawCh = getVal(channelIdInput); if (!rawCh) return;
       try {
         if (!resolvedChId) {
           setState('connecting', 'Connecting...');
-          if (rawCh.startsWith('UC') && rawCh.length >= 20) {
-            resolvedChId = rawCh;
-          } else {
+          if (rawCh.startsWith('UC') && rawCh.length >= 20) resolvedChId = rawCh;
+          else {
             const h = rawCh.startsWith('@') ? rawCh : `@${rawCh}`;
             const d = await apiFetch(k => `https://www.googleapis.com/youtube/v3/channels?part=id&forHandle=${encodeURIComponent(h)}&key=${encodeURIComponent(k)}`);
             if (!d.items || !d.items.length) throw new Error('Channel not found');
             resolvedChId = d.items[0].id;
           }
         }
-
         const chD = await apiFetch(k => `https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${encodeURIComponent(resolvedChId)}&key=${encodeURIComponent(k)}`);
         if (!chD.items || !chD.items.length) throw new Error('Invalid Channel');
         const item = chD.items[0];
-        
         if (item.snippet && item.snippet.title) {
-          autoChannelName = item.snippet.title;
-          displayChannelName.textContent = autoChannelName;
+          autoChannelName = item.snippet.title; displayChannelName.textContent = autoChannelName;
           if (!uploadedQr && !getVal(qrUrlInput)) updateQr();
         }
-        
         if (item.snippet.thumbnails && item.snippet.thumbnails.medium) {
           avatarBox.innerHTML = `<img src="${item.snippet.thumbnails.medium.url}" />`;
         }
@@ -1750,93 +1462,63 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
             else {
               lastCheck = Date.now();
               const sD = await apiFetch(k => `https://www.googleapis.com/youtube/v3/search?part=id&channelId=${encodeURIComponent(resolvedChId)}&eventType=live&type=video&key=${encodeURIComponent(k)}`);
-              liveVidId = (sD.items && sD.items.length) ? sD.items[0].id.videoId : '';
-              vId = liveVidId;
+              liveVidId = (sD.items && sD.items.length) ? sD.items[0].id.videoId : ''; vId = liveVidId;
             }
           }
           if (vId) {
             const vD = await apiFetch(k => `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,liveStreamingDetails&id=${encodeURIComponent(vId)}&key=${encodeURIComponent(k)}`);
             if (vD.items && vD.items.length) {
               const vi = vD.items[0];
-              if (vi.snippet) {
-                currentLiveTitle = vi.snippet.title || '';
-                currentLiveDesc = (vi.snippet.description || '').slice(0, 300);
-              }
+              if (vi.snippet) { currentLiveTitle = vi.snippet.title || ''; currentLiveDesc = (vi.snippet.description || '').slice(0, 300); }
               if (vi.statistics && vi.statistics.likeCount !== undefined) curLikes = animNum(likeCountEl, vi.statistics.likeCount, curLikes);
-              const vw = (vi.liveStreamingDetails && vi.liveStreamingDetails.concurrentViewers) ? vi.liveStreamingDetails.concurrentViewers : 0;
-              curWatch = animNum(watchCountEl, vw, curWatch);
-
+              curWatch = animNum(watchCountEl, (vi.liveStreamingDetails && vi.liveStreamingDetails.concurrentViewers) ? vi.liveStreamingDetails.concurrentViewers : 0, curWatch);
               const activeChat = vi.liveStreamingDetails ? vi.liveStreamingDetails.activeLiveChatId : '';
               if (activeChat && activeChat !== liveChatId) {
-                liveChatId = activeChat;
-                nextPageToken = '';
-                isFirstChatBatch = true;
-                if (chatTimer) clearTimeout(chatTimer);
-                pollLiveChat();
+                liveChatId = activeChat; nextPageToken = ''; isFirstChatBatch = true;
+                if (chatTimer) clearTimeout(chatTimer); pollLiveChat();
               }
-              note = 'Live Stream & Gemini AI Active';
+              note = 'Live Stream & Gemini 2.5 Active';
             }
-          } else {
-            curWatch = animNum(watchCountEl, 0, curWatch);
-          }
+          } else curWatch = animNum(watchCountEl, 0, curWatch);
         } catch (e) {}
         setState('connected', note);
-      } catch (err) {
-        setState('error', err.message);
-      }
+      } catch (err) { setState('error', err.message); }
     }
 
     function startLoop() {
-      if (statsTimer) clearInterval(statsTimer);
-      if (chatTimer) clearTimeout(chatTimer);
+      if (statsTimer) clearInterval(statsTimer); if (chatTimer) clearTimeout(chatTimer);
       resolvedChId = ''; liveVidId = ''; liveChatId = ''; nextPageToken = '';
-      currentLiveTitle = ''; currentLiveDesc = '';
-      lastCheck = 0; autoChannelName = ''; isFirstChatBatch = true;
-      runFetch();
-      statsTimer = setInterval(runFetch, 15000);
+      currentLiveTitle = ''; currentLiveDesc = ''; lastCheck = 0; autoChannelName = ''; isFirstChatBatch = true;
+      runFetch(); statsTimer = setInterval(runFetch, 15000);
     }
 
     subBar.addEventListener('click', () => { updateUrl(); settingsModal.classList.remove('hidden'); });
     closeModalBtn.addEventListener('click', () => settingsModal.classList.add('hidden'));
 
-    const allFields = [apiKey1Input, apiKey2Input, geminiApiKeyInput, elevenApiKeyInput, elevenVoiceIdInput, channelIdInput, liveVideoIdInput, qrUrlInput, shoutInput, upiInput, igInput, fbInput];
+    const allFields = [apiKey1Input, apiKey2Input, geminiApiKeyInput, channelIdInput, liveVideoIdInput, qrUrlInput, shoutInput, upiInput, igInput, fbInput];
     allFields.forEach(el => {
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') e.preventDefault();
-      });
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
       el.addEventListener('input', () => {
-        if (el === qrUrlInput && getVal(qrUrlInput)) {
-          uploadedQr = '';
-          localStorage.removeItem('allinone_ov_qr_img');
-        }
+        if (el === qrUrlInput && getVal(qrUrlInput)) { uploadedQr = ''; localStorage.removeItem('allinone_ov_qr_img'); }
         updateTexts(); updateUrl(); updateQr();
       });
     });
 
-    [geminiEnabledToggle, elevenEnabledToggle, ttsEnabledToggle, ttsLangSelect, ttsVolInput].forEach(el => {
-      el.addEventListener('change', updateUrl);
-    });
+    [geminiEnabledToggle, geminiModelSelect, ttsEnabledToggle, ttsEngineSelect, ttsLangSelect, ttsVolInput].forEach(el => el.addEventListener('change', updateUrl));
 
     copyUrlBtn.addEventListener('click', () => {
       updateUrl();
-      const val = prismUrlInput.value;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).catch(() => {});
-      }
-      prismUrlInput.select();
-      document.execCommand('copy');
-      copyUrlBtn.textContent = 'Copied!';
-      setTimeout(() => copyUrlBtn.textContent = 'Copy', 2000);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(prismUrlInput.value).catch(() => {});
+      prismUrlInput.select(); document.execCommand('copy');
+      copyUrlBtn.textContent = 'Copied!'; setTimeout(() => copyUrlBtn.textContent = 'Copy', 2000);
     });
 
     saveConnectBtn.addEventListener('click', () => {
       localStorage.setItem('allinone_ov_k1', getVal(apiKey1Input));
       localStorage.setItem('allinone_ov_k2', getVal(apiKey2Input));
       localStorage.setItem('allinone_ov_gkey', getVal(geminiApiKeyInput));
+      localStorage.setItem('allinone_ov_gmodel', geminiModelSelect.value);
       localStorage.setItem('allinone_ov_ai', geminiEnabledToggle.checked ? '1' : '0');
-      localStorage.setItem('allinone_ov_ekey', getVal(elevenApiKeyInput));
-      localStorage.setItem('allinone_ov_evid', getVal(elevenVoiceIdInput));
-      localStorage.setItem('allinone_ov_el', elevenEnabledToggle.checked ? '1' : '0');
       localStorage.setItem('allinone_ov_ch', getVal(channelIdInput));
       localStorage.setItem('allinone_ov_vid', extractVid(getVal(liveVideoIdInput)));
       localStorage.setItem('allinone_ov_qr_url', getVal(qrUrlInput));
@@ -1845,14 +1527,14 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       localStorage.setItem('allinone_ov_ig', getVal(igInput).toLowerCase());
       localStorage.setItem('allinone_ov_fb', getVal(fbInput).toLowerCase());
       localStorage.setItem('allinone_ov_tts', ttsEnabledToggle.checked ? '1' : '0');
+      localStorage.setItem('allinone_ov_ttse', ttsEngineSelect.value);
       localStorage.setItem('allinone_ov_lang', ttsLangSelect.value);
       localStorage.setItem('allinone_ov_vol', ttsVolInput.value);
       updateTexts(); updateUrl(); updateQr(); startLoop();
     });
 
     testThunderBtn.addEventListener('click', () => {
-      unlockAudio();
-      settingsModal.classList.add('hidden');
+      unlockAudio(); settingsModal.classList.add('hidden');
       const lang = ttsLangSelect.value;
       const sampleMsg = (lang === 'ml-IN' || lang === 'auto')
         ? 'പൊളി ഗെയിംപ്ലേ ബ്രോ! അടിപൊളി സ്ട്രീം!'
@@ -1867,19 +1549,11 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
     });
 
     resetAllBtn.addEventListener('click', () => {
-      localStorage.clear();
-      uploadedQr = '';
-      autoChannelName = '';
-      currentLiveTitle = '';
-      currentLiveDesc = '';
+      localStorage.clear(); uploadedQr = ''; autoChannelName = ''; currentLiveTitle = ''; currentLiveDesc = '';
       allFields.forEach(el => setVal(el, ''));
-      if (statsTimer) clearInterval(statsTimer);
-      if (chatTimer) clearTimeout(chatTimer);
-      updateTexts(); updateQr(); updateUrl();
-      setState('connecting', 'All Data Cleared');
-      if (window.location.search) {
-        window.history.replaceState({}, document.title, window.location.pathname);
-      }
+      if (statsTimer) clearInterval(statsTimer); if (chatTimer) clearTimeout(chatTimer);
+      updateTexts(); updateQr(); updateUrl(); setState('connecting', 'All Data Cleared');
+      if (window.location.search) window.history.replaceState({}, document.title, window.location.pathname);
     });
 
     (function init() {
@@ -1887,8 +1561,6 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       setVal(apiKey1Input, u.get('key1') || localStorage.getItem('allinone_ov_k1') || '');
       setVal(apiKey2Input, u.get('key2') || localStorage.getItem('allinone_ov_k2') || '');
       setVal(geminiApiKeyInput, u.get('gkey') || localStorage.getItem('allinone_ov_gkey') || '');
-      setVal(elevenApiKeyInput, u.get('ekey') || localStorage.getItem('allinone_ov_ekey') || '');
-      setVal(elevenVoiceIdInput, u.get('evid') || localStorage.getItem('allinone_ov_evid') || '');
       setVal(channelIdInput, u.get('ch') || localStorage.getItem('allinone_ov_ch') || '');
       setVal(liveVideoIdInput, u.get('vid') || localStorage.getItem('allinone_ov_vid') || '');
       setVal(qrUrlInput, u.get('qr') || localStorage.getItem('allinone_ov_qr_url') || '');
@@ -1897,19 +1569,18 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       setVal(igInput, (u.get('ig') || localStorage.getItem('allinone_ov_ig') || '').toLowerCase());
       setVal(fbInput, (u.get('fb') || localStorage.getItem('allinone_ov_fb') || '').toLowerCase());
 
+      const gModel = u.get('gmodel') || localStorage.getItem('allinone_ov_gmodel');
+      if (gModel) geminiModelSelect.value = gModel;
       const aiParam = u.get('ai') ?? localStorage.getItem('allinone_ov_ai');
       if (aiParam !== null) geminiEnabledToggle.checked = (aiParam !== '0');
-      const elParam = u.get('el') ?? localStorage.getItem('allinone_ov_el');
-      if (elParam !== null) elevenEnabledToggle.checked = (elParam === '1');
       const ttsParam = u.get('tts') ?? localStorage.getItem('allinone_ov_tts');
       if (ttsParam !== null) ttsEnabledToggle.checked = (ttsParam !== '0');
+      const ttseParam = u.get('ttse') || localStorage.getItem('allinone_ov_ttse');
+      if (ttseParam) ttsEngineSelect.value = ttseParam;
       const langParam = u.get('lang') || localStorage.getItem('allinone_ov_lang');
       if (langParam) ttsLangSelect.value = langParam;
       const volParam = u.get('vol') || localStorage.getItem('allinone_ov_vol');
-      if (volParam) {
-        ttsVolInput.value = volParam;
-        ttsVolVal.textContent = Math.round(parseFloat(volParam) * 100) + '%';
-      }
+      if (volParam) { ttsVolInput.value = volParam; ttsVolVal.textContent = Math.round(parseFloat(volParam) * 100) + '%'; }
 
       updateTexts(); updateQr(); updateUrl();
       if (getVal(apiKey1Input) && getVal(channelIdInput)) startLoop();
