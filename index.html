@@ -589,8 +589,8 @@
           <div class="editable-input" contenteditable="true" id="elevenApiKeyInput" data-placeholder="Paste sk_... API Key"></div>
         </div>
         <div class="field" style="margin-bottom:0;">
-          <label style="color:#a7f3d0;">Voice ID (Default / Cloned Voice)</label>
-          <div class="editable-input" contenteditable="true" id="elevenVoiceIdInput" data-placeholder="e.g. pNInz6obpgDQGcFmaJgB"></div>
+          <label style="color:#a7f3d0;">Voice ID (Default: Rachel - Female)</label>
+          <div class="editable-input" contenteditable="true" id="elevenVoiceIdInput" data-placeholder="Default: 21m00Tcm4TlvDq8ikWAM (Rachel)"></div>
         </div>
       </div>
 
@@ -731,7 +731,8 @@
 
     async function speakWithElevenLabs(text) {
       const apiKey = getVal(elevenApiKeyInput);
-      const voiceId = getVal(elevenVoiceIdInput) || 'pNInz6obpgDQGcFmaJgB';
+      // Default changed to Rachel (Female Voice)
+      const voiceId = getVal(elevenVoiceIdInput) || '21m00Tcm4TlvDq8ikWAM';
       if (!elevenEnabledToggle.checked || !apiKey || !text) return false;
 
       try {
