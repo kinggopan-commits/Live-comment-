@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1920x1080 Auto Overlay + Gemini 2.5 Flash + Free Natural Malayalam TTS</title>
+  <title>1920x1080 Auto Overlay + Gemini Auto-Detect AI + Free Natural Malayalam TTS</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
     html, body {
@@ -470,7 +470,7 @@
   <div class="modal-bg hidden" id="settingsModal">
     <div class="modal-box">
       <div class="modal-top">
-        <h3>Auto Overlay + Gemini 2.5 + Free Voice</h3>
+        <h3>Auto Overlay + Gemini Auto-Detect + Free Voice</h3>
         <button type="button" class="close-btn" id="closeModalBtn">✕</button>
       </div>
 
@@ -485,19 +485,11 @@
       <!-- GEMINI AI SMART REPLY PANEL -->
       <div class="ai-panel">
         <div class="ai-panel-title">
-          <span>✨ Gemini AI (Auto-Fallback Model)</span>
+          <span>✨ Gemini AI (Auto-Detects Working Model)</span>
           <label class="tts-toggle">
             <input type="checkbox" id="geminiEnabledToggle" checked />
             <span>ON / OFF</span>
           </label>
-        </div>
-        <div class="tts-row" style="margin-bottom:6px;">
-          <span style="color:#e9d5ff;">Model:</span>
-          <select id="geminiModelSelect" class="tts-select">
-            <option value="gemini-2.5-flash" selected>gemini-2.5-flash (Latest Recommended)</option>
-            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-            <option value="gemini-1.5-flash">gemini-1.5-flash</option>
-          </select>
         </div>
         <div class="field" style="margin-bottom:0;">
           <label style="color:#e9d5ff;">Gemini API Key (AIza... or AQ... Auth Key)</label>
@@ -606,10 +598,9 @@
 
   <script>
     /* =========================================================================
-       1. GEMINI 2.5 FLASH (AUTO-FALLBACK) + FREE GOOGLE TRANSLATE TTS ENGINE
+       1. GEMINI AI (AUTO-DETECT WORKING MODEL) + FREE GOOGLE TRANSLATE TTS
        ========================================================================= */
     const geminiEnabledToggle = document.getElementById('geminiEnabledToggle');
-    const geminiModelSelect = document.getElementById('geminiModelSelect');
     const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
     const ttsEnabledToggle = document.getElementById('ttsEnabledToggle');
     const ttsEngineSelect = document.getElementById('ttsEngineSelect');
@@ -620,6 +611,7 @@
     let currentLiveTitle = '';
     let currentLiveDesc = '';
     let activeTtsAudio = null;
+    let cachedWorkingModel = '';
 
     ttsVolInput.addEventListener('input', () => {
       ttsVolVal.textContent = Math.round(parseFloat(ttsVolInput.value) * 100) + '%';
@@ -644,7 +636,6 @@
       return 'en-IN';
     }
 
-    // Split text into <= 160-char chunks so Google Translate TTS plays cleanly
     function splitTextChunks(text, maxLen = 160) {
       const words = text.split(/\s+/);
       const chunks = [];
@@ -695,20 +686,45 @@
       });
     }
 
+    async function findWorkingGeminiModel(apiKey) {
+      if (cachedWorkingModel) return cachedWorkingModel;
+      try {
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+          headers: { 'x-goog-api-key': apiKey }
+        });
+        if (!res.ok) {
+          const errTxt = await res.text();
+          setState('error', `Key Err ${res.status}: ${errTxt.slice(0, 45)}`);
+          return null;
+        }
+        const data = await res.json();
+        const models = (data.models || []).filter(m =>
+          m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent')
+        );
+        const preferred = models.find(m => m.name.includes('gemini-2.5-flash')) ||
+                          models.find(m => m.name.includes('gemini-2.0-flash')) ||
+                          models.find(m => m.name.includes('flash')) ||
+                          models[0];
+        if (preferred && preferred.name) {
+          cachedWorkingModel = preferred.name.replace('models/', '');
+          return cachedWorkingModel;
+        }
+        setState('error', 'No supported Gemini model found for this key');
+        return null;
+      } catch (e) {
+        setState('error', 'Model List Fail: ' + e.message);
+        return null;
+      }
+    }
+
     async function fetchGeminiSmartReply(author, message, lang) {
       const apiKey = getVal(geminiApiKeyInput);
       if (!geminiEnabledToggle.checked || !apiKey) return null;
 
       const langNameMap = {
-        'ml-IN': 'Malayalam',
-        'hi-IN': 'Hindi',
-        'ta-IN': 'Tamil',
-        'kn-IN': 'Kannada',
-        'te-IN': 'Telugu',
-        'bn-IN': 'Bengali',
-        'ar-SA': 'Arabic',
-        'en-IN': 'English',
-        'en-US': 'English'
+        'ml-IN': 'Malayalam', 'hi-IN': 'Hindi', 'ta-IN': 'Tamil',
+        'kn-IN': 'Kannada', 'te-IN': 'Telugu', 'bn-IN': 'Bengali',
+        'ar-SA': 'Arabic', 'en-IN': 'English', 'en-US': 'English'
       };
       const targetLangName = langNameMap[lang] || 'Malayalam';
       const streamContext = currentLiveTitle
@@ -718,55 +734,52 @@
       const prompt = `You are a friendly, smart live stream assistant who knows about games AND all general topics. ${streamContext}
 A viewer named "${author}" just commented: "${message}".
 Rules:
-1. If they ask about a game (such as tips, controls, tricks, or whatever game is mentioned in the stream title or comment), give a brief, helpful explanation.
-2. If they ask about ANY other non-game topic (general knowledge, tech, news, daily life, etc.), answer their question accurately and clearly.
+1. If they ask about a game, give a brief, helpful explanation.
+2. If they ask about ANY other non-game topic, answer accurately and clearly.
 3. If it is just a greeting or casual comment, warmly welcome them to the live stream.
 Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT use emojis, hashtags, markdown, or quotes.`;
 
-      // Try selected model first, then auto-fallback across latest Gemini models
-      const primary = geminiModelSelect.value || 'gemini-2.5-flash';
-      const modelQueue = [...new Set([primary, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'])];
+      const model = await findWorkingGeminiModel(apiKey);
+      if (!model) return null;
 
-      let lastErr = '';
-      for (const model of modelQueue) {
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 9000);
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 9000);
 
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-goog-api-key': apiKey
-            },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }]
-            }),
-            signal: controller.signal
-          });
-          clearTimeout(timeoutId);
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }]
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
 
-          if (!res.ok) {
-            const errText = await res.text();
-            lastErr = `${model} (${res.status}): ${errText.slice(0, 45)}`;
-            continue;
-          }
-          const data = await res.json();
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (reply) {
-            const cleaned = cleanTextForSpeech(reply);
-            if (cleaned) {
-              setState('connected', `AI (${model}): ${cleaned.slice(0, 55)}`);
-              return cleaned;
-            }
-          }
-        } catch (e) {
-          lastErr = `${model}: ${e.message}`;
+        if (!res.ok) {
+          const errText = await res.text();
+          cachedWorkingModel = '';
+          setState('error', `${model} Err ${res.status}: ${errText.slice(0, 50)}`);
+          return null;
         }
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (reply) {
+          const cleaned = cleanTextForSpeech(reply);
+          if (cleaned) {
+            setState('connected', `AI (${model}): ${cleaned.slice(0, 55)}`);
+            return cleaned;
+          }
+        }
+        return null;
+      } catch (e) {
+        setState('error', `Gemini Fail (${model}): ` + e.message);
+        return null;
       }
-      setState('error', 'Gemini Fail: ' + (lastErr || 'Unknown'));
-      return null;
     }
 
     async function speakComment(author, message) {
@@ -806,13 +819,11 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
           }
         }
 
-        // Primary: Free Google Translate TTS (Clear Malayalam Female Voice, No API Key)
         if (ttsEngineSelect.value === 'gtranslate') {
           const played = await playGoogleTranslateTTS(spokenLine, lang);
           if (played) return;
         }
 
-        // Fallback: Browser SpeechSynthesis TTS
         if (!('speechSynthesis' in window)) return;
         const utter = new SpeechSynthesisUtterance(spokenLine);
         utter.lang = lang;
@@ -1370,7 +1381,6 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       if (getVal(igInput)) p.set('ig', getVal(igInput).toLowerCase());
       if (getVal(fbInput)) p.set('fb', getVal(fbInput).toLowerCase());
       if (getVal(geminiApiKeyInput)) p.set('gkey', getVal(geminiApiKeyInput));
-      p.set('gmodel', geminiModelSelect.value);
       p.set('ai', geminiEnabledToggle.checked ? '1' : '0');
       p.set('tts', ttsEnabledToggle.checked ? '1' : '0');
       p.set('ttse', ttsEngineSelect.value);
@@ -1477,7 +1487,7 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
                 liveChatId = activeChat; nextPageToken = ''; isFirstChatBatch = true;
                 if (chatTimer) clearTimeout(chatTimer); pollLiveChat();
               }
-              note = 'Live Stream & Gemini 2.5 Active';
+              note = 'Live Stream & Gemini AI Active';
             }
           } else curWatch = animNum(watchCountEl, 0, curWatch);
         } catch (e) {}
@@ -1500,11 +1510,12 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
       el.addEventListener('input', () => {
         if (el === qrUrlInput && getVal(qrUrlInput)) { uploadedQr = ''; localStorage.removeItem('allinone_ov_qr_img'); }
+        if (el === geminiApiKeyInput) cachedWorkingModel = '';
         updateTexts(); updateUrl(); updateQr();
       });
     });
 
-    [geminiEnabledToggle, geminiModelSelect, ttsEnabledToggle, ttsEngineSelect, ttsLangSelect, ttsVolInput].forEach(el => el.addEventListener('change', updateUrl));
+    [geminiEnabledToggle, ttsEnabledToggle, ttsEngineSelect, ttsLangSelect, ttsVolInput].forEach(el => el.addEventListener('change', updateUrl));
 
     copyUrlBtn.addEventListener('click', () => {
       updateUrl();
@@ -1514,10 +1525,10 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
     });
 
     saveConnectBtn.addEventListener('click', () => {
+      cachedWorkingModel = '';
       localStorage.setItem('allinone_ov_k1', getVal(apiKey1Input));
       localStorage.setItem('allinone_ov_k2', getVal(apiKey2Input));
       localStorage.setItem('allinone_ov_gkey', getVal(geminiApiKeyInput));
-      localStorage.setItem('allinone_ov_gmodel', geminiModelSelect.value);
       localStorage.setItem('allinone_ov_ai', geminiEnabledToggle.checked ? '1' : '0');
       localStorage.setItem('allinone_ov_ch', getVal(channelIdInput));
       localStorage.setItem('allinone_ov_vid', extractVid(getVal(liveVideoIdInput)));
@@ -1549,7 +1560,7 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
     });
 
     resetAllBtn.addEventListener('click', () => {
-      localStorage.clear(); uploadedQr = ''; autoChannelName = ''; currentLiveTitle = ''; currentLiveDesc = '';
+      localStorage.clear(); uploadedQr = ''; autoChannelName = ''; currentLiveTitle = ''; currentLiveDesc = ''; cachedWorkingModel = '';
       allFields.forEach(el => setVal(el, ''));
       if (statsTimer) clearInterval(statsTimer); if (chatTimer) clearTimeout(chatTimer);
       updateTexts(); updateQr(); updateUrl(); setState('connecting', 'All Data Cleared');
@@ -1569,8 +1580,6 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       setVal(igInput, (u.get('ig') || localStorage.getItem('allinone_ov_ig') || '').toLowerCase());
       setVal(fbInput, (u.get('fb') || localStorage.getItem('allinone_ov_fb') || '').toLowerCase());
 
-      const gModel = u.get('gmodel') || localStorage.getItem('allinone_ov_gmodel');
-      if (gModel) geminiModelSelect.value = gModel;
       const aiParam = u.get('ai') ?? localStorage.getItem('allinone_ov_ai');
       if (aiParam !== null) geminiEnabledToggle.checked = (aiParam !== '0');
       const ttsParam = u.get('tts') ?? localStorage.getItem('allinone_ov_tts');
