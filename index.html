@@ -508,7 +508,7 @@
           </label>
         </div>
         <div class="field" style="margin-bottom:6px;">
-          <label style="color:#e9d5ff;">Gemini API Key (AIza... or AQ... Auth Key)</label>
+          <label style="color:#e9d5ff;">Gemini API Key (AIza...)</label>
           <div class="editable-input" contenteditable="true" id="geminiApiKeyInput" data-placeholder="Paste Gemini API Key here"></div>
         </div>
         <div class="field" style="margin-bottom:6px;">
@@ -680,7 +680,6 @@
           return;
         }
 
-        // First model auto-fills the box if empty
         if (!getVal(geminiModelInput)) {
           setVal(geminiModelInput, textModels[0]);
           updateUrl();
@@ -766,7 +765,15 @@
 
     async function fetchGeminiSmartReply(author, message, lang) {
       const apiKey = getVal(geminiApiKeyInput);
-      if (!geminiEnabledToggle.checked || !apiKey) return null;
+      // Explicit error messages on screen if Gemini is OFF or Key is missing
+      if (!geminiEnabledToggle.checked) {
+        setState('error', 'Gemini is OFF');
+        return null;
+      }
+      if (!apiKey) {
+        setState('error', 'Gemini Key Missing!');
+        return null;
+      }
 
       const langNameMap = {
         'ml-IN': 'Malayalam', 'hi-IN': 'Hindi', 'ta-IN': 'Tamil',
@@ -791,7 +798,8 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 9000);
+        // Increased timeout from 9000ms to 15000ms (15 seconds)
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
 
         const res = await fetch(url, {
           method: 'POST',
@@ -820,6 +828,7 @@ Reply in 1 or 2 short, natural, energetic sentences in ${targetLangName}. Do NOT
             return cleaned;
           }
         }
+        setState('error', `Empty AI reply from ${model}`);
         return null;
       } catch (e) {
         setState('error', `Gemini Fail (${model}): ` + e.message);
